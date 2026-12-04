@@ -1,0 +1,22 @@
+import type { Entry } from "./types";
+export const pricesMessages: Record<string, Entry> = {
+  "prices.eyebrow": { fr: "Historique des prix", ar: "سجل الأسعار", en: "Price history" },
+  "prices.title": { fr: "Des courbes, pas des promesses.", ar: "منحنيات، لا وعود.", en: "Charts, not promises." },
+  "prices.subtitle": { fr: "Explorez les séries de prix de démonstration générées pour le catalogue. Aucun flux marchand n'est connecté : ces courbes ne sont pas un historique vérifié.", ar: "استكشف سلاسل الأسعار التجريبية المولدة للكتالوج. لا يوجد تدفق تجارى متصل: هذه المنحنيات ليست سجلاً موثقاً.", en: "Explore the demo price series generated for the catalog. No merchant feed is connected: these curves are not verified history." },
+  "prices.search": { fr: "Rechercher une référence…", ar: "ابحث عن مرجع…", en: "Search a reference…" },
+  "prices.category": { fr: "Catégorie", ar: "الفئة", en: "Category" },
+  "prices.stat.refs": { fr: "Références suivies", ar: "المراجع المتابعة", en: "Tracked references" },
+  "prices.stat.window": { fr: "Fenêtre simulée", ar: "النافذة المحاكاة", en: "Simulated window" },
+  "prices.stat.confidence": { fr: "Confiance maximale", ar: "أقصى ثقة", en: "Top confidence" },
+  "prices.stat.updated": { fr: "Dernière vérification simulée", ar: "آخر تحقق محاكى", en: "Last simulated check" },
+  "prices.none": { fr: "Aucune série ne correspond", ar: "لا توجد سلسلة مطابقة", en: "No matching series" },
+  "prices.noneBody": { fr: "Essayez une autre catégorie ou un autre terme. Toutes les données restent des estimations de démonstration.", ar: "جرّب فئة أو مصطلحًا آخر. كل البيانات تبقى تقديرات تجريبية.", en: "Try another category or term. All data remains demo estimates." },
+  "prices.trend": { fr: "Tendance simulée", ar: "اتجاه محاكى", en: "Simulated trend" },
+  "prices.confidenceNote": { fr: "Niveau le plus bas des références affichées.", ar: "أدنى مستوى بين المراجع المعروضة.", en: "Lowest level among displayed references." },
+  "prices.trust": { fr: "Ce que ces courbes ne sont pas", ar: "ما لا تمثله هذه المنحنيات", en: "What these curves are not" },
+  "prices.trustBody": { fr: "Ce ne sont ni des relevés quotidiens, ni des prix vendeurs, ni une preuve de disponibilité. Elles servent à visualiser l'étendue d'un intervalle local de démonstration.", ar: "ليست قراءات يومية، ولا أسعار بائعين، ولا دليلاً على التوفر. تُستخدم لتصور مدى نطاق محلي تجريبي.", en: "They are not daily readings, seller prices or proof of availability. They visualize the span of a local demo range." },
+  "prices.open": { fr: "Ouvrir la fiche", ar: "فتح البطاقة", en: "Open product" },
+  "prices.demo": { fr: "Séries de démonstration · aucune source en direct", ar: "سلاسل تجريبية · لا مصدر مباشر", en: "Demo series · no live feed" },
+  "prices.view": { fr: "Voir la fiche", ar: "عرض البطاقة", en: "View product" },
+  "prices.method": { fr: "Méthodologie des prix", ar: "منهجية الأسعار", en: "Price methodology" },
+};

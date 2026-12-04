@@ -1,0 +1,199 @@
+// Forward-looking server model. NOT connected to the shipped local-first app.
+// The demo UI must keep working with no database configured.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  user
+  moderator
+  admin
+}
+
+enum BuildMode {
+  new
+  used
+  hybrid
+}
+
+enum PriceCondition {
+  new
+  used
+}
+
+enum SourceKind {
+  reference
+  retail
+  marketplace
+  community
+}
+
+enum SourceStatus {
+  demo
+  not_connected
+  manual_only
+  needs_review
+  active
+  paused
+}
+
+enum OverrideStatus {
+  verified
+  pending
+  flagged
+}
+
+enum UseCase {
+  gaming_1080p
+  gaming_1440p
+  gaming_4k
+  streaming
+  creator
+  video_editing
+  render_3d
+  programming
+  ai_ml
+  office
+  home_office
+  student
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  displayName  String?
+  role         Role     @default(user)
+  passwordHash String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  builds       Build[]
+  overrides    PriceOverride[]
+  submissions  PriceObservation[] @relation("SubmittedBy")
+  reviews      PriceObservation[] @relation("ReviewedBy")
+}
+
+model Source {
+  id           String       @id @default(cuid())
+  slug         String       @unique
+  name         String
+  kind         SourceKind
+  status       SourceStatus @default(not_connected)
+  method       String
+  cadence      String?
+  legalNote    String?
+  permittedAt  DateTime?
+  createdAt    DateTime     @default(now())
+  updatedAt    DateTime     @updatedAt
+  observations PriceObservation[]
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  brand       String
+  category    String
+  socket      String?
+  formFactor  String?
+  memoryType  String?
+  tdp         Int?
+  specs       Json
+  releasedAt  DateTime?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  observations PriceObservation[]
+  buildItems   BuildItem[]
+  overrides    PriceOverride[]
+}
+
+model PriceObservation {
+  id           String           @id @default(cuid())
+  productId    String
+  sourceId     String
+  condition     PriceCondition
+  amountMad    Decimal          @db.Decimal(10, 2)
+  priceType    String           @default("demo-estimate")
+  confidence   String           @default("low")
+  observedAt   DateTime
+  capturedAt   DateTime         @default(now())
+  status       OverrideStatus   @default(pending)
+  evidenceUrl  String?
+  reviewerNote String?
+  submittedById String?
+  reviewedById  String?
+  createdAt    DateTime         @default(now())
+  product      Product          @relation(fields: [productId], references: [id], onDelete: Cascade)
+  source       Source           @relation(fields: [sourceId], references: [id], onDelete: Restrict)
+  submittedBy  User?            @relation("SubmittedBy", fields: [submittedById], references: [id], onDelete: SetNull)
+  reviewedBy   User?            @relation("ReviewedBy", fields: [reviewedById], references: [id], onDelete: SetNull)
+
+  @@index([productId, condition, observedAt])
+  @@index([sourceId, capturedAt])
+}
+
+model Build {
+  id         String      @id @default(cuid())
+  ownerId    String?
+  publicId   String      @unique @default(cuid())
+  name       String      @db.VarChar(80)
+  mode       BuildMode   @default(new)
+  budgetMad  Int?
+  useCase    UseCase?
+  isPublic   Boolean     @default(false)
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  owner      User?       @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  items      BuildItem[]
+  overrides  PriceOverride[]
+}
+
+model BuildItem {
+  id         String         @id @default(cuid())
+  buildId    String
+  productId  String
+  category   String
+  condition  PriceCondition @default(new)
+  createdAt  DateTime       @default(now())
+  build      Build          @relation(fields: [buildId], references: [id], onDelete: Cascade)
+  product    Product        @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@unique([buildId, category])
+}
+
+model PriceOverride {
+  id         String         @id @default(cuid())
+  productId  String
+  ownerId    String?
+  buildId    String?
+  condition  PriceCondition
+  amountMad  Decimal        @db.Decimal(10, 2)
+  status     OverrideStatus @default(pending)
+  note       String?
+  verifiedAt DateTime?
+  createdAt  DateTime       @default(now())
+  updatedAt  DateTime       @updatedAt
+  product    Product        @relation(fields: [productId], references: [id], onDelete: Cascade)
+  owner      User?          @relation(fields: [ownerId], references: [id], onDelete: Cascade)
+  build      Build?         @relation(fields: [buildId], references: [id], onDelete: SetNull)
+
+  @@index([productId, condition])
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  metadata  Json?
+  createdAt DateTime @default(now())
+
+  @@index([entity, entityId])
+  @@index([createdAt])
+}

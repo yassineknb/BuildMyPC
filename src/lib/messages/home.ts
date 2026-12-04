@@ -1,0 +1,22 @@
+import type { Entry } from "./types";
+export const homeMessages: Record<string, Entry> = {
+  "home.eyebrow": { fr: "Intelligence de prix · Maroc", ar: "ذكاء الأسعار · المغرب", en: "Price intelligence · Morocco" },
+  "home.title.a": { fr: "Votre prochain PC,", ar: "حاسوبك القادم،", en: "Your next PC," },
+  "home.title.b": { fr: "calculé pour le Maroc.", ar: "محسوب للمغرب.", en: "calculated for Morocco." },
+  "home.subtitle": { fr: "Composez un build cohérent, estimez chaque dirham et comparez le neuf à l'occasion. Sans compte, sans fausses annonces — des choix techniques expliqués.", ar: "كوّن بناءً متناسقاً، قدّر كل درهم، وقارن الجديد بالمستعمل. دون حساب ودون إعلانات وهمية — خيارات تقنية مشروحة.", en: "Compose a coherent build, understand every dirham and compare new against used. No account, no fake listings — technical choices explained." },
+  "home.cta.build": { fr: "Commencer mon build", ar: "ابدأ بناء حاسوبي", en: "Start my build" },
+  "home.cta.smart": { fr: "Générer avec un budget", ar: "أنشئ حسب الميزانية", en: "Generate from a budget" },
+  "home.trust.mad": { fr: "Prix en MAD", ar: "الأسعار بالدرهم", en: "Prices in MAD" },
+  "home.trust.local": { fr: "Données gardées sur votre appareil", ar: "البيانات محفوظة على جهازك", en: "Data kept on your device" },
+  "home.trust.compat": { fr: "Compatibilité vérifiée", ar: "توافق متحقق منه", en: "Compatibility checked" },
+  "home.visual.caption": { fr: "Aperçu schématique · pas à l'échelle", ar: "عرض تخطيطي · ليس بالمقياس", en: "Schematic preview · not to scale" },
+  "home.stats.components": { fr: "composants de référence", ar: "مكوّن مرجعي", en: "reference components" },
+  "home.stats.categories": { fr: "catégories reliées ensemble", ar: "فئات مترابطة", en: "interconnected categories" },
+  "home.stats.usecases": { fr: "profils d'usage couverts", ar: "ملفات استخدام مغطاة", en: "use-case profiles" },
+  "home.stats.mock": { fr: "faux vendeur inventé", ar: "بائع وهمي مُختلق", en: "invented seller" },
+  "hero.trust.cta": { fr: "Comment nous estimons", ar: "كيف نقدّر", en: "How we estimate" },
+  "home.guides.eyebrow": { fr: "Guides d’achat", ar: "أدلة الشراء", en: "Buying guides" },
+  "home.guides.subtitle": { fr: "Des explications concrètes, sans FPS inventés ni promesses de vendeur.", ar: "شروحات عملية، دون FPS مختلقة أو وعود بائعين.", en: "Concrete explanations without invented FPS or seller promises." },
+  "home.guides.note": { fr: "Les guides sont pédagogiques et les prix cités restent des estimations de démonstration.", ar: "الأدلة تعليمية والأسعار المذكورة تبقى تقديرات تجريبية.", en: "Guides are educational and quoted prices remain demo estimates." },
+  "home.modes.used.cta": { fr: "Explorer l’occasion", ar: "استكشف المستعمل", en: "Explore used" },
+};
