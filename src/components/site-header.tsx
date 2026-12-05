@@ -27,7 +27,7 @@ const secondaryLinks = [
   { href: "/compare", key: "nav.compare" },
   { href: "/dashboard", key: "nav.dashboard" },
   { href: "/admin", key: "nav.admin" },
-];
+].filter((link) => link.href !== "/admin" || process.env.NODE_ENV !== "production");
 
 export function SiteHeader() {
   const { t, locale, setLocale } = useI18n();
