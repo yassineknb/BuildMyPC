@@ -19,12 +19,12 @@ export function BudgetLauncher() {
   const percent = ((budget - 2000) / (50000 - 2000)) * 100;
 
   return (
-    <section className="container-page py-16 lg:py-20">
+    <section className="container-page py-16 lg:py-20" data-reveal>
       <div className="relative overflow-hidden rounded-[26px] border border-[var(--border-strong)] bg-[var(--surface)] p-5 shadow-[var(--shadow-soft)] sm:p-8 lg:p-10">
         <div className="absolute end-0 top-0 h-64 w-64 rounded-full bg-[var(--secondary)] opacity-[.06] blur-3xl" aria-hidden="true" />
         <div className="relative grid gap-10 lg:grid-cols-[.95fr_1.05fr] lg:items-center">
           <div>
-            <p className="eyebrow mb-3 flex items-center gap-2"><Sparkles className="h-3 w-3 text-[var(--secondary)]" />Smart Build</p>
+            <p className="eyebrow mb-3 flex items-center gap-2"><Sparkles className="h-3 w-3 text-[var(--secondary)]" />{t("nav.smart")}</p>
             <h2 className="max-w-lg text-balance text-[clamp(26px,3.4vw,38px)] font-[650] tracking-[-.045em]">{t("home.budget.title")}</h2>
             <p className="mt-3 max-w-lg text-[13px] leading-relaxed text-muted">{t("home.budget.subtitle")}</p>
             <p className="mt-5 flex items-center gap-2 text-[11px] text-subtle"><Calculator className="h-3.5 w-3.5" />{t("home.budget.note")}</p>

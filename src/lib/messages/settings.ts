@@ -1,7 +1,7 @@
 import type { Entry } from "./types";
 export const settingsMessages: Record<string, Entry> = {
   "settings.eyebrow": { fr: "Préférences", ar: "التفضيلات", en: "Preferences" },
-  "settings.title": { fr: "Un espace à votre mesure.", ar: "مساحة على مقاسك.", en: "A workspace that fits you." },
+  "settings.title": {"en":"Settings","fr":"Préférences","ar":"الإعدادات"},
   "settings.subtitle": { fr: "Apparence, langue, ville et données locales. Tout est conservé sur cet appareil et peut être effacé à tout moment.", ar: "المظهر واللغة والمدينة والبيانات المحلية. كل شيء محفوظ على هذا الجهاز ويمكن حذفه في أي وقت.", en: "Appearance, language, city and local data. Everything is kept on this device and can be erased at any time." },
   "settings.appearance": { fr: "Apparence", ar: "المظهر", en: "Appearance" },
   "settings.appearanceBody": { fr: "Le thème suit votre choix, sans clignotement au chargement.", ar: "يتبع المظهر اختيارك دون وميض عند التحميل.", en: "The theme follows your choice, without a flash on load." },
@@ -16,7 +16,7 @@ export const settingsMessages: Record<string, Entry> = {
   "settings.defaults": { fr: "Valeurs par défaut", ar: "القيم الافتراضية", en: "Defaults" },
   "settings.mode": { fr: "Mode d'achat par défaut", ar: "وضع الشراء الافتراضي", en: "Default buying mode" },
   "settings.modeBody": { fr: "Utilisé lors d'une réinitialisation du build. Le mode actuel reste modifiable dans le configurateur.", ar: "يُستخدم عند إعادة ضبط البناء. يمكن تغيير الوضع الحالي في المُكوِّن.", en: "Used when resetting a build. The current mode remains editable in the builder." },
-  "settings.badgesHonesty": { fr: "Les badges d'estimation restent toujours visibles : ils distinguent une référence de démonstration d'un prix vérifié.", ar: "تبقى شارات التقدير ظاهرة دائمًا لتمييز المرجع التجريبي عن السعر المؤكد.", en: "Estimate badges always remain visible: they distinguish a demo reference from a verified price." },
+  "settings.badgesHonesty": {"en":"Prices may include sold-out parts. Open the shop link to confirm availability.","fr":"Les prix incluent parfois des pièces épuisées. Vérifiez le stock chez le vendeur.","ar":"قد تشمل الأسعار قطعاً نافدة. افتح رابط المتجر للتحقق من التوفر."},
   "settings.motion": { fr: "Réduire les animations", ar: "تقليل الحركات", en: "Reduce motion" },
   "settings.motionBody": { fr: "Respecte aussi automatiquement le réglage système.", ar: "يحترم أيضًا إعداد النظام تلقائيًا.", en: "Also automatically respects your system setting." },
   "settings.data": { fr: "Données locales", ar: "البيانات المحلية", en: "Local data" },
@@ -29,6 +29,6 @@ export const settingsMessages: Record<string, Entry> = {
   "settings.resetConfirm": { fr: "Effacer définitivement tous les builds, préférences et ajustements de prix de cet appareil ?", ar: "حذف جميع البناءات والتفضيلات وتعديلات الأسعار نهائيًا من هذا الجهاز؟", en: "Permanently erase all builds, preferences and price overrides from this device?" },
   "settings.cleared": { fr: "Données locales effacées.", ar: "تم مسح البيانات المحلية.", en: "Local data erased." },
   "settings.saved": { fr: "Préférences enregistrées.", ar: "تم حفظ التفضيلات.", en: "Preferences saved." },
-  "settings.demo": { fr: "Prix de démonstration · pas de compte · pas de synchronisation", ar: "أسعار تجريبية · لا حساب · لا مزامنة", en: "Demo prices · no account · no sync" },
+  "settings.demo": {"en":"Saved in this browser only","fr":"Enregistré dans ce navigateur uniquement","ar":"محفوظ في هذا المتصفح فقط"},
   "settings.admin": { fr: "Aller à l'administration locale", ar: "الانتقال إلى الإدارة المحلية", en: "Go to local administration" },
 };

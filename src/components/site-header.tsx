@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Bookmark, Command, Menu, Moon, Search, Sun, X } from "lucide-react";
+import { ArrowRight, Bookmark, Command, Menu, Moon, Search, Sun, X } from "lucide-react";
 import { useI18n } from "@/lib/i18n";
 import { useTheme } from "@/lib/theme";
 import { useBuildStore } from "@/lib/store";
@@ -13,7 +13,7 @@ import { Logo } from "./logo";
 import { CommandPalette } from "./command-palette";
 
 const primaryLinks = [
-  { href: "/builder", key: "nav.builder" },
+  { href: "/showroom", key: "nav.showroom" },
   { href: "/smart-build", key: "nav.smart" },
   { href: "/catalog", key: "nav.catalog" },
   { href: "/used", key: "nav.used" },
@@ -21,6 +21,7 @@ const primaryLinks = [
 ];
 
 const secondaryLinks = [
+  {href:"/saved",key:"nav.saved"}, {href:"/settings",key:"nav.settings"},
   { href: "/estimator", key: "nav.estimator" },
   { href: "/upgrade", key: "nav.upgrade" },
   { href: "/prices", key: "nav.prices" },
@@ -32,6 +33,7 @@ const secondaryLinks = [
 export function SiteHeader() {
   const { t, locale, setLocale } = useI18n();
   const { resolved, setTheme } = useTheme();
+  const themeAction = resolved === "light" ? {en:"Switch to dark theme",fr:"Activer le thème sombre",ar:"تفعيل المظهر الداكن"}[locale] : {en:"Switch to light theme",fr:"Activer le thème clair",ar:"تفعيل المظهر الفاتح"}[locale];
   const pathname = usePathname();
   const [mounted, setMounted] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
@@ -56,13 +58,14 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="no-print sticky top-0 z-50 border-b border-line bg-[color-mix(in_srgb,var(--background)_82%,transparent)] backdrop-blur-xl">
+      <Link className="ticker no-print" href="/prices">{{en:"Morocco · Compare PC part prices in MAD",fr:"Maroc · Comparez les prix des composants en MAD",ar:"المغرب · قارن أسعار القطع بالدرهم"}[locale]}</Link>
+      <header className="topbar no-print sticky top-0 z-50 border-b border-line bg-[color-mix(in_srgb,var(--background)_82%,transparent)] backdrop-blur-xl">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-7">
             <Logo />
             <nav aria-label={t("nav.tools")} className="hidden items-center gap-0.5 lg:flex">
               {primaryLinks.map((link) => (
-                <Link key={link.href} href={link.href} className={cn("rounded-lg px-3 py-2 text-[12.5px] font-medium transition-colors", active(link.href) ? "bg-[var(--primary-soft)] text-[var(--primary-text)]" : "text-muted hover:text-foreground")}>
+                <Link key={link.href} href={link.href} aria-current={active(link.href)?"page":undefined} className={cn("rounded-lg px-3 py-2 text-[12.5px] font-medium transition-colors", active(link.href) ? "bg-[var(--primary-soft)] text-[var(--primary-text)]" : "text-muted hover:text-foreground")}>
                   {t(link.key)}
                 </Link>
               ))}
@@ -72,8 +75,8 @@ export function SiteHeader() {
           <div className="flex items-center gap-1.5">
             <button type="button" onClick={() => setSearchOpen(true)} className="btn btn-secondary btn-sm !rounded-lg text-muted" aria-label={t("common.search")}>
               <Search className="h-3.5 w-3.5" aria-hidden="true" />
-              <span className="hidden xl:inline">{t("common.search")}</span>
-              <span className="hidden items-center gap-0.5 xl:flex"><Command className="ms-2 h-2.5 w-2.5" />K</span>
+
+              <span className="hidden items-center gap-0.5 xl:flex">{t("common.search")}</span>
             </button>
             <Link href="/saved" className="btn btn-ghost btn-icon relative" aria-label={t("nav.saved")}>
               <Bookmark className="h-4 w-4" />
@@ -86,10 +89,10 @@ export function SiteHeader() {
                 </button>
               ))}
             </div>
-            <button type="button" onClick={() => setTheme(resolved === "dark" ? "light" : "dark")} className="btn btn-ghost btn-icon" aria-label={t("nav.theme")}>
+            <button type="button" onClick={() => setTheme(resolved === "dark" ? "light" : "dark")} className="btn btn-ghost btn-icon theme-switch" aria-label={themeAction} title={themeAction}>
               {resolved === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <button type="button" onClick={() => setMenuOpen(true)} className="btn btn-ghost btn-icon lg:hidden" aria-label={t("nav.openMenu")} aria-expanded={menuOpen}>
+            <Link href="/builder" className="glass-action nav-build">{{fr:"Créer mon PC",en:"Start Building",ar:"ابدأ التجميع"}[locale]}<ArrowRight size={18}/></Link><button type="button" onClick={() => setMenuOpen(true)} className="btn btn-ghost btn-icon all-menu" aria-label={t("nav.openMenu")} aria-expanded={menuOpen}>
               <Menu className="h-5 w-5" />
             </button>
           </div>
@@ -97,14 +100,14 @@ export function SiteHeader() {
       </header>
 
       {menuOpen && (
-        <div className="fixed inset-0 z-[70] lg:hidden" role="dialog" aria-modal="true" aria-label={t("nav.openMenu")}>
+        <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label={t("nav.openMenu")}>
           <div className="absolute inset-0 bg-black/65 backdrop-blur-sm" onClick={() => setMenuOpen(false)} />
           <div ref={menuRef} tabIndex={-1} className="absolute inset-y-0 end-0 flex w-[min(340px,88vw)] flex-col overflow-y-auto border-s border-line bg-[var(--surface)] p-5 shadow-2xl">
             <div className="mb-6 flex items-center justify-between">
               <Logo />
               <button type="button" data-autofocus className="btn btn-ghost btn-icon" onClick={() => setMenuOpen(false)} aria-label={t("nav.closeMenu")}><X className="h-5 w-5" /></button>
             </div>
-            <nav className="space-y-1" aria-label={t("nav.openMenu")}>
+            <button type="button" className="btn btn-secondary mb-3" onClick={()=>{setMenuOpen(false);setSearchOpen(true)}}><Search size={16}/>{t("common.search")}</button><nav className="space-y-1" aria-label={t("nav.openMenu")}>
               {[...primaryLinks, ...secondaryLinks].map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)} className={cn("flex items-center justify-between rounded-xl px-3 py-3 text-[14px] font-medium", active(link.href) ? "bg-[var(--primary-soft)] text-[var(--primary-text)]" : "text-muted hover:bg-[var(--elevated)] hover:text-foreground")}>
                   {t(link.key)}
@@ -113,7 +116,7 @@ export function SiteHeader() {
               ))}
             </nav>
             <div className="mt-6 border-t border-line pt-5">
-              <p className="eyebrow mb-3">{t("nav.language")}</p>
+              <button className="btn btn-secondary mb-4" onClick={()=>setTheme(resolved==="dark"?"light":"dark")}>{resolved==="dark"?<Sun size={16}/>:<Moon size={16}/>}{themeAction}</button><p className="eyebrow mb-3">{t("nav.language")}</p>
               <div className="flex gap-2">
                 {(["fr", "ar", "en"] as const).map((code) => (
                   <button key={code} type="button" onClick={() => setLocale(code)} className={cn("chip flex-1 justify-center uppercase", locale === code && "chip-active")} aria-pressed={locale === code}>{code}</button>

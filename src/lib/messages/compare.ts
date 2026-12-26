@@ -1,8 +1,8 @@
 import type { Entry } from "./types";
 export const compareMessages: Record<string, Entry> = {
   "compare.eyebrow": { fr: "Comparateur de composants", ar: "مقارن المكونات", en: "Component comparison" },
-  "compare.title": { fr: "Comparez les choix, pas les slogans.", ar: "قارن الخيارات، لا الشعارات.", en: "Compare the choices, not the slogans." },
-  "compare.subtitle": { fr: "Même catégorie, mêmes lignes, prix neuf et occasion côte à côte. L'indice de performance est relatif au catalogue local.", ar: "نفس الفئة، نفس الصفوف، السعر الجديد والمستعمل جنبًا إلى جنب. مؤشر الأداء نسبي للكتالوج المحلي.", en: "Same category, same rows, new and used prices side by side. The performance index is relative to the local catalog." },
+  "compare.title": {"en":"Compare PC parts","fr":"Comparer les composants","ar":"مقارنة القطع"},
+  "compare.subtitle": { fr: "Même catégorie, mêmes lignes, prix neuf et occasion côte à côte. L'indice de performance est relatif au catalogue local.", ar: "نفس الفئة، نفس الصفوف، السعر الجديد والمستعمل جنبًا إلى جنب. مؤشر الأداء نسبي للكتالوج المحلي.", en: "Select parts of the same type to compare specifications and prices." },
   "compare.category": { fr: "Catégorie", ar: "الفئة", en: "Category" },
   "compare.search": { fr: "Filtrer les références…", ar: "تصفية المراجع…", en: "Filter references…" },
   "compare.select": { fr: "Sélectionnez 2 à 4 composants", ar: "اختر من 2 إلى 4 مكونات", en: "Select 2 to 4 components" },
@@ -17,9 +17,9 @@ export const compareMessages: Record<string, Entry> = {
   "compare.noCompat": { fr: "Build vide", ar: "بناء فارغ", en: "Empty build" },
   "compare.remove": { fr: "Retirer de la comparaison", ar: "إزالة من المقارنة", en: "Remove from comparison" },
   "compare.clear": { fr: "Tout effacer", ar: "مسح الكل", en: "Clear all" },
-  "compare.demo": { fr: "Comparaison de démonstration · prix estimatifs · aucune offre vendeur", ar: "مقارنة تجريبية · أسعار تقديرية · لا عروض بائعين", en: "Demo comparison · estimated prices · no seller offers" },
+  "compare.demo": {"en":"Prices may include sold-out parts. Open the shop link to confirm availability.","fr":"Les prix incluent parfois des pièces épuisées. Vérifiez le stock chez le vendeur.","ar":"قد تشمل الأسعار قطعاً نافدة. افتح رابط المتجر للتحقق من التوفر."},
   "builds.eyebrow": { fr: "Comparaison de builds", ar: "مقارنة البناءات", en: "Build comparison" },
-  "builds.title": { fr: "Deux builds. Une décision chiffrée.", ar: "بناءان. قرار بالأرقام.", en: "Two builds. One quantified decision." },
+  "builds.title": { fr: "Deux builds. Une décision chiffrée.", ar: "بناءان. قرار بالأرقام.", en: "Compare saved PCs" },
   "builds.subtitle": { fr: "Comparez les configurations sauvegardées : coût total, budget, compatibilité et composants clés.", ar: "قارن التكوينات المحفوظة: التكلفة الإجمالية والميزانية والتوافق والمكونات الأساسية.", en: "Compare saved configurations: total cost, budget, compatibility and key parts." },
   "builds.empty": { fr: "Aucun build sélectionné", ar: "لا يوجد بناء محدد", en: "No build selected" },
   "builds.emptyBody": { fr: "Créez et enregistrez des builds, puis ajoutez-en 2 à 4 à cette comparaison.", ar: "أنشئ واحفظ بناءات، ثم أضف 2 إلى 4 لهذه المقارنة.", en: "Create and save builds, then add 2 to 4 to this comparison." },
@@ -39,5 +39,5 @@ export const compareMessages: Record<string, Entry> = {
   "builds.load": { fr: "Charger", ar: "تحميل", en: "Load" },
   "builds.newBuild": { fr: "Nouveau build", ar: "بناء جديد", en: "New build" },
   "builds.max": { fr: "4 builds maximum.", ar: "4 بناءات كحد أقصى.", en: "4 builds maximum." },
-  "builds.demo": { fr: "Prix estimatifs de démonstration · pas de stock vérifié", ar: "أسعار تقديرية تجريبية · لا مخزون مؤكد", en: "Demo estimated prices · no verified stock" },
+  "builds.demo": {"en":"Prices may include sold-out parts. Open the shop link to confirm availability.","fr":"Les prix incluent parfois des pièces épuisées. Vérifiez le stock chez le vendeur.","ar":"قد تشمل الأسعار قطعاً نافدة. افتح رابط المتجر للتحقق من التوفر."},
 };

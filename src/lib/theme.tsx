@@ -23,6 +23,7 @@ function applyTheme(theme: Theme): "dark" | "light" {
   const resolved = theme === "system" ? systemTheme() : theme;
   document.documentElement.dataset.theme = resolved;
   document.documentElement.style.colorScheme = resolved;
+  document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]').forEach(meta=>{meta.content=resolved==="light"?"#f6f7fa":"#0e0f13"});
   return resolved;
 }
 
@@ -40,6 +41,15 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
     setThemeState(stored);
     setResolved(applyTheme(stored));
+    const sync = (event: StorageEvent) => {
+      if (event.key !== STORAGE_KEY && event.key !== null) return;
+      const value = event.newValue;
+      const next = value === "light" || value === "system" ? value : "dark";
+      setThemeState(next);
+      setResolved(applyTheme(next));
+    };
+    window.addEventListener("storage", sync);
+    return () => window.removeEventListener("storage", sync);
   }, []);
 
   useEffect(() => {

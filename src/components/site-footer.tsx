@@ -1,80 +1,23 @@
+"use client";
 import Link from "next/link";
-import { Database, ShieldCheck } from "lucide-react";
-import { Logo } from "./logo";
+import {Logo} from "./logo";
+import {useI18n} from "@/lib/i18n";
 
-const columns = [
-  {
-    title: "Construire",
-    links: [
-      { href: "/builder", label: "Configurateur" },
-      { href: "/smart-build", label: "Smart Build" },
-      { href: "/catalog", label: "Catalogue" },
-      { href: "/used", label: "Marché de l'occasion" },
-    ],
-  },
-  {
-    title: "Décider",
-    links: [
-      { href: "/estimator", label: "Estimer mon PC" },
-      { href: "/upgrade", label: "Conseil d'upgrade" },
-      { href: "/compare", label: "Comparateur" },
-      { href: "/prices", label: "Historique des prix" },
-    ],
-  },
-  {
-    title: "Apprendre",
-    links: [
-      { href: "/guides", label: "Guides d'achat" },
-      { href: "/methodology", label: "Méthodologie des prix" },
-      { href: "/settings", label: "Préférences" },
-      { href: "/dashboard", label: "Mon espace" },
-    ],
-  },
+const groups=[
+ [["builder","builder"],["smart-build","smart"],["showroom","showroom"],["saved","saved"]],
+ [["catalog","catalog"],["used","used"],["prices","prices"],["compare","compare"]],
+ [["guides","guides"],["upgrade","upgrade"],["estimator","estimator"],["settings","settings"]]
 ];
-
-export function SiteFooter() {
-  return (
-    <footer className="no-print mt-20 border-t border-line">
-      <div className="container-page py-12">
-        <div className="grid gap-10 lg:grid-cols-[1.3fr_2fr]">
-          <div>
-            <Logo />
-            <p className="mt-4 max-w-sm text-[12.5px] leading-relaxed text-muted">
-              Le configurateur PC pensé pour le marché marocain. Des prix en MAD, des choix expliqués, et une transparence assumée sur ce qui est vérifié — et ce qui ne l'est pas encore.
-            </p>
-            <div className="mt-5 flex flex-wrap gap-2">
-              <span className="badge badge-warning">Estimations de démonstration</span>
-              <span className="badge badge-muted">Sans compte</span>
-            </div>
-          </div>
-          <div className="grid grid-cols-2 gap-8 sm:grid-cols-3">
-            {columns.map((column) => (
-              <div key={column.title}>
-                <h2 className="eyebrow mb-3">{column.title}</h2>
-                <ul className="space-y-2">
-                  {column.links.map((link) => (
-                    <li key={link.href}><Link href={link.href} className="inline-flex min-h-6 items-center text-[12.5px] text-muted transition-colors hover:text-foreground">{link.label}</Link></li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-        </div>
-        <div className="mt-10 grid gap-4 border-t border-line pt-6 md:grid-cols-2">
-          <div className="flex items-start gap-2.5 text-[11px] leading-relaxed text-subtle">
-            <Database className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <p>BuildMyPC.ma n'affiche ni vendeurs, ni stocks, ni remises en direct. Les prix sont des <strong className="font-semibold text-muted">estimations de référence</strong> construites à partir de fourchettes de marché, pas des offres commerciales. Les flux enseignes ne sont pas encore connectés.</p>
-          </div>
-          <div className="flex items-start gap-2.5 text-[11px] leading-relaxed text-subtle">
-            <ShieldCheck className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden="true" />
-            <p>Les conseils de compatibilité incluent un contrôle des connecteurs d'alimentation et des dégagements physiques. Une estimation ne remplace pas la vérification du BIOS, des dimensions exactes et de la garantie du vendeur.</p>
-          </div>
-        </div>
-        <div className="mt-6 flex flex-col justify-between gap-3 border-t border-line pt-5 text-[10.5px] text-subtle sm:flex-row">
-          <p>© {new Date().getFullYear()} BuildMyPC.ma — projet indépendant, non affilié aux marques citées.</p>
-          <div className="flex flex-wrap gap-x-4 gap-y-1"><Link href="/methodology" className="inline-flex min-h-6 items-center hover:text-foreground">Méthodologie</Link><Link href="/settings" className="inline-flex min-h-6 items-center hover:text-foreground">Confidentialité</Link><Link href="/admin" className="inline-flex min-h-6 items-center hover:text-foreground">Administration</Link></div>
-        </div>
-      </div>
-    </footer>
-  );
+export function SiteFooter(){
+ const {locale,t}=useI18n();
+ const headings={
+  en:["Plan your PC","Find parts","Help & tools","Your builds are saved in this browser. No account needed.","How prices work"],
+  fr:["Créer mon PC","Trouver des pièces","Aide et outils","Vos configurations sont enregistrées dans ce navigateur, sans compte.","Comprendre les prix"],
+  ar:["خطط لحاسوبك","ابحث عن القطع","مساعدة وأدوات","تُحفظ تجميعاتك في هذا المتصفح دون حساب.","كيف نحسب الأسعار"]
+ }[locale];
+ return <footer className="no-print site-end container-page">
+ <div><Logo/><p>{headings[3]}</p><Link href="/dashboard">{t("nav.dashboard")} →</Link></div>
+ {groups.map((group,i)=><section key={i}><h2>{headings[i]}</h2>{group.map(([href,key])=><Link key={key} href={"/"+href}>{t("nav."+key)}</Link>)}</section>)}
+ <aside><span>{t("common.estimatedNote")}</span><Link href="/methodology">{headings[4]} ↗</Link></aside>
+ </footer>
 }

@@ -1,3 +1,31 @@
+# BuildMyPC · Morocco
+
+For installation, price updates and 3D model coverage, see [Setup and coverage](LIVE-UPDATE.md).
+
+## First visit
+
+- Use the sun or moon button in the header to change the theme. Settings also lets you follow your device's light or dark preference.
+- For a first PC, use the guided builder and enter your budget in dirhams. Any whole number from 2,000 to 100,000 works.
+- In the catalog, select New or Used to see offers in that condition. With All selected, your preferred condition takes priority if it meets the price and stock filters. Check the offer date and availability before you buy.
+
+## Development
+
+The main color palettes live in src/app/themes.css. Run npm test after changing the theme or catalog logic. The tests include text contrast checks and combinations of budget, stock and condition filters.
+
+See [Guided builder](GUIDED-BUILDER.md) for earlier design notes.
+
+## Archived release notes
+
+The following snapshots describe earlier releases. See the setup link above for current prices and model coverage.
+
+## December 24, 2026 update
+
+The price data in src/lib/market.ts supersedes the old demo prices described below. The 131 listings include sold-out reference prices and import offers. Check actual stock, shipping, warranty and exact SKU before purchase. This snapshot does not refresh automatically. Used offers exist for four GPUs. No fully used system can be priced from these listings. Hybrid builds use new parts where used prices are missing.
+
+The product gallery uses representative photos. Variants, packaging and board partners can differ. The assembled photo is illustrative and the rotatable layout approximates placement. See IMAGE_CREDITS.md for sources and review rights before publishing.
+
+## Original project notes (historical)
+
 <div align="center">
 
 <img src="src/app/icon.svg" alt="BuildMyPC.ma" width="78" height="78" />

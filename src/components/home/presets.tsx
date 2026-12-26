@@ -10,7 +10,7 @@ import { DemoBadge, SectionHeading } from "@/components/ui";
 export function HomePresets() {
   const { t, locale } = useI18n();
   return (
-    <section className="container-page py-4 lg:py-8">
+    <section className="container-page py-4 lg:py-8" data-reveal>
       <SectionHeading title={t("home.presets.title")} description={t("home.presets.subtitle")} action={<Link href="/catalog" className="btn btn-ghost btn-sm hidden sm:inline-flex">{t("common.viewAll")}<ArrowUpRight className="h-3.5 w-3.5 rtl:rotate-90" /></Link>} />
       <div className="stagger grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {PRESET_BUILDS.map((build) => {

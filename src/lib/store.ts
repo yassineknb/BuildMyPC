@@ -101,7 +101,7 @@ export const useBuildStore = create<BuildState>()(
           delete components[category];
           return { current: { ...state.current, components, updatedAt: new Date().toISOString() } };
         }),
-      setName: (name) => set((state) => ({ current: { ...state.current, name: name.trim().slice(0, 80) || "Mon build", updatedAt: new Date().toISOString() } })),
+      setName: (name) => set((state) => ({ current: { ...state.current, name: name.slice(0, 80), updatedAt: new Date().toISOString() } })),
       setMode: (mode) =>
         set((state) => {
           const components: Record<string, BuildComponentSelection | undefined> = {};
@@ -132,7 +132,7 @@ export const useBuildStore = create<BuildState>()(
       setUseCase: (useCase) => set((state) => ({ current: { ...state.current, useCase, updatedAt: new Date().toISOString() } })),
       resetBuild: () =>
         set((state) => ({
-          current: makeBuild({ name: state.current.name, mode: state.preferences.defaultMode, budget: state.current.budget, useCase: state.current.useCase }),
+          current: makeBuild({ mode: state.preferences.defaultMode }),
         })),
       loadBuild: (build) =>
         set((state) => {

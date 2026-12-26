@@ -45,25 +45,25 @@ export function createUpgradePlan(input: UpgradeInput, overrides: Record<string,
     if (!UPGRADABLE.includes(category)) continue;
     if (suggestions.length >= 3) break;
     const current = working[category];
-    const condition = preferredCondition(category, input.mode);
+    const pref = preferredCondition(category, input.mode);
     const candidates = getProductsByCategory(category)
       .filter((product) => !current || product.id !== current.id)
       .map((product) => {
-        const price = effectivePrice(product, condition, overrides);
+        const condition=input.mode==="hybrid"&&effectivePrice(product,pref,overrides)===null?"new":pref;const price = effectivePrice(product, condition, overrides);
         const candidateParts = { ...working, [category]: product } as Parts;
         const compatibility = analyzeCompatibility(candidateParts);
         const score = performanceForUseCase(candidateParts, input.useCase);
         const delta = score - performanceForUseCase(working, input.useCase);
-        return { product, price, delta, compatible: compatibility.status !== "incompatible", score };
+        return { product, condition,price, delta, compatible: compatibility.status !== "incompatible", score };
       })
-      .filter((item) => item.compatible && item.price !== null && item.price > 0 && item.delta >= 3)
+      .filter((item) => (item.product.specs.ram?.capacityGb??0)>=(current?.specs.ram?.capacityGb??0)&&(item.product.specs.storage?.capacityGb??0)>=(current?.specs.storage?.capacityGb??0)&&item.compatible && item.price !== null && item.price > 0 && item.delta >= 3)
       .sort((a, b) => (b.delta / (b.price as number)) - (a.delta / (a.price as number)));
     const pick = candidates.find((item) => (item.price as number) <= input.budget - spent);
     if (!pick) continue;
     const product = pick.product;
     spent += pick.price as number;
     working = { ...working, [category]: product };
-    suggestions.push({ id: uid("up"), category, product, condition, cost: pick.price as number, delta: Math.round(pick.delta), reason: "bottleneck" });
+    suggestions.push({ id: uid("up"), category, product, condition:pick.condition, cost: pick.price as number, delta: Math.round(pick.delta), reason: "bottleneck" });
   }
 
   const projected = performanceForUseCase(working, input.useCase);

@@ -1,23 +1,5 @@
+import { listingPrices } from "../market";
 import type { DataSource, PriceInfo, Product } from "@/lib/types";
-
-const CHECKED = "2026-11-20";
-const MONTHS = ["2026-06-01", "2026-07-01", "2026-08-01", "2026-09-01", "2026-10-01", "2026-11-01"];
-const CURVE = [1.035, 1.025, 1.012, 0.994, 0.985, 1];
-
-function demoPrice(newPrice: number | null, usedPrice: number | null, confidence: PriceInfo["confidence"] = "low"): PriceInfo {
-  const newRange: [number, number] | null = newPrice ? [Math.round(newPrice * 0.93 / 10) * 10, Math.round(newPrice * 1.08 / 10) * 10] : null;
-  const usedRange: [number, number] | null = usedPrice ? [Math.round(usedPrice * 0.86 / 10) * 10, Math.round(usedPrice * 1.12 / 10) * 10] : null;
-  return {
-    newPrice, usedPrice, newRange, usedRange, currency: "MAD", confidence,
-    lastChecked: CHECKED, sampleSize: 0, sourceId: "demo-reference", priceType: "demo-estimate",
-    history: MONTHS.map((date, i) => ({
-      date,
-      newPrice: newPrice ? Math.round(newPrice * CURVE[i] / 10) * 10 : null,
-      usedPrice: usedPrice ? Math.round(usedPrice * CURVE[i] / 5) * 5 : null,
-      kind: "demo-series" as const,
-    })),
-  };
-}
 
 export type ProductSeed = Omit<Product, "price" | "availability" | "color"> & {
   price: [number | null, number | null];
@@ -30,7 +12,7 @@ export function make(seed: ProductSeed): Product {
     storage: "#FBBF24", cooler: "#60A5FA", psu: "#F87171", case: "#94A3B8",
     fans: "#2DD4BF", monitor: "#F472B6", keyboard: "#C084FC", mouse: "#FB7185", networking: "#38BDF8",
   };
-  return { ...seed, price: demoPrice(seed.price[0], seed.price[1]), availability: "demo-range", color: seed.color ?? colors[seed.category] ?? "#818CF8" };
+  return { ...seed, price: listingPrices(seed.id), availability: "listed", color: seed.color ?? colors[seed.category] ?? "#818CF8" };
 }
 
 export const DEMO_REFERENCE_SOURCE = {

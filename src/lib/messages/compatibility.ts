@@ -1,9 +1,9 @@
 import type { Entry } from "./types";
 export const compatibilityMessages: Record<string, Entry> = {
   "compat.status.compatible": { fr: "Compatible", ar: "متوافق", en: "Compatible" },
-  "compat.status.warnings": { fr: "Compatible avec réserves", ar: "متوافق مع تنبيهات", en: "Compatible with caveats" },
+  "compat.status.warnings": { fr: "À vérifier", ar: "متوافق مع تنبيهات", en: "Check fit" },
   "compat.status.incompatible": { fr: "Incompatible", ar: "غير متوافق", en: "Incompatible" },
-  "compat.status.insufficient": { fr: "Configuration incomplète", ar: "تكوين غير مكتمل", en: "Incomplete configuration" },
+  "compat.status.insufficient": { fr: "Configuration incomplète", ar: "تكوين غير مكتمل", en: "More parts needed" },
   "compat.score": { fr: "Indice de compatibilité interne", ar: "مؤشر التوافق الداخلي", en: "Internal compatibility index" },
   "compat.scoreNote": { fr: "Règles heuristiques, pas un label de qualité ni une garantie de montage. Vérifiez les caractéristiques constructeur avant d'acheter.", ar: "قواعد تقديرية، ليست شهادة جودة ولا ضمانًا للتركيب. تحقق من مواصفات الشركة المصنعة قبل الشراء.", en: "Heuristic rules, not a quality label or build guarantee. Verify manufacturer specifications before buying." },
   "compat.limitationsTitle": { fr: "Ce que le moteur ne vérifie pas", ar: "ما لا يتحقق منه المحرك", en: "What the engine does not check" },

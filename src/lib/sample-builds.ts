@@ -25,7 +25,7 @@ export const PRESET_BUILDS: PresetBuild[] = [
   },
   {
     ...preset("creator-1440p", "Créateur 1440p", "hybrid", 20000, "video-editing", {
-      cpu: sel("cpu-r7-7800x3d", "used"), motherboard: sel("mb-b650m"), ram: sel("ram-32-ddr5", "used"), gpu: sel("gpu-rtx-4070-super", "used"),
+      cpu: sel("cpu-r7-7800x3d"), motherboard: sel("mb-b650m"), ram: sel("ram-32-ddr5"), gpu: sel("gpu-rtx-4070-super", "used"),
       storage: sel("ssd-sn850x-2tb"), cooler: sel("cool-aio240"), psu: sel("psu-rme750"), case: sel("case-lancool216"), fans: sel("fans-uni-3"),
     }),
     tagline: "Montage 4K, jeu 1440p et marge d'évolution.", audience: "Création · gaming 1440p", accent: "#A78BFA",
@@ -47,3 +47,14 @@ export const PRESET_BUILDS: PresetBuild[] = [
 ];
 
 export const PRESET_BY_ID = new Map(PRESET_BUILDS.map((build) => [build.id, build]));
+
+
+export function presetName(build: Build,locale:"en"|"fr"|"ar") {
+  const names: Record<string, Record<"en"|"fr"|"ar",string>> = {
+    "preset-sniper-1080p": {en:"1080p gaming",fr:"Jeu en 1080p",ar:"ألعاب 1080p"},
+    "preset-creator-1440p": {en:"Video editing",fr:"Montage vidéo",ar:"تحرير الفيديو"},
+    "preset-studio-4k": {en:"4K gaming",fr:"Jeu en 4K",ar:"ألعاب 4K"},
+    "preset-office-essential": {en:"Office & study",fr:"Bureautique et études",ar:"المكتب والدراسة"}
+  };
+  return names[build.id]?.[locale] ?? build.name;
+}

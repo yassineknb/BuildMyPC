@@ -2,7 +2,7 @@ import type { Entry } from "./types";
 export const estimatorMessages: Record<string, Entry> = {
   "estimator.eyebrow": { fr: "Estimateur de PC", ar: "مقدّر الحاسوب", en: "PC estimator" },
   "estimator.title": { fr: "Combien vaut votre PC aujourd'hui ?", ar: "كم يساوي حاسوبك اليوم؟", en: "What is your PC worth today?" },
-  "estimator.subtitle": { fr: "Une estimation locale et transparente, basée sur les fourchettes occasion du jeu de démonstration, l'âge déclaré et l'état. Ce n'est pas une offre de rachat ni un prix de vendeur.", ar: "تقدير محلي وشفاف، مبني على نطاقات المستعمل في البيانات التجريبية والعمر المعلن والحالة. ليس عرض شراء ولا سعر بائع.", en: "A local, transparent estimate based on the demo dataset's used ranges, declared age and condition. This is not a buyout offer or a seller price." },
+  "estimator.subtitle": { fr: "Une estimation locale et transparente, basée sur les fourchettes occasion du jeu de démonstration, l'âge déclaré et l'état. Ce n'est pas une offre de rachat ni un prix de vendeur.", ar: "تقدير محلي وشفاف، مبني على نطاقات المستعمل في البيانات التجريبية والعمر المعلن والحالة. ليس عرض شراء ولا سعر بائع.", en: "Choose your parts, their age and condition to estimate a resale price. This is a guide, not an offer." },
   "estimator.components": { fr: "Composants de votre PC", ar: "مكونات حاسوبك", en: "Your PC components" },
   "estimator.componentsHint": { fr: "Sélectionnez ce que contient la machine. Un composant non renseigné est exclu de l'estimation.", ar: "اختر ما يحتويه الجهاز. المكوّن غير المحدد يُستبعد من التقدير.", en: "Select what the machine contains. An empty slot is excluded from the estimate." },
   "estimator.age": { fr: "Âge de la machine", ar: "عمر الجهاز", en: "Machine age" },

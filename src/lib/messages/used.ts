@@ -1,8 +1,8 @@
 import type { Entry } from "./types";
 export const usedMessages: Record<string, Entry> = {
   "used.eyebrow": { fr: "Marché de l'occasion", ar: "سوق المستعمل", en: "Used market" },
-  "used.title": { fr: "L'occasion, sans les histoires.", ar: "المستعمل، دون حكايات.", en: "Used hardware, without the stories." },
-  "used.subtitle": { fr: "Des fourchettes de prix estimatives par composant, calculées à partir de notre jeu de démonstration. Aucun vendeur, aucune annonce et aucun stock réel ne sont affichés.", ar: "نطاقات أسعار تقديرية لكل مكوّن، محسوبة من مجموعة البيانات التجريبية. لا يُعرض أي بائع أو إعلان أو مخزون حقيقي.", en: "Estimated price ranges per component, calculated from our demo dataset. No seller, listing or real stock is shown." },
+  "used.title": {"en":"Shop for used parts","fr":"Composants d’occasion","ar":"قطع مستعملة"},
+  "used.subtitle": {"fr":"Prix relevés sur les annonces d’occasion. Vérifiez l’état et la disponibilité.","en":"Used listings. Confirm condition and stock with the seller.","ar":"تحقق من حالة القطع والتوفر مع البائع."},
   "used.allCount": { fr: "Références occasion couvertes", ar: "المراجع المستعملة المغطاة", en: "Used references covered" },
   "used.filterCategory": { fr: "Catégorie", ar: "الفئة", en: "Category" },
   "used.search": { fr: "Rechercher un composant…", ar: "ابحث عن مكوّن…", en: "Search a component…" },
@@ -15,7 +15,7 @@ export const usedMessages: Record<string, Entry> = {
   "used.save": { fr: "Économie estimée", ar: "توفير تقديري", en: "Estimated saving" },
   "used.vsNew": { fr: "vs neuf", ar: "مقابل الجديد", en: "vs new" },
   "used.empty": { fr: "Aucune référence occasion pour ce filtre", ar: "لا يوجد مرجع مستعمل لهذا الفلتر", en: "No used reference for this filter" },
-  "used.emptyBody": { fr: "Essayez une autre catégorie ou réduisez la recherche. Le jeu de démonstration ne couvre pas toutes les références en occasion.", ar: "جرّب فئة أخرى أو قلّل البحث. مجموعة البيانات التجريبية لا تغطي كل المراجع المستعملة.", en: "Try another category or reduce the search. The demo dataset doesn't cover every part in used condition." },
+  "used.emptyBody": {"fr":"Modifiez les filtres.","en":"Try another filter.","ar":"غيّر عوامل التصفية."},
   "used.reset": { fr: "Réinitialiser les filtres", ar: "إعادة تعيين الفلاتر", en: "Reset filters" },
   "used.checklist": { fr: "Checklist avant d'acheter d'occasion", ar: "قائمة التحقق قبل شراء المستعمل", en: "Checklist before buying used" },
   "used.check1": { fr: "Testez le composant en charge réelle, pas seulement au démarrage.", ar: "اختبر المكوّن تحت حمل حقيقي، ليس عند الإقلاع فقط.", en: "Test the part under real load, not just at boot." },
@@ -23,9 +23,9 @@ export const usedMessages: Record<string, Entry> = {
   "used.check3": { fr: "Vérifiez les numéros de série, la facture et la garantie restante quand elle existe.", ar: "تحقق من الأرقام التسلسلية والفاتورة والضمان المتبقي إن وُجد.", en: "Check serials, invoice and remaining warranty where it exists." },
   "used.check4": { fr: "Prévoyez 10 à 20 % du prix pour un diagnostic ou un remplacement de ventilateur.", ar: "خصص 10 إلى 20% من السعر لتشخيص أو تغيير مروحة.", en: "Budget 10–20% of the price for diagnostics or fan replacement." },
   "used.check5": { fr: "Négociez sur place, en espèces, et ne payez jamais sans avoir vu le test complet.", ar: "تفاوض ميدانيًا نقدًا ولا تدفع أبدًا قبل رؤية الاختبار الكامل.", en: "Negotiate in person, in cash, and never pay before seeing the full test." },
-  "used.demo": { fr: "Fourchettes estimatives de démonstration · pas de vendeurs ni d'annonces", ar: "نطاقات تقديرية تجريبية · لا بائعين ولا إعلانات", en: "Demo estimated ranges · no sellers or listings" },
+  "used.demo": {"fr":"Consultez la date de chaque offre","en":"See the date on each offer","ar":"راجع تاريخ كل عرض"},
   "used.how": { fr: "Comment nous estimons l'occasion", ar: "كيف نقدّر المستعمل", en: "How we estimate used prices" },
-  "used.howBody": { fr: "Nous partons d'un intervalle local de démonstration, jamais d'une prétendue enchère en direct. Le prix final dépend de l'état, de la garantie, des accessoires et de la négociation locale.", ar: "ننطلق من نطاق محلي تجريبي، وليس من مزاد مباشر مزعوم. السعر النهائي يعتمد على الحالة والضمان والملحقات والتفاوض المحلي.", en: "We start from a local demo range, never a claimed live auction. Final price depends on condition, warranty, accessories and local negotiation." },
+  "used.howBody": {"fr":"Le prix dépend de l’état et de la garantie.","en":"Prices depend on condition and warranty.","ar":"السعر حسب الحالة والضمان."},
   "used.referenceCount": { fr: "{count} références occultes couvertes", ar: "{count} مرجعًا مستعملاً مغطى", en: "{count} used references covered" },
-  "used.avgSave": { fr: "Économie moyenne de démonstration : {percent} %", ar: "متوسط التوفير التجريبي: {percent}%", en: "Demo average saving: {percent}%" },
+  "used.avgSave": {"fr":"Économie moyenne {percent} %","en":"Average saving {percent}%","ar":"متوسط التوفير {percent}%"},
 };

@@ -1,3 +1,5 @@
+import {market} from "../src/lib/market";
+import {existsSync} from "node:fs";
 import assert from "node:assert/strict";
 import { test } from "node:test";
 import { PRODUCTS } from "../src/lib/catalog";
@@ -19,13 +21,16 @@ test("catalog ids and slugs are unique and every category is represented", () =>
   for (const category of CATEGORY_IDS) assert.ok(PRODUCTS.some((product) => product.category === category), "missing category: " + category);
 });
 
-test("all catalog prices stay explicitly labelled as demo estimates with no market sample", () => {
+test("all parts have a photo and sourced prices by condition", () => {
   for (const product of PRODUCTS) {
     const price = product.price;
     assert.equal(price.currency, "MAD");
-    assert.equal(price.sourceId, "demo-reference");
-    assert.equal(price.priceType, "demo-estimate");
-    assert.equal(price.sampleSize, 0);
+    assert.ok(existsSync("public/parts/"+product.id+".webp"));
+    const offers=market[product.id];
+    assert.ok(offers.length>0 && offers.every(o=>o.price>0 && new URL(o.url).hostname.endsWith(".ma")));
+    for(const c of ["new","used"] as const) assert.equal(price[c==="new"?"newPrice":"usedPrice"],offers.find(o=>o.condition===c)?.price??null);
+    assert.equal(price.priceType, "listing");
+    assert.equal(price.sampleSize, offers.length);
     assert.equal(price.confidence, "low");
     assert.ok(Number.isFinite(Date.parse(price.lastChecked)));
     assert.ok(price.newPrice !== null || price.usedPrice !== null);

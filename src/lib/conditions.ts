@@ -24,3 +24,21 @@ export function resolveAvailableCondition(
 export function availableConditions(product: Product, overrides: Record<string, PriceOverride>): Array<"new" | "used"> {
   return (["new", "used"] as const).filter((condition) => effectivePrice(product, condition, overrides) !== null);
 }
+
+// Match the price and availability of the same condition, including in mixed builds.
+export function matchCatalogOffer(
+  product: Product, mode: MarketMode, filter: "all" | "new" | "used",
+  overrides: Record<string, PriceOverride>, ceiling: number, onlyStock: boolean,
+  offers: ReadonlyArray<{condition:"new"|"used"; stock:string}>
+) {
+  const preferred = filter === "all" ? preferredCondition(product.category, mode) : filter;
+  const choices: Array<"new" | "used"> = [preferred];
+  if (filter === "all") choices.push(preferred === "used" ? "new" : "used");
+  for (const condition of choices) {
+    const price = effectivePrice(product, condition, overrides);
+    if (price === null || (ceiling > 0 && price > ceiling)) continue;
+    const stocked = offers.some(o => o.condition === condition && o.stock === "InStock");
+    if (!onlyStock || stocked) return { product, condition, price, stocked };
+  }
+  return null;
+}

@@ -1,3 +1,4 @@
+import { stockRank } from "./market";
 import { getProductsByCategory, getProduct } from "@/lib/catalog";
 import { analyzeCompatibility, recommendedPsu } from "@/lib/compatibility";
 import { buildPerformance, performanceForUseCase } from "@/lib/performance";
@@ -47,21 +48,21 @@ export interface SmartBuildResult {
 
 const ALL = "any";
 
-function conditionFor(mode: MarketMode, category: CategoryId): "new" | "used" {
+function conditionFor(mode: MarketMode, category: CategoryId, product: Product): "new" | "used" {
   if (mode === "new") return "new";
   if (mode === "used") return "used";
-  return ["cpu", "gpu", "ram"].includes(category) ? "used" : "new";
+  return product.price.usedPrice !== null && (product.price.newPrice===null||product.price.usedPrice<product.price.newPrice) && ["cpu", "gpu", "ram"].includes(category) ? "used" : "new";
 }
 
 function candidates(category: CategoryId, mode: MarketMode, brand?: string, overrides: Record<string, PriceOverride> = {}): Product[] {
   return getProductsByCategory(category).filter((product) => {
     if (brand && brand !== ALL && product.brand !== brand) return false;
-    return effectivePrice(product, conditionFor(mode, category), overrides) !== null;
+    return effectivePrice(product, conditionFor(mode, category, product), overrides) !== null;
   });
 }
 
 function costOf(product: Product, mode: MarketMode, category: CategoryId, overrides: Record<string, PriceOverride> = {}): number {
-  return effectivePrice(product, conditionFor(mode, category), overrides) ?? Number.POSITIVE_INFINITY;
+  return effectivePrice(product, conditionFor(mode, category, product), overrides) ?? Number.POSITIVE_INFINITY;
 }
 
 function pick<T>(items: T[], compare: (a: T, b: T) => number, count = 1): T[] {
@@ -69,7 +70,7 @@ function pick<T>(items: T[], compare: (a: T, b: T) => number, count = 1): T[] {
 }
 
 function chosen(product: Product, category: CategoryId, mode: MarketMode): BuildComponentSelection {
-  return { productId: product.id, condition: conditionFor(mode, category) };
+  return { productId: product.id, condition: conditionFor(mode, category, product) };
 }
 
 function memoryTarget(useCase: UseCaseId, budget: number, strategy: SmartStrategy): number {
@@ -87,19 +88,20 @@ function storageTarget(useCase: UseCaseId): number {
   return 1000;
 }
 
-function assemble(cpu: Product, gpu: Product, input: SmartBuildInput, strategy: SmartStrategy): SmartConfig | null {
+function assemble(cpu: Product, gpu: Product, input: SmartBuildInput, strategy: SmartStrategy, preferStock = false): SmartConfig | null {
   const cpuSpec = cpu.specs.cpu;
   const gpuSpec = gpu.specs.gpu;
   if (!cpuSpec || !gpuSpec) return null;
 
   const overrides = input.overrides ?? {};
-  const cheapFirst = (a: Product, b: Product) => costOf(a, input.mode, a.category, overrides) - costOf(b, input.mode, b.category, overrides);
+  const rank = (p: Product) => preferStock ? stockRank(p.id, conditionFor(input.mode, p.category, p)) : 0;
+  const cheapFirst = (a: Product, b: Product) => rank(a) - rank(b) || costOf(a, input.mode, a.category, overrides) - costOf(b, input.mode, b.category, overrides);
   const boardCandidates = candidates("motherboard", input.mode, undefined, overrides).filter((board) => {
     const spec = board.specs.motherboard;
     return Boolean(spec && spec.socket === cpuSpec.socket && cpuSpec.memorySupport.includes(spec.memoryType));
   });
   if (boardCandidates.length === 0) return null;
-  const board = strategy === "value"
+  const board = strategy !== "reliability"
     ? pick(boardCandidates, cheapFirst)[0]
     : pick(boardCandidates, (a, b) => b.performance.upgrade - a.performance.upgrade || cheapFirst(a, b))[0];
   const boardSpec = board.specs.motherboard;
@@ -111,14 +113,14 @@ function assemble(cpu: Product, gpu: Product, input: SmartBuildInput, strategy: 
     return Boolean(spec && spec.type === boardSpec.memoryType && spec.capacityGb >= targetRam && spec.modules <= boardSpec.memorySlots && spec.capacityGb <= boardSpec.maxMemoryGb);
   });
   if (ramCandidates.length === 0) return null;
-  const ram = strategy === "value"
+  const ram = strategy !== "reliability"
     ? pick(ramCandidates, cheapFirst)[0]
     : pick(ramCandidates, (a, b) => b.performance.multitasking - a.performance.multitasking || cheapFirst(a, b))[0];
 
   const targetStorage = storageTarget(input.useCase);
-  const storageCandidates = candidates("storage", input.mode, undefined, overrides).filter((drive) => (drive.specs.storage?.capacityGb ?? 0) >= targetStorage);
+  const drives=candidates("storage",input.mode,undefined,overrides).filter(d=>d.specs.storage?.kind!=="hdd");const roomy=drives.filter(d=>(d.specs.storage?.capacityGb??0)>=targetStorage);const storageCandidates=strategy==="value"&&input.budget<10000?drives:roomy.length?roomy:drives;
   if (storageCandidates.length === 0) return null;
-  const storage = strategy === "value"
+  const storage = strategy !== "reliability"
     ? pick(storageCandidates, cheapFirst)[0]
     : pick(storageCandidates, (a, b) => b.performance.productivity - a.performance.productivity || cheapFirst(a, b))[0];
 
@@ -140,11 +142,12 @@ function assemble(cpu: Product, gpu: Product, input: SmartBuildInput, strategy: 
     const spec = power.specs.psu;
     if (!spec || spec.wattage < needPsu) return false;
     if (gpuSpec.powerConnectors.includes("16-pin") && !spec.twelveVhpwr) return false;
+    if (gpuSpec.powerConnectors.includes("3× 8-pin") && spec.pcie8Pin < 3) return false;
     if (gpuSpec.powerConnectors.includes("2× 8-pin") && spec.pcie8Pin < 2) return false;
     return true;
   });
   if (psuCandidates.length === 0) return null;
-  const psu = strategy === "value"
+  const psu = strategy !== "reliability"
     ? pick(psuCandidates, cheapFirst)[0]
     : pick(psuCandidates, (a, b) => {
         const score = (item: Product) => ((item.specs.psu?.efficiency === "80+ Gold" ? 20 : 0) + (item.specs.psu?.wattage ?? 0) / 20);
@@ -159,7 +162,7 @@ function assemble(cpu: Product, gpu: Product, input: SmartBuildInput, strategy: 
       && (cooler.specs.cooler?.type === "aio" ? (cooler.specs.cooler.radiatorMm ?? 0) <= spec.maxRadiatorMm : (cooler.specs.cooler?.heightMm ?? 0) <= spec.maxCoolerHeightMm);
   });
   if (caseCandidates.length === 0) return null;
-  const pcCase = strategy === "value"
+  const pcCase = strategy !== "reliability"
     ? pick(caseCandidates, cheapFirst)[0]
     : pick(caseCandidates, (a, b) => (b.specs.case?.includedFans ?? 0) - (a.specs.case?.includedFans ?? 0) || b.performance.gaming - a.performance.gaming)[0];
 
@@ -180,17 +183,15 @@ function assemble(cpu: Product, gpu: Product, input: SmartBuildInput, strategy: 
   }
 
   if (input.includePeripherals) {
-    const monitorChoices = candidates("monitor", input.mode, undefined, overrides);
-    if (monitorChoices.length > 0) {
-      const res = input.resolution === "none" ? "1080p" : input.resolution;
-      const matcher = res === "4k" ? "3840" : res === "1440p" ? "2560" : "1920";
-      const matching = monitorChoices.filter((item) => item.specs.monitor?.resolution.includes(matcher));
-      components.monitor = chosen((matching[0] ?? monitorChoices[0]), "monitor", input.mode);
-    }
-    const keyboard = candidates("keyboard", input.mode, undefined, overrides)[0];
-    const mouse = candidates("mouse", input.mode, undefined, overrides)[0];
-    if (keyboard) components.keyboard = chosen(keyboard, "keyboard", input.mode);
-    if (mouse) components.mouse = chosen(mouse, "mouse", input.mode);
+    const matcher = input.resolution === "4k" ? "3840" : input.resolution === "1440p" ? "2560" : "1920";
+    const monitor = candidates("monitor", input.mode, undefined, overrides)
+      .filter(item => input.resolution === "none" || item.specs.monitor?.resolution.includes(matcher)).sort(cheapFirst)[0];
+    const keyboard = candidates("keyboard", input.mode, undefined, overrides).sort(cheapFirst)[0];
+    const mouse = candidates("mouse", input.mode, undefined, overrides).sort(cheapFirst)[0];
+    if (!monitor || !keyboard || !mouse) return null;
+    components.monitor = chosen(monitor, "monitor", input.mode);
+    components.keyboard = chosen(keyboard, "keyboard", input.mode);
+    components.mouse = chosen(mouse, "mouse", input.mode);
   }
 
   const pricing = computePricing(components, input.mode, overrides, input.budget);
@@ -204,7 +205,7 @@ function assemble(cpu: Product, gpu: Product, input: SmartBuildInput, strategy: 
   if (compatibility.status === "incompatible") return null;
   const performance = buildPerformance(parts);
   const useCaseScore = performanceForUseCase(parts, input.useCase);
-  const valueScore = Math.round((useCaseScore / Math.max(1, pricing.total)) * 1000);
+  const valueScore = (useCaseScore / Math.max(1, pricing.total)) * 1000;
   const efficiencyScore = Math.max(0, Math.min(100, Math.round(valueScore * 10)));
   const reasons: Partial<Record<CategoryId, string>> = {};
   for (const category of Object.keys(components) as CategoryId[]) reasons[category] = "why." + strategy + "." + category;
@@ -213,6 +214,17 @@ function assemble(cpu: Product, gpu: Product, input: SmartBuildInput, strategy: 
     key: strategy + "-" + cpu.id + "-" + gpu.id + "-" + board.id,
     strategy, components, total: pricing.total, pricing, compatibility, performance, useCaseScore, valueScore, efficiencyScore, reasons,
   };
+}
+
+export function screenFor(use: UseCaseId): TargetResolution {
+  return use === "gaming-4k" ? "4k" : use === "gaming-1440p" ? "1440p" : "1080p";
+}
+
+function stockPenalty(config: SmartConfig) {
+  return Object.values(config.components).reduce((sum, item) => {
+    const rank = item ? stockRank(item.productId, item.condition) : 0;
+    return sum + [0, 1, 3, 6][rank];
+  }, 0);
 }
 
 export function generateSmartBuilds(input: SmartBuildInput): SmartBuildResult {
@@ -227,14 +239,22 @@ export function generateSmartBuilds(input: SmartBuildInput): SmartBuildResult {
     let best: SmartConfig | null = null;
     for (const cpu of cpus) {
       for (const gpu of gpus) {
-        const attempt = assemble(cpu, gpu, input, strategy);
+        // Keep a low-cost option when an in-stock alternative would exceed the budget.
+        const lowest = assemble(cpu, gpu, input, strategy);
+        const available = strategy === "value" ? assemble(cpu, gpu, input, strategy, true) : null;
+        const attempt = available && available.total <= input.budget &&
+          (!lowest || lowest.total > input.budget || stockPenalty(available) < stockPenalty(lowest)) ? available : lowest ?? available;
         if (!attempt) continue;
-        if (cheapestOverall === null || attempt.total < cheapestOverall) cheapestOverall = attempt.total;
+        cheapestOverall = Math.min(cheapestOverall ?? Infinity, attempt.total, lowest?.total ?? Infinity);
         if (attempt.total > input.budget) continue;
         if (!best) { best = attempt; continue; }
         if (strategy === "performance") {
           if (attempt.useCaseScore > best.useCaseScore || (attempt.useCaseScore === best.useCaseScore && attempt.total < best.total)) best = attempt;
         } else if (strategy === "value") {
+          if (stockPenalty(attempt) !== stockPenalty(best)) {
+            if (stockPenalty(attempt) < stockPenalty(best)) best = attempt;
+            continue;
+          }
           const candidate = attempt.valueScore * 1000 + attempt.useCaseScore;
           const current = best.valueScore * 1000 + best.useCaseScore;
           if (candidate > current) best = attempt;
@@ -258,10 +278,26 @@ export function generateSmartBuilds(input: SmartBuildInput): SmartBuildResult {
 
   const minimumBudget = cheapestOverall;
   return {
-    configs: deduped,
+    configs: deduped.sort((a,b) => stockPenalty(a) - stockPenalty(b) || a.total - b.total),
     minimumBudget,
     limited: deduped.length < 3,
     budget: input.budget,
     useCase: input.useCase,
   };
+}
+// Budget thresholds can change the memory and storage choices. Check the proposed
+// amount again before showing an action, so a retry always has a real result.
+export function findBudgetOption(input: SmartBuildInput): SmartBuildInput | null {
+  const matches: SmartBuildInput[] = [];
+  for (const mode of [...new Set<MarketMode>([input.mode, "new", "hybrid"])]) {
+    const next: SmartBuildInput = {...input, mode, cpuBrand: "any", gpuBrand: "any"};
+    for (let pass = 0; pass < 5; pass++) {
+      const result = generateSmartBuilds(next);
+      if (result.configs.length) { matches.push(next); break; }
+      const min = result.minimumBudget;
+      if (!min || min <= next.budget || min > 100000) break;
+      next.budget = Math.ceil(min);
+    }
+  }
+  return matches.sort((a,b) => a.budget - b.budget)[0] ?? null;
 }

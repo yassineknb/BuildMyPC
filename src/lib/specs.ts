@@ -1,6 +1,6 @@
 import type { Product } from "@/lib/types";
 
-export function keySpecs(product: Product): Array<{ label: string; value: string }> {
+function baseSpecs(product: Product): Array<{ label: string; value: string }> {
   const s = product.specs;
   if (s.cpu) return [
     { label: "Socket", value: s.cpu.socket }, { label: "Cœurs / threads", value: s.cpu.cores + " / " + s.cpu.threads },
@@ -62,3 +62,6 @@ export function keySpecs(product: Product): Array<{ label: string; value: string
   }
   return [];
 }
+
+const translated:Record<string,string[]>={"Cœurs / threads":["Cores / threads","الأنوية والمسارات"],"Mémoire":["Memory","الذاكرة"],"Longueur":["Length","الطول"],"Alim. min.":["Min. power supply","الحد الأدنى للطاقة"],"Connecteurs":["Connectors","الموصلات"],"Capacité":["Capacity","السعة"],"Barrettes":["Sticks","عدد الشرائح"],"Vitesse":["Speed","السرعة"],"Latence":["Latency","التأخير"],"Hauteur":["Height","الارتفاع"],"Lecture":["Read","القراءة"],"Écriture":["Write","الكتابة"],"Puissance":["Power","الطاقة"],"Rendement":["Efficiency","الكفاءة"],"Modulaire":["Modular","كابلات قابلة للفصل"],"Ventirad max":["Cooler limit","حد المبرد"],"Ventilateurs":["Fans","المراوح"],"Radiateur max":["Radiator limit","حد الردياتير"],"Emplacements":["Slots","المنافذ"],"Radiateur":["Radiator","الردياتير"],"Fixation":["Mount","التركيب"],"Rafraîchissement":["Refresh rate","التردد"],"Dalle":["Panel","اللوحة"],"Réponse":["Response","الاستجابة"],"Connexion":["Connection","التوصيل"],"Débit":["Speed","السرعة"],"Taille":["Size","الحجم"],"Résolution":["Resolution","الدقة"],"Quantité":["Quantity","العدد"],"Diamètre":["Diameter","القطر"],"Bruit":["Noise","الضجيج"],"Socket":["Socket","المقبس"],"Type":["Type","النوع"],"Format":["Form factor","الحجم"]};
+export function keySpecs(product:Product,locale="fr"){const specs=baseSpecs(product);return locale==="fr"?specs:specs.map(({label,value})=>({label:translated[label]?.[locale==="ar"?1:0]??label,value:value.replace(" pouces",locale==="ar"?" بوصة":" inches").replace(" Go"," GB").replace(" To"," TB").replace(" Mo/s"," MB/s").replace("Oui",locale==="ar"?"نعم":"Yes").replace(/^Non$/,locale==="ar"?"لا":"No").replace(" inclus",locale==="ar"?" مرفق":" included")}))}

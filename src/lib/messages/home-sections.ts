@@ -1,10 +1,10 @@
 import type { Entry } from "./types";
 export const homeSectionsMessages: Record<string, Entry> = {
-  "home.budget.title": { fr: "Un budget. Un usage. Un build crédible.", ar: "ميزانية. استخدام. بناء واقعي.", en: "One budget. One use. One credible build." },
+  "home.budget.title": {"en":"What’s your budget?","fr":"Quel est votre budget ?","ar":"ما ميزانيتك؟"},
   "home.budget.subtitle": { fr: "Dites-nous combien vous voulez dépenser et pour quoi faire. Smart Build propose jusqu'à trois configurations compatibles, calibrées pour le marché marocain.", ar: "أخبرنا بالمبلغ الذي تريد إنفاقه والغرض منه. يقترح Smart Build حتى ثلاثة تكوينات متوافقة، معايرة للسوق المغربي.", en: "Tell us how much you want to spend and what for. Smart Build proposes up to three compatible configurations tuned to the Moroccan market." },
   "home.budget.amount": { fr: "Votre budget", ar: "ميزانيتك", en: "Your budget" },
-  "home.budget.useCase": { fr: "Votre usage principal", ar: "استخدامك الأساسي", en: "Your main use case" },
-  "home.budget.generate": { fr: "Générer mon build", ar: "أنشئ بنائي", en: "Generate my build" },
+  "home.budget.useCase": { fr: "Votre usage principal", ar: "استخدامك الأساسي", en: "What will you use your PC for?" },
+  "home.budget.generate": { fr: "Générer mon build", ar: "أنشئ بنائي", en: "Show suggested PCs" },
   "home.budget.note": { fr: "Aucune carte bancaire. Aucun compte. Le budget reste modifiable.", ar: "لا بطاقة بنكية. لا حساب. الميزانية قابلة للتعديل.", en: "No card. No account. The budget stays editable." },
   "home.budget.slider": { fr: "Ajuster le budget", ar: "اضبط الميزانية", en: "Adjust budget" },
   "home.modes.title": { fr: "Neuf, occasion ou les deux.", ar: "جديد، مستعمل أو كلاهما.", en: "New, used, or both." },
@@ -30,7 +30,7 @@ export const homeSectionsMessages: Record<string, Entry> = {
   "home.used.title": { fr: "L'occasion, avec les bons réflexes.", ar: "المستعمل، مع العادات الصحيحة.", en: "Used parts, with the right reflexes." },
   "home.used.text": { fr: "Comparez une offre à sa valeur de référence, identifiez les risques (garantie, usure, connecteurs) et évitez les pièges classiques avant de payer.", ar: "قارن عرضاً بقيمته المرجعية، وحدد المخاطر (الضمان، التآكل، الموصلات)، وتجنب الأخطاء الشائعة قبل الدفع.", en: "Compare a listing to its reference value, identify risks (warranty, wear, connectors) and avoid common traps before paying." },
   "home.used.cta": { fr: "Ouvrir l'espace occasion", ar: "افتح مساحة المستعمل", en: "Open the used hub" },
-  "home.guides.title": { fr: "Décider vaut mieux qu'accumuler.", ar: "الاختيار الواعي أفضل من التكديس.", en: "Choosing well beats accumulating." },
+  "home.guides.title": {"en":"PC buying guides","fr":"Guides d’achat PC","ar":"دليل شراء الحاسوب"},
   "home.guides.cta": { fr: "Tous les guides", ar: "كل الأدلة", en: "All guides" },
   "home.final.title": { fr: "Prêt à poser vos chiffres ?", ar: "مستعد لوضع أرقامك؟", en: "Ready to put your numbers down?" },
   "home.final.text": { fr: "Un build raisonné, un budget maîtrisé, et la possibilité de tout partager — sans créer de compte.", ar: "بناء مدروس وميزانية مضبوطة وإمكانية مشاركة كل شيء — دون إنشاء حساب.", en: "A considered build, a controlled budget and the ability to share it all — without creating an account." },

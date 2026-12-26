@@ -4,11 +4,15 @@ import { AlertTriangle, CheckCircle2, Download, Gauge, HardDriveDownload, Save, 
 import { useI18n, formatMad } from "@/lib/i18n";
 import { computePricing, totalPriceRange } from "@/lib/pricing";
 import type { Build, CategoryId } from "@/lib/types";
-import { CATEGORY_IDS } from "@/lib/types";
+import Link from "next/link";
+import { useBuildStore } from "@/lib/store";
+import { isSavedBuild, progressFor } from "@/lib/build-view";
+import { OfferStatus } from "./offer-status";
 import { CategoryIcon } from "@/components/category-icon";
 import { CompatibilityPanel } from "@/components/compatibility-panel";
 import { resolveParts } from "@/lib/pricing";
 import { makePartsList } from "@/lib/build-view";
+
 import { cn } from "@/lib/utils";
 
 interface SummaryProps {
@@ -30,6 +34,14 @@ export function BuildSummary({ build, overrides, onEdit, onSave, onShare, onExpo
   const usage = build.budget && build.budget > 0 && pricing.knownPrices > 0 ? Math.round((pricing.total / build.budget) * 100) : null;
   const remaining = build.budget != null ? build.budget - pricing.total : null;
   const selectedCount = rows.length;
+  const saved = useBuildStore(s=>isSavedBuild(build,s.savedBuilds));
+  const progress = progressFor(build);
+  const next = progress.next;
+  const copy = {
+    en:["Main parts","Extras","Change","Next","Check each shop for the exact model, price and stock. Choose Change to find a replacement.","Saved in this browser","View saved PCs","Save this PC","Delivery, assembly and operating system costs are separate.","Download parts list","Build file"],
+    fr:["Pièces principales","Options","Changer","Suivant","Vérifiez le modèle, le prix et le stock chez chaque vendeur. Choisissez Changer pour remplacer une pièce.","Enregistré dans ce navigateur","Mes PC enregistrés","Enregistrer ce PC","Livraison, montage et système d’exploitation en supplément.","Liste des pièces","Fichier du PC"],
+    ar:["القطع الأساسية","إضافات","تغيير","التالي","تأكد من الموديل والسعر والتوفر لدى كل متجر. اضغط على تغيير لاختيار بديل.","محفوظ في هذا المتصفح","عرض الأجهزة المحفوظة","احفظ هذا الحاسوب","التوصيل والتركيب ونظام التشغيل بتكلفة منفصلة.","تحميل قائمة القطع","ملف التجميعة"]
+  }[locale];
   const missingPrices = Math.max(0, selectedCount - pricing.knownPrices);
 
   return (
@@ -42,7 +54,7 @@ export function BuildSummary({ build, overrides, onEdit, onSave, onShare, onExpo
           </div>
           <div className="mt-4 flex items-end justify-between gap-2">
             <div><p className="text-[10px] text-subtle">{t("builder.summary.estimated")}</p><p className="mt-1 text-[clamp(25px,3vw,32px)] font-[660] leading-none tracking-[-.05em]">{pricing.knownPrices === 0 ? "—" : formatMad(pricing.total, locale)}</p></div>
-            <span className="badge badge-warning">{t("common.demoEstimate")}</span>
+
           </div>
           {missingPrices > 0 && (
             <p className="mt-2 flex items-start gap-1.5 text-[9.5px] leading-relaxed text-[var(--warning)]"><AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />{t("builder.summary.partial", { known: nf(pricing.knownPrices), total: nf(selectedCount) })}</p>
@@ -71,33 +83,36 @@ export function BuildSummary({ build, overrides, onEdit, onSave, onShare, onExpo
           <div className="p-3"><p className="flex items-center gap-1 text-[9px] uppercase tracking-wide text-subtle"><Gauge className="h-2.5 w-2.5" />{t("builder.summary.psu")}</p><p className="mt-1 text-[14px] font-semibold">{pricing.recommendedPsu} W</p></div>
         </div>
 
-        <div className="p-3">
-          <div className="mb-2 flex items-center justify-between"><p className="text-[9.5px] uppercase tracking-wide text-subtle">{t("builder.categories")}</p><span className="text-[9.5px] text-subtle">{selectedCount}/{CATEGORY_IDS.length}</span></div>
-          {selectedCount === 0 ? <p className="rounded-lg border border-dashed border-[var(--border-strong)] p-3 text-[10.5px] leading-relaxed text-subtle">{t("builder.summary.empty")}</p> : (
-            <ul className="space-y-0.5">
-              {rows.map((row) => (
-                <li key={row.category}>
-                  <button type="button" onClick={() => onEdit(row.category)} className="group flex w-full items-center gap-2 rounded-lg px-1.5 py-1.5 text-start transition-colors hover:bg-[var(--elevated)]">
-                    <span className="text-subtle"><CategoryIcon category={row.category} className="h-3.5 w-3.5" /></span>
-                    <span className="min-w-0 flex-1"><span className="block truncate text-[10.5px] font-medium">{row.product.name}</span><span className="block text-[8.5px] text-subtle">{t("category." + row.category)} · {t("builder.condition." + row.condition)}</span></span>
-                    <span className="shrink-0 text-[10px] font-semibold tabular-nums">{row.price === null ? "—" : formatMad(row.price, locale)}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+        <section className="checklist">
+          <h3>{copy[0]} · {progress.chosen}/{progress.required}{progress.extras>0 && "  +  "+progress.extras+" "+copy[1]}</h3>
+          {next && <button className="btn btn-secondary w-full mt-2" onClick={()=>onEdit(next)}>{copy[3]} · {t("category."+next)} →</button>}
+          {selectedCount>0 && <><p>{copy[4]}</p>
+            <ul>{rows.map(row=><li key={row.category}>
+              <img src={"/parts/"+row.product.id+".webp"} alt=""/>
+              <div>
+                <p>{t("category."+row.category)} · {t("builder.condition."+row.condition)}</p>
+                <strong>{row.product.name}</strong>
+                <OfferStatus row={row} link />
+              </div>
+              <div className="text-end">
+                <bdi>{row.price===null?"—":formatMad(row.price,locale)}</bdi>
+                <button type="button" onClick={()=>onEdit(row.category)} aria-label={copy[2]+" · "+t("category."+row.category)}>{copy[2]}</button>
+              </div>
+            </li>)}</ul>
+            <p>{copy[8]}</p></>}
+        </section>
       </div>
 
       <CompatibilityPanel parts={parts} compact />
 
-      <div className="grid grid-cols-2 gap-2 no-print">
-        <button type="button" onClick={onSave} className="btn btn-primary btn-sm"><Save className="h-3.5 w-3.5" />{t("common.save")}</button>
-        <button type="button" onClick={onShare} className="btn btn-secondary btn-sm"><Share2 className="h-3.5 w-3.5" />{t("common.share")}</button>
-        <button type="button" onClick={() => onExport("csv")} className="btn btn-ghost btn-sm"><Download className="h-3.5 w-3.5" />CSV</button>
-        <button type="button" onClick={() => onExport("json")} className="btn btn-ghost btn-sm"><HardDriveDownload className="h-3.5 w-3.5" />JSON</button>
+      {selectedCount>0 && <><div className="review-actions no-print">
+        {saved?<div role="status"><span><CheckCircle2 size={16}/> {copy[5]}</span><Link href="/saved">{copy[6]} →</Link></div>:<button type="button" onClick={onSave} className="btn btn-primary w-full"><Save size={16}/>{copy[7]}</button>}
+      </div><div className="grid grid-cols-2 gap-2 no-print">
+        <button type="button" onClick={onShare} className="btn btn-secondary btn-sm col-span-2"><Share2 className="h-3.5 w-3.5" />{t("common.share")}</button>
+        <button type="button" onClick={() => onExport("csv")} className="btn btn-ghost btn-sm !whitespace-normal"><Download className="h-3.5 w-3.5" />{copy[9]} (CSV)</button>
+        <button type="button" onClick={() => onExport("json")} className="btn btn-ghost btn-sm !whitespace-normal"><HardDriveDownload className="h-3.5 w-3.5" />{copy[10]} (JSON)</button>
       </div>
-      <p className="px-1 text-[9.5px] leading-relaxed text-subtle">{t("common.estimatedNote")} · {nf(selectedCount)} {t("builder.summary.parts")}</p>
+      </>}
     </aside>
   );
 }

@@ -18,8 +18,8 @@ export function CompareTable({ products, category, components, overrides, onRemo
   const base = { ...components };
   delete base[category];
   const baseParts = resolveParts(base);
-  const labels = keySpecs(products[0]).map((spec) => spec.label);
-  const specValue = (product: Product, label: string) => keySpecs(product).find((spec) => spec.label === label)?.value ?? "—";
+  const labels = keySpecs(products[0],locale).map((spec) => spec.label);
+  const specValue = (product: Product, label: string) => keySpecs(product,locale).find((spec) => spec.label === label)?.value ?? "—";
 
   return (
     <div className="overflow-x-auto rounded-2xl border border-line bg-[var(--surface)]">

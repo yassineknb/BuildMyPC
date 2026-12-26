@@ -1,0 +1,146 @@
+BuildMyPC • 3D credits
+
+Community recreations from Sketchfab, obtained directly or through AllenAI Objaverse. Adjustments are listed below. The viewer scales and positions the parts, adjusts materials on the case and mouse, and repeats the memory module for a two-stick kit. These models are visual references and may differ from a specific hardware revision.
+
+Corsair 4000D Airflow (Free) by Kirigami
+https://sketchfab.com/models/34df3ba96cf94e71accdb5779c4b8694
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Corsair Vengeance LPX 16GB by Nauber Milicio
+https://sketchfab.com/models/4174c0d5b63548cbbc8956c0fe3ef263
+CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
+Noncommercial use only. Remove or replace ram-16-ddr4.glb and its entry in src/lib/models.ts before commercial deployment unless separately authorized.
+
+Logitech G502 by ElWarrior398
+https://sketchfab.com/models/7c42e07b31dc42ceb0b35aaff47a86fd
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+
+Source collection https://huggingface.co/datasets/allenai/objaverse
+Catalog items without a corresponding asset use simplified geometry.
+
+MSI RTX 3080 Gaming X Trio by M E U
+https://sketchfab.com/models/e5356746dcec48f9868164bb9674ab9a
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, positioned and relit. The M.2 is isolated from the storage set.
+
+GeForce RTX 3070 by DatSketch
+https://sketchfab.com/models/29da4e10eb6c427cb72f3ebdf822f89e
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, positioned and relit. The M.2 is isolated from the storage set.
+
+ASUS B550 Gaming ATX by Lopllll
+https://sketchfab.com/models/55426c57d1d04cc29d3a0031e91a649a
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, positioned and relit. The M.2 is isolated from the storage set.
+
+MSI MEG Z590 ACE Gold by dormenevamarta
+https://sketchfab.com/models/7a0057a17f404cb296035c3adcd130f9
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, positioned and relit. The M.2 is isolated from the storage set.
+
+Ryzen 5 3600 by Temoor
+https://sketchfab.com/models/a765084a6afd41198cbd8921be8c66a5
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, positioned and relit. The M.2 is isolated from the storage set.
+
+M.2 SSD by Vivien Deroche
+https://sketchfab.com/models/bdd5fd67a7674359ab8648204b5c0575
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, positioned and relit. The M.2 is isolated from the storage set.
+
+Lian Li UNI FAN SL120 by DIEKO
+https://sketchfab.com/models/5abd0d8e89ea4241b7216f4b6d5a2ca4
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, positioned and relit. The M.2 is isolated from the storage set.
+
+Intel Core i5-12400F by Alex
+https://sketchfab.com/models/ad8a458fa799483b92d119018f6505f1
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+AMD Ryzen 5 5600 Processor by PolyDavid
+https://sketchfab.com/models/211aafa88224480fb03672239e5b5189
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+AMD Ryzen 5 7600 CPU chip (AM5 socket) by arsdever
+https://sketchfab.com/models/a05c2732e0b847c2967e2c9282abd5f9
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+AMD CPU AM5 RYZEN 9 7950X 4.5GHz by Piekub.Nakub
+https://sketchfab.com/models/9b02d0e6781646079ea0859616e324c2
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+AMD Ryzen 7 7800X3D by gioguarino12
+https://sketchfab.com/models/209c4aada00e4b1790d8d274bac98779
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+Gigabyte RTX 4060 Gaming oc by Rafiq Redzuan
+https://sketchfab.com/models/678061e3fa9745af8e32c26437344e47
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+RTX 4060 Ti 16GB by MrdT
+https://sketchfab.com/models/7b21ff19fde14287a76bfdd714c7b9e1
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+GTX 1650 by ALEKSI
+https://sketchfab.com/models/9feed77d8238467f951bd50aa1a13829
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+Keychron K8 by MozzarellaARC
+https://sketchfab.com/models/b00c531f3d8f4fd39c636eae56f23c0f
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+M.2 NVME SSD Samsung 990 Pro 1TB 3D model by lime.ball.animations
+https://sketchfab.com/models/41b7bfda7eab40f8b13330913fd66fc2
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+Corsair RM1000e 1000W PSU (CP-9020250) by Maayan080
+https://sketchfab.com/models/754329143d244276a5761c4773365bc4
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+Kingston Fury Beast DDR5 RAM Stick by Darky Vip 3D
+https://sketchfab.com/models/2a7a6efdcb294829b26fb9503a90e572
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for this preview. Geometry may be optimized.
+
+Additional adjustments to Sketchfab downloads
+Ryzen 5 5600 mesh simplified and quantized. Ryzen 9 7950X isolated from its packaging.
+RTX 4060 Ti single assembly isolated and materials converted to metallic-roughness.
+GTX 1650 given a graphite finish. Kingston Fury relief mounted on a dark core.
+Keychron K8 spare keycaps hidden and emissive intensity adjusted.
+
+
+ASUS ROG Strix GeForce RTX 4090 OC Edition by Muha
+https://sketchfab.com/models/689ed7f461a44066a7e08c151000740a
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for the case. External pieces may be omitted.
+
+MSI GeForce RTX 5070 VENTUS 3X OC by Darky Vip 3D
+https://sketchfab.com/models/732fd2bb31404894a220904526d13c03
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for the case. External pieces may be omitted.
+
+Sapphire NITRO+ RX 9070 XT (Full Internals) by realw1zzey
+https://sketchfab.com/models/6bc391649f5849e5b297bd341ac93b33
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for the case. External pieces may be omitted.
+
+AMD Ryzen 7 5700X3D by shig0 (https://sketchfab.com/shig0)
+https://sketchfab.com/3d-models/amd-ryzen-7-5700x3d-f65c7a88018c4e9ab9de319558f75e32
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for the case.
+
+Intel Core i7 14700K 3D model by lime.ball.animations (https://sketchfab.com/lime.ball.animations.official)
+https://sketchfab.com/3d-models/intel-core-i7-14700k-3d-model-bdb2c7ecb9c747248a6d961795bf0d2e
+CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
+Scaled, oriented and positioned for the case.

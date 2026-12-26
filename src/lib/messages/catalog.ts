@@ -1,9 +1,9 @@
 import type { Entry } from "./types";
 export const catalogMessages: Record<string, Entry> = {
   "catalog.eyebrow": { fr: "Catalogue matériel", ar: "كتالوج العتاد", en: "Hardware catalog" },
-  "catalog.title": { fr: "Tout le matériel, avec des prix marocains honnêtes.", ar: "كل العتاد بأسعار مغربية صادقة.", en: "Every part, with honest Moroccan pricing." },
-  "catalog.subtitle": { fr: "Références sélectionnées pour le marché marocain. Prix estimatifs de démonstration en MAD, jamais des offres vendeur en direct.", ar: "مراجع مختارة للسوق المغربي. أسعار تقديرية تجريبية بالدرهم، وليست عروض بائعين مباشرة.", en: "Selected references for the Moroccan market. Demo estimates in MAD, never live seller offers." },
-  "catalog.dataset": { fr: "{count} références · données de démonstration · mise à jour simulée", ar: "{count} مرجعًا · بيانات تجريبية · تحديث محاكى", en: "{count} references · demo data · simulated refresh" },
+  "catalog.title": {"en":"Find PC parts","fr":"Comparez les composants","ar":"قارن قطع الحاسوب"},
+  "catalog.subtitle": {"en":"Shop prices refresh every 15 minutes while the site is open. Totals can include saved and sold-out offers. Check the seller before buying.","fr":"Les prix sont actualisés toutes les 15 minutes sur le site ouvert. Les totaux peuvent inclure des prix enregistrés ou des articles épuisés. Vérifiez auprès du vendeur.","ar":"تُحدّث الأسعار كل 15 دقيقة أثناء فتح الموقع. قد يشمل المجموع أسعاراً محفوظة أو عروضاً نافدة. تأكد من البائع قبل الشراء."},
+  "catalog.dataset": {"fr":"{count} références · MAD","ar":"{count} منتج · درهم","en":"{count} products · MAD"},
   "catalog.search": { fr: "Rechercher un composant, une marque, un socket…", ar: "ابحث عن مكوّن أو علامة أو مقبس…", en: "Search a part, brand or socket…" },
   "catalog.category": { fr: "Catégorie", ar: "الفئة", en: "Category" },
   "catalog.allCategories": { fr: "Toutes les catégories", ar: "كل الفئات", en: "All categories" },
@@ -26,7 +26,7 @@ export const catalogMessages: Record<string, Entry> = {
   "catalog.add": { fr: "Ajouter au build", ar: "أضف إلى البناء", en: "Add to build" },
   "catalog.added": { fr: "{name} ajouté au build.", ar: "تمت إضافة {name} إلى البناء.", en: "{name} added to build." },
   "catalog.details": { fr: "Fiche détaillée", ar: "البطاقة التفصيلية", en: "Full details" },
-  "catalog.priceNote": { fr: "Estimations de démonstration · fourchettes indicatives · aucune disponibilité vérifiée", ar: "تقديرات تجريبية · نطاقات إرشادية · لا توفر مؤكد", en: "Demo estimates · indicative ranges · no verified availability" },
+  "catalog.priceNote": {"en":"Shop prices refresh every 15 minutes while the site is open. Totals can include saved and sold-out offers. Check the seller before buying.","fr":"Les prix sont actualisés toutes les 15 minutes sur le site ouvert. Les totaux peuvent inclure des prix enregistrés ou des articles épuisés. Vérifiez auprès du vendeur.","ar":"تُحدّث الأسعار كل 15 دقيقة أثناء فتح الموقع. قد يشمل المجموع أسعاراً محفوظة أو عروضاً نافدة. تأكد من البائع قبل الشراء."},
   "catalog.filterToggle": { fr: "Filtres", ar: "المرشحات", en: "Filters" },
   "catalog.newOnly": { fr: "Neuf", ar: "جديد", en: "New" },
   "catalog.usedOnly": { fr: "Occasion", ar: "مستعمل", en: "Used" },

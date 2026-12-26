@@ -1,0 +1,257 @@
+/* Keep the complete palette together. Explicit modes win over legacy :root defaults. */
+:root, html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #0e0f13;
+  --surface: #191a20;
+  --elevated: #24252e;
+  --overlay: #111218f0;
+  --text: #fafaff;
+  --muted: #c0c1ce;
+  --subtle: #adaeba;
+  --border: #333541;
+  --border-strong: #515462;
+  --primary: #c50e71;
+  --primary-text: #ff93cc;
+  --primary-soft: #ff479a24;
+  --secondary: #ff83bf;
+  --secondary-soft: #ff479a21;
+  --success: #67e2ab;
+  --success-soft: #164033;
+  --warning: #ffce70;
+  --warning-soft: #44331a;
+  --error: #ffa1aa;
+  --error-soft: #4b222d;
+  --info: #76d7ff;
+  --accent: var(--secondary);
+  --accent-strong: var(--primary-text);
+  --accent-soft: var(--primary-soft);
+  --accent-text: var(--primary-text);
+  --glow: none;
+  --card-bg: var(--surface);
+  --line: var(--border);
+  --selection: #c6277666;
+  --shadow-card: 0 3px 12px #0002;
+  --shadow-soft: 0 12px 28px #0003;
+  --chart-grid: #ffffff21;
+}
+html[data-theme="light"] {
+  color-scheme: light;
+  --background: #f6f7fa;
+  --surface: #fff;
+  --elevated: #f0f1f6;
+  --overlay: #fffffff2;
+  --text: #171926;
+  --muted: #464e63;
+  --subtle: #565f73;
+  --border: #dce0e9;
+  --border-strong: #aab1c1;
+  --primary: #b90c68;
+  --primary-text: #a00956;
+  --primary-soft: #fce7f2;
+  --secondary: #ae0d63;
+  --secondary-soft: #fce7f2;
+  --success: #086344;
+  --success-soft: #def7eb;
+  --warning: #854000;
+  --warning-soft: #fff1d7;
+  --error: #ae1730;
+  --error-soft: #ffe8ec;
+  --info: #055b8c;
+  --selection: #f9c9e2;
+  --shadow-card: 0 2px 5px #1c224008,0 5px 20px #1c224005;
+  --shadow-soft: 0 12px 28px #1a213111;
+  --chart-grid: #dce0e9;
+}
+
+body::after { content: none }
+html { scroll-padding-top: 82px }
+body, .wordmark, .topbar .btn-ghost { color: var(--text) }
+.topbar { background: var(--overlay); border-bottom: 1px solid var(--border) }
+.topbar .container-page > div { min-width: 0 }
+.topbar nav a { white-space: nowrap }
+.topbar .btn-icon { flex-shrink: 0 }
+.topbar .theme-switch { display:inline-flex; color:var(--text) }
+.ticker { background: var(--elevated); color: var(--muted); line-height: 27px }
+.btn.btn-primary, .btn.btn-primary:hover, .parts-list>button:is(:hover,[data-active=true]) b,
+.show-demo header a, .bench-buttons a { background: var(--primary); border-color: var(--primary); color: white; box-shadow:none }
+.btn.btn-primary:hover,.bench-buttons a:hover,.show-demo header a:hover { filter:brightness(.91) }
+html[data-theme=light] .glass-action { background:var(--surface); color:var(--text); border:1px solid var(--border-strong); box-shadow:var(--shadow-card) }
+html[data-theme=light] .glass-action svg { color: var(--primary-text) }
+html[data-theme=light] .glass-action:hover { border-color:var(--primary); color:var(--primary-text) }
+html[data-theme=light] .wordmark path { fill:var(--primary) }
+html[data-theme=light] :is(.card,.coach,.parts-list,.bench-buttons,.choose-panel) { box-shadow:var(--shadow-card) }
+html[data-theme=light] :is(.coach,.bench-buttons,.choose-panel) { border:1px solid var(--border) }
+html[data-theme=light] .btn-secondary { background:#fff; border-color:var(--border-strong) }
+html[data-theme=light] .btn-secondary:hover { color:var(--primary-text); border-color:var(--primary) }
+.segmented { background:var(--elevated) }
+.segmented-item[data-active=true] { background:var(--surface); color:var(--primary-text); box-shadow:0 1px 4px #10142721 }
+main .segmented-item { min-height:36px!important; font-size:13px!important; line-height:1.25 }
+main .label { font-size:14px; color:var(--text) }
+main :is(.input,.select,.textarea) { border-color:var(--border-strong); background-color:var(--surface); color:var(--text) }
+main :is(.input,.select,.textarea):focus { border-color:var(--primary) }
+main :is(.input,.select) { min-height:42px; line-height:1.25 }
+main select option { background:var(--surface); color:var(--text) }
+html[data-theme] :is(a,button,input,select,textarea,summary,[tabindex]):focus-visible { outline:3px solid var(--primary-text); outline-offset:3px }
+main .btn, .chip { line-height:1.3 }
+main .badge { white-space:normal; line-height:1.3 }
+html[dir=rtl] :is(h1,h2,h3,p,button,.label,.eyebrow,summary) { letter-spacing:normal }
+html[dir=rtl] :is(h1,h2,h3) { line-height:1.4 }
+main .seller small { color:var(--muted) }
+html[data-theme=light] .seller .text-emerald-500 { color:var(--success) }
+main .seller { padding-block:8px; overflow-wrap:anywhere }
+main .seller:is(:hover,:focus-visible) { text-decoration:underline; text-underline-offset:3px }
+html[data-theme=light] .shop-photo { border:1px solid var(--border) }
+main .parts-list button:hover { background:var(--primary-soft) }
+main .choose-panel { background:var(--surface) }
+main .meters>* { background:var(--surface);color:var(--warning) }
+main .meters button:nth-child(2) { color:var(--info) }
+main .meters button:first-child { color:var(--success) }
+.bench-links { border-right:none; border-inline-end:1px solid var(--border) }
+.bench-links a:first-child { background:var(--primary-soft); color:var(--primary-text) }
+main .coach progress { appearance:none; border:0; background:var(--elevated); border-radius:8px; overflow:hidden }
+.coach progress::-webkit-progress-bar { background:var(--elevated) }
+.coach progress::-webkit-progress-value { background:var(--primary) }
+.coach progress::-moz-progress-bar { background:var(--primary) }
+.coach-row p { max-width:64ch }
+.smart-budget button { min-height:36px }
+.smart-results { scroll-margin-block-start:10px }
+.smart-results:focus { outline:none!important }
+
+/* Keep the original PC photography under a soft light wash. */
+html[data-theme=light] .showcase { background:#fff; color:var(--text); border-color:var(--border) }
+html[data-theme=light] .showcase::before {
+  background: linear-gradient(90deg,#fff 2%,#fffffff2 28%,#f5f5fadb 54%,#fbeaf4c7 82%,#fff9),
+    url(/images/gaming1.webp) center 47% / cover;
+}
+html[data-theme=light][dir=rtl] .showcase::before { transform:scaleX(-1) }
+html[data-theme=light] .perspective-floor { opacity:.65 }
+html[data-theme=light] .hero-help { color:#383f52 }
+html[data-theme=light] .tour-link { color:var(--primary-text) }
+html[data-theme=light] .machine-photo { filter:drop-shadow(0 14px 18px #24203725) }
+html[data-theme=light] .bill { background:#fffffffa; border:1px solid #d8d9e1; box-shadow:0 12px 32px #24203920 }
+html[data-theme=light] .bill li { background:#f3f4f8 }
+html[data-theme=light] .bill li span { color:var(--muted) }
+html[data-theme=light] .bill>div span:first-child { color:var(--success) }
+html[data-theme=light] .bill>div span:nth-child(2) { color:var(--warning) }
+html[data-theme=light] .cycle { background:white; border-color:var(--border-strong); color:var(--text) }
+.bill { transform:none }
+.bill li { font-family:inherit; font-size:13px }
+.bill li span { font-size:12px }
+.bill li b { min-width:0 }
+.bill li img { flex-shrink:0 }
+.bill>div { flex-wrap:wrap; gap:6px }
+.quick .recipes a:focus-visible { outline-offset:-4px }
+html[data-theme=light] .dotfield { background-image:radial-gradient(#cf488f 2px,transparent 2.5px) }
+
+/* The 3D stage and its controls share the page theme. */
+html[data-theme=light] .bench-photo:has(.live-model),
+html[data-theme=light] .bench-photo { background:#fff; color:var(--text);border:1px solid var(--border) }
+html[data-theme=light] .live-model canvas { background:radial-gradient(ellipse at 48% 43%,#fff 6%,#eff0f7 60%,#d6dbe8) }
+html[data-theme=light] .live-model :is(.view-options,.trial) { color:var(--text); background:var(--surface); border-color:var(--border) }
+html[data-theme=light] .live-model :is(.view-options label,.trial small,p,.model-note,.model-info) { color:var(--muted) }
+html[data-theme=light] .view-options select { color:var(--text); background:var(--elevated); border-color:var(--border-strong) }
+html[data-theme=light] :is(.trial summary,.model-info a) { color:var(--primary-text) }
+html[data-theme=light] :is(.model-info button,.reference-photo,.model-change:not(:empty)) { color:var(--text); background:var(--elevated); border:1px solid var(--border) }
+html[data-theme=light] .model-info button:hover { background:var(--primary-soft) }
+.model-info button,.bench-buttons :is(button,a) { min-height:40px }
+main .view-options label { font-size:14px }
+main .live-model .rig-controls button { min-height:40px; font-size:13px }
+main .live-model .model-note { font-size:14px }
+@media(min-width:1181px) and (max-width:1340px) {
+ .topbar .container-page { padding-inline:18px }
+ .topbar .container-page>div:first-child { gap:14px }
+ .topbar nav a { font-size:13px; padding-inline:8px }
+ .topbar .wordmark span span { font-size:19px }
+ .topbar .nav-build { padding-inline:11px }
+ .topbar .container-page .btn[aria-label]:first-child span { display:none }
+}
+@media(max-width:900px){
+ html[data-theme=light] .showcase::before { background:linear-gradient(#fff 5%,#ffffffed 35%,#f7ebf4c9 74%,#fff),url(/images/gaming1.webp) center/cover }
+ .hero-help { margin-inline:0 }
+ main .choose-panel { max-height:none; overflow:visible;scroll-margin-top:8px }
+ main .close-choose { top:72px; border:1px solid var(--border); border-radius:10px; box-shadow:var(--shadow-card) }
+ .bench-grid:has(.choose-panel) .bench-photo { max-height:190px;overflow:hidden }
+ .bench-grid:has(.choose-panel) .bench-photo .live-model canvas { height:180px }
+ .bench-grid:has(.choose-panel) :is(.stock-note,.fps-note) { display:none }
+ .bench-grid:has(.choose-panel) .bench-view { display:block }
+ .choose-panel .stagger.grid { grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr)) }
+ .show-demo header a { flex-shrink:0; font-size:13px }
+ .bill { width:100%;left:0 }
+}
+@media(max-width:650px) {
+ .topbar .container-page>div:last-child { gap:3px }
+ .topbar .theme-switch {display:inline-flex; width:38px; height:40px }
+ .topbar .nav-build { display:none }
+ .topbar .wordmark span span { font-size:18px }
+ .ticker { font-size:12px }
+ .bill>div { font-size:12px }
+ .bill li { font-size:11px }
+ .bill li span { display:none }
+ .machine-photo { height:74% }
+ .scene { padding-top:30px }
+ .main-actions>* { font-size:14px;white-space:normal;text-align:center }
+ .cycle { min-width:40px;min-height:40px;display:grid;place-items:center }
+ .bench .meters>* { font-size:12px;padding:7px }
+ .bench .bench-buttons { gap:4px; padding:7px }
+ .bench .bench-buttons :is(a,button) {font-size:13px}
+ main .trial select { font-size:14px; min-height:42px }
+ main .btn { height:auto; min-height:44px }
+ .show-demo header { flex-wrap:wrap }
+ .safe-area a { font-size:12px }
+}
+@media(max-width:365px) {
+ .topbar .wordmark span span {font-size:15px}
+ .topbar .wordmark svg { width:22px }
+ .pitch .main-actions { gap:6px }
+ .pitch .main-actions>* {font-size:13px}
+ .scene {padding-inline:13px}
+ .bill>div {font-size:11px}
+ .ticker {font-size:11px}
+}
+
+main :is(.card,.choose-panel) dl :is(dt,dd) {
+ white-space:normal;
+ overflow-wrap:anywhere;
+ line-height:1.35;
+ font-size:13px;
+}
+main :is(.card,.choose-panel) dl dd {margin-top:4px}
+main .segmented-item {min-width:0; padding-inline:6px; white-space:normal}
+
+/* Guided choices and the final shop checklist */
+.preferences { border-top:1px solid var(--border); padding-top:12px }
+.preferences summary,.checklist button,.offer-state a,.review-actions a {
+ color:var(--primary-text); font-size:14px; font-weight:600; cursor:pointer;
+}
+.preferences select {margin-bottom:8px}
+.first-guide {border:1px solid var(--border); border-radius:18px; background:var(--surface);overflow:hidden}
+.first-guide img {width:100%;height:clamp(185px,27vw,360px);object-fit:cover}
+.first-guide div {padding:clamp(18px,3vw,32px)}
+.first-guide h2,.checklist h3 {font-size:18px;font-weight:650;letter-spacing:-.02em}
+.first-guide p,.checklist p {font-size:14px;line-height:1.55;color:var(--muted);margin-top:6px}
+.checklist {padding:16px}
+.checklist li {display:grid;grid-template-columns:44px 1fr auto;align-items:start;border-top:1px solid var(--border);gap:12px;margin-top:10px;padding-top:12px;font-size:14px}
+.checklist img {width:44px;height:44px;object-fit:contain;background:white;border:1px solid var(--border);border-radius:8px}
+.checklist li p {margin:0 0 2px;font-size:13px}
+.checklist strong {display:block;font-weight:600;overflow-wrap:anywhere}
+.checklist button,.offer-state a {min-height:36px;display:flex;align-items:center;gap:4px}
+.checklist li button {margin-inline-start:auto}
+.checklist bdi {font-weight:600}
+.offer-state {display:flex;flex-wrap:wrap;align-items:center;column-gap:10px;color:var(--warning);margin-top:4px;font-size:13px;font-weight:500}
+.offer-state[data-status=InStock] {color:var(--success)}
+.offer-state[data-status=OutOfStock] {color:var(--error)}
+.offer-state a {font-size:13px;text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.review-actions {position:sticky;bottom:0;z-index:2;background:var(--surface);border:1px solid var(--border);padding:10px;border-radius:14px;box-shadow:0 -5px 16px #0000000b}
+.review-actions [role=status],.review-actions span {display:flex;align-items:center;flex-wrap:wrap;gap:8px;font-size:14px}
+.review-actions [role=status] {justify-content:space-between;min-height:42px}
+.review-actions span {color:var(--success)}
+main .smart-results article,.smart-results .card {min-width:0;overflow-wrap:anywhere}
+@media(max-width:520px) {
+ .checklist {padding:12px}
+ .checklist li {grid-template-columns:minmax(0,1fr) auto;gap:8px}
+ .checklist img {display:none}
+ .checklist bdi {font-size:13px}
+ .smart-results article button {width:100%}
+ .first-guide img {display:none}
+ .review-actions {bottom:-2px}
+}

@@ -1,8 +1,8 @@
 import type { Entry } from "./types";
 export const upgradeMessages: Record<string, Entry> = {
   "upgrade.eyebrow": { fr: "Conseil d'upgrade", ar: "مستشار الترقية", en: "Upgrade advisor" },
-  "upgrade.title": { fr: "Améliorez ce qui compte vraiment.", ar: "حسّن ما يهم فعلاً.", en: "Upgrade what actually matters." },
-  "upgrade.subtitle": { fr: "Indiquez votre PC actuel, votre usage et votre budget. Le moteur local identifie le goulot d'étranglement et propose des remplacements compatibles, sans inventer de vendeur ni de promotion.", ar: "أدخل حاسوبك الحالي واستخدامك وميزانيتك. يحدد المحرك المحلي عنق الزجاجة ويقترح بدائل متوافقة، دون اختلاق بائع أو عرض.", en: "Enter your current PC, use case and budget. The local engine finds the bottleneck and proposes compatible replacements, without inventing sellers or promotions." },
+  "upgrade.title": {"en":"What should I upgrade?","fr":"Que faut-il améliorer ?","ar":"ماذا أحتاج إلى ترقيته؟"},
+  "upgrade.subtitle": { fr: "Indiquez votre PC actuel, votre usage et votre budget. Le moteur local identifie le goulot d'étranglement et propose des remplacements compatibles, sans inventer de vendeur ni de promotion.", ar: "أدخل حاسوبك الحالي واستخدامك وميزانيتك. يحدد المحرك المحلي عنق الزجاجة ويقترح بدائل متوافقة، دون اختلاق بائع أو عرض.", en: "Add your current parts and budget to see which upgrades could help most." },
   "upgrade.current": { fr: "Config actuelle", ar: "التكوين الحالي", en: "Current configuration" },
   "upgrade.currentHint": { fr: "Renseignez au minimum les composants que vous souhaitez conserver. Les cases vides sont ignorées.", ar: "أدخل على الأقل المكونات التي تريد الاحتفاظ بها. الخانات الفارغة تُتجاهل.", en: "Fill in at least the parts you want to keep. Empty slots are ignored." },
   "upgrade.budget": { fr: "Budget d'upgrade", ar: "ميزانية الترقية", en: "Upgrade budget" },
@@ -27,6 +27,6 @@ export const upgradeMessages: Record<string, Entry> = {
   "upgrade.apply": { fr: "Charger dans le configurateur", ar: "تحميل إلى المُكوِّن", en: "Load into builder" },
   "upgrade.compatible": { fr: "Compatibilité vérifiée", ar: "التوافق مُتحقق", en: "Compatibility checked" },
   "upgrade.keep": { fr: "Conservez vos autres composants : le plan ne remplace que les éléments listés.", ar: "احتفظ بمكوناتك الأخرى: الخطة تستبدل العناصر المدرجة فقط.", en: "Keep your other parts: the plan replaces only the listed items." },
-  "upgrade.demo": { fr: "Plan de démonstration · prix estimatifs · aucun vendeur", ar: "خطة تجريبية · أسعار تقديرية · لا بائع", en: "Demo plan · estimated prices · no seller" },
+  "upgrade.demo": {"en":"Prices may include sold-out parts. Open the shop link to confirm availability.","fr":"Les prix incluent parfois des pièces épuisées. Vérifiez le stock chez le vendeur.","ar":"قد تشمل الأسعار قطعاً نافدة. افتح رابط المتجر للتحقق من التوفر."},
   "upgrade.newScore": { fr: "Score pour {useCase}", ar: "النتيجة لـ {useCase}", en: "Score for {useCase}" },
 };

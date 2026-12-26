@@ -30,7 +30,7 @@ export function BuilderToolbar({ build, onName, onMode, onBudget, onUseCase, onR
           <p className="label">{t("builder.mode")}</p>
           <div className="segmented" role="group" aria-label={t("builder.mode")}>
             {modes.map((mode) => (
-              <button key={mode} type="button" className="segmented-item !min-h-9 !text-[10.5px]" data-active={build.mode === mode} onClick={() => onMode(mode)} aria-pressed={build.mode === mode}>{t("mode." + mode)}</button>
+              <button key={mode} type="button" className="segmented-item !min-h-9 !text-[13px]" data-active={build.mode === mode} onClick={() => onMode(mode)} aria-pressed={build.mode === mode}>{t("mode." + mode)}</button>
             ))}
           </div>
         </div>
@@ -38,12 +38,12 @@ export function BuilderToolbar({ build, onName, onMode, onBudget, onUseCase, onR
           <label htmlFor="build-budget" className="label">{t("builder.budget")}</label>
           <div className="relative">
             <Wallet className="pointer-events-none absolute start-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-subtle" aria-hidden="true" />
-            <input id="build-budget" type="number" min={2000} max={100000} step={500} value={build.budget ?? ""} onChange={(event) => onBudget(event.target.value ? Math.max(0, Number(event.target.value)) : null)} className="input !h-9 !py-1.5 !ps-8 !text-[12px] tabular-nums" placeholder="—" />
+            <input id="build-budget" type="number" min={2000} max={100000} step={1} value={build.budget ?? ""} onChange={(event) => onBudget(event.target.value ? Math.max(0, Number(event.target.value)) : null)} className="input !h-9 !py-1.5 !ps-8 !text-[15px] tabular-nums" placeholder="—" />
           </div>
         </div>
         <div>
           <label htmlFor="build-usecase" className="label">{t("builder.useCase")}</label>
-          <select id="build-usecase" value={build.useCase ?? ""} onChange={(event) => onUseCase((event.target.value || null) as UseCaseId | null)} className="select !h-9 !py-1.5 !text-[11.5px]">
+          <select id="build-usecase" value={build.useCase ?? ""} onChange={(event) => onUseCase((event.target.value || null) as UseCaseId | null)} className="select !h-9 !py-1.5 !text-[15px]">
             <option value="">—</option>
             {USE_CASE_IDS.map((id) => <option key={id} value={id}>{t("useCase." + id)}</option>)}
           </select>

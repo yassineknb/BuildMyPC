@@ -1,0 +1,56 @@
+.launch{background:radial-gradient(ellipse 42% 90% at 74% 55%,#196ddc33,transparent),var(--background)}
+.display .studio{position:relative}
+.photo-frame{position:relative;height:clamp(390px,36vw,484px);display:grid;place-items:center;touch-action:pan-y}
+.hero-shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 53%;mask-image:radial-gradient(ellipse 53% 62%,black 58%,transparent 97%)}
+.photo-frame small,.photo-frame a{position:absolute;bottom:4%;background:#091527d9;color:white;font-size:11px;padding:4px 10px;border-radius:7px;text-align:center;max-width:92%}
+.studio-tabs{display:flex;justify-content:center;gap:3px;width:fit-content;padding:4px;margin:0 auto;background:var(--surface);border:1px solid var(--border-strong);border-radius:14px}
+.studio-tabs button{padding:8px 16px;font-size:13px;line-height:1.3;border-radius:10px;color:var(--muted);font-weight:600}
+.studio-tabs button[aria-pressed=true]{color:var(--primary-text);background:var(--primary-soft)}
+.studio-tabs button:disabled{opacity:.5}
+.small .photo-frame{height:224px}
+.small{padding-bottom:10px}
+.small .studio-tabs button{font-size:11px;padding:8px}
+.studio[data-view="1"] .photo-frame{background:white;border-radius:18px;margin:12px auto;width:92%}
+.studio[data-view="1"] .photo-frame button{position:absolute;left:2%;top:45%;background:#102545;color:white;width:32px;height:36px;border-radius:9px;font:26px/1 sans-serif}
+.studio[data-view="1"] .photo-frame button+button{left:auto;right:2%}
+.part-shot{width:74%;height:71%;object-fit:contain;position:absolute;top:5%}
+.display:has([data-view="1"]) .tag{display:none}
+.tag:before{background:var(--secondary)}
+.shop-data{padding:12px 14px 0}
+.shop-photo{background:#fff;display:grid;place-items:center;overflow:hidden;border-radius:12px;margin-bottom:9px}
+.shop-photo img{height:138px;width:100%;object-fit:contain;padding:9px;transition:transform .35s}
+.shop-photo:hover img{transform:scale(1.06)}
+.shop-data.expanded{padding:0;margin-bottom:18px}
+.expanded .shop-photo img{height:220px}
+.seller{display:flex;flex-wrap:wrap;justify-content:space-between;gap:3px 6px;padding:4px 0;font-size:10px;line-height:1.45;color:var(--muted)}
+.expanded .seller{border-bottom:1px solid var(--border);padding:10px 0;font-size:12px}
+.seller:hover,.seller b{color:var(--primary-text)}
+.seller [data-stock]{color:var(--warning)}
+.seller [data-stock=InStock]{color:var(--success)}
+.shop-data strong,.shop-data p{font-size:11px;color:var(--muted)}
+.shop-data p{margin-top:8px}
+@media(max-width:900px){.photo-frame{height:min(85vw,470px)}.studio-tabs button{padding:8px 11px}.display{margin-top:8px}}
+@media(prefers-reduced-motion:reduce){.shop-photo img{transition:none}}
+
+
+.hero-shot{mask-image:radial-gradient(ellipse 52% 50%,black 64%,transparent 100%)}
+.rig .panel{border-color:#242831}
+.rig .intake{background:#10161b url(/parts/face5.webp) center/100% 100%;border:0;padding:14em 0 22em}
+.rig .intake .rotor{opacity:.68;mix-blend-mode:screen;filter:drop-shadow(0 0 11em var(--led))}
+.rig[data-case="case-lancool216"] .intake{background-image:url(/parts/face19.webp)}
+.rig[data-case="case-lancool216"] .intake .rotor{display:none}
+.rig[data-case="case-north"] .intake{background:repeating-linear-gradient(90deg,#100e0b 0 4em,#835b40 4em 6em,#be9776 6em 9em)}
+.rig[data-case="case-north"] .rotor{opacity:.16}
+.rig[data-case="case-air100"] .intake{background-image:url(/parts/face11.webp)}
+.rig .rear{background:#131722 url(/parts/face7.webp) center/100% 100%}
+.rig .rear i{inset:0;background:#10151d95}
+.rig .end{background:#10161b url(/parts/face2.webp) center/100% 100%}
+.rig .roof,.rig .base,.rig .supply{background:linear-gradient(125deg,#444a50,#14181d 72%);color:#a8bdd7}
+.rig .roof i,.rig .supply i{filter:brightness(.45)}
+.rig .graphics{background:linear-gradient(150deg,#434953,#141923 70%);border-color:#363c48;color:#fff}
+.rig .graphics i{filter:brightness(.8)}
+.rig .board,.rig .socket,.rig .drive{background-size:cover;background-position:center;background-color:#73757a;background-blend-mode:multiply}
+.rig .board>*{opacity:.44}
+.rig .glass{background:linear-gradient(113deg,#ccdfff17,#182a3a23 55%,transparent 55%);box-shadow:inset 0 0 0 6em #131720,inset 0 0 35em 10em #050712b8}
+.rig .rotor{background:radial-gradient(#161820 7%,#0d1722 27%,currentColor 83%);box-shadow:0 0 20em currentColor,inset 0 0 10em #fff9}
+@media(max-width:590px){.photo-frame{height:min(74vw,320px)}.studio-tabs button{padding:7px 10px}.display .showroom{width:84%}.studio-tabs{margin-top:3px}.start-title span{max-width:31%}}

@@ -35,7 +35,7 @@ const statusTone: Record<string, string> = { demo: "badge-muted", "not-connected
 export function PriceTrust() {
   const { t } = useI18n();
   return (
-    <section className="container-page pt-16 lg:pt-24">
+    <section className="container-page pt-16 lg:pt-24" data-reveal>
       <div className="grid gap-10 lg:grid-cols-[1fr_.9fr] lg:items-center">
         <div>
           <p className="eyebrow mb-3 flex items-center gap-2"><BarChart3 className="h-3 w-3 text-[var(--secondary)]" />Transparence</p>

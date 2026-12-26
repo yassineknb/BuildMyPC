@@ -1,4 +1,5 @@
 "use client";
+import {MarketCard} from "../market-card";
 
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -42,7 +43,8 @@ export function ProductDetail({ product }: { product: Product }) {
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
         <div className="min-w-0 space-y-4">
           <section className="card !p-5">
-            <div className="flex flex-wrap items-start justify-between gap-3">
+            <MarketCard product={product} full override={!!overrides[product.id]}/>
+<div className="flex flex-wrap items-start justify-between gap-3">
               <div className="flex min-w-0 gap-3"><span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-line bg-[var(--elevated)]" style={{ color: product.color }}><CategoryIcon category={product.category} className="h-5 w-5" /></span><div className="min-w-0"><p className="text-[9px] uppercase tracking-wider text-subtle">{product.brand} · {product.generation} · {t("category." + product.category)}</p><h1 className="mt-1.5 text-[clamp(22px,3vw,32px)] font-[650] leading-tight tracking-[-.045em]">{product.name}</h1><p className="mt-2 max-w-[62ch] text-[11.5px] leading-relaxed text-muted">{product.tagline}</p></div></div>
               <div className="flex flex-col items-end gap-1"><span className="badge badge-warning">{t("common.demoBadge")}</span><span className="text-[9px] text-subtle">{product.releaseYear}</span></div>
             </div>

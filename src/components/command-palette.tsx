@@ -19,14 +19,17 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
     if (open) setQuery("");
   }, [open]);
 
+  const pages=["showroom","builder","smart-build","catalog","saved","compare","guides","settings","estimator","upgrade","prices","used","dashboard"]
+    .map(path=>({path,label:t("nav."+(path==="smart-build"?"smart":path))}))
+    .filter(p=>(p.label+" "+p.path).toLowerCase().includes(query.trim().toLowerCase())).slice(0,4);
   const results = useMemo(() => {
     const term = query.trim().toLowerCase();
     if (!term) return PRODUCTS.slice(0, 6);
     return PRODUCTS.filter((product) => {
       const specs = Object.values(product.specs).flatMap((spec) => (spec ? Object.values(spec).map(String) : []));
-      return [product.name, product.brand, product.generation, ...specs].join(" ").toLowerCase().includes(term);
+      return [product.name, t("category."+product.category),product.category, product.brand, product.generation, ...specs].join(" ").toLowerCase().includes(term);
     }).slice(0, 8);
-  }, [query]);
+  }, [query,t]);
 
   if (!open) return null;
 
@@ -42,6 +45,7 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           <Search className="h-4 w-4 shrink-0 text-muted" aria-hidden="true" />
           <input
             data-autofocus
+            onKeyDown={e=>{if(e.key==="Enter"&&!e.nativeEvent.isComposing){if(pages.length){onClose();router.push("/"+pages[0].path)}else if(results.length)go(results[0].slug)}}}
             value={query}
             onChange={(event) => setQuery(event.target.value)}
             placeholder={t("search.placeholder")}
@@ -53,7 +57,8 @@ export function CommandPalette({ open, onClose }: { open: boolean; onClose: () =
           </button>
         </div>
         <div className="max-h-[58vh] overflow-y-auto p-2">
-          {results.length === 0 ? (
+          {pages.map(page=><button key={page.path} className="search-route" onClick={()=>{onClose();router.push("/"+page.path)}}>{page.label}<ArrowRight size={15}/></button>)}
+          {results.length === 0 && !pages.length ? (
             <p className="px-3 py-8 text-center text-[13px] text-muted">{t("common.empty")}</p>
           ) : (
             <ul className="space-y-1">

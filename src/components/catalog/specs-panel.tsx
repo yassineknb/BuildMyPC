@@ -8,8 +8,8 @@ import type { Product } from "@/lib/types";
 const PERFORMANCE: Array<keyof Product["performance"]> = ["gaming", "productivity", "multitasking", "ai", "video", "render", "upgrade"];
 
 export function ProductInformation({ product }: { product: Product }) {
-  const { t } = useI18n();
-  const specs = keySpecs(product);
+  const { t, locale } = useI18n();
+  const specs = keySpecs(product,locale);
   return (
     <>
       <section className="card !p-5"><h2 className="section-title !text-[16px]">{t("product.overview")}</h2><p className="mt-2 text-[12px] leading-relaxed text-muted">{product.description}</p><ul className="mt-3 grid gap-1.5 sm:grid-cols-2">{product.highlights.map((highlight) => <li key={highlight} className="flex items-start gap-2 text-[10.5px] leading-relaxed"><Check className="mt-0.5 h-3 w-3 shrink-0 text-[var(--success)]" />{highlight}</li>)}</ul></section>

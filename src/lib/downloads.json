@@ -1,0 +1,104 @@
+{
+  "cpu-i5-12400f": {
+    "title": "Intel Core i5-12400F",
+    "author": "Alex",
+    "id": "ad8a458fa799483b92d119018f6505f1",
+    "license": "by"
+  },
+  "cpu-r5-5600": {
+    "title": "AMD Ryzen 5 5600 Processor",
+    "author": "PolyDavid",
+    "id": "211aafa88224480fb03672239e5b5189",
+    "license": "by"
+  },
+  "cpu-r5-7600": {
+    "title": "AMD Ryzen 5 7600 CPU chip (AM5 socket)",
+    "author": "arsdever",
+    "id": "a05c2732e0b847c2967e2c9282abd5f9",
+    "license": "by"
+  },
+  "cpu-r9-7950x": {
+    "title": "AMD CPU AM5 RYZEN 9 7950X 4.5GHz",
+    "author": "Piekub.Nakub",
+    "id": "9b02d0e6781646079ea0859616e324c2",
+    "license": "by"
+  },
+  "cpu-r7-7800x3d": {
+    "title": "AMD Ryzen 7 7800X3D",
+    "author": "gioguarino12",
+    "id": "209c4aada00e4b1790d8d274bac98779",
+    "license": "by"
+  },
+  "gpu-rtx-4060": {
+    "title": "Gigabyte RTX 4060 Gaming oc",
+    "author": "Rafiq Redzuan",
+    "id": "678061e3fa9745af8e32c26437344e47",
+    "license": "by"
+  },
+  "gpu-rtx-4060-ti-16": {
+    "title": "RTX 4060 Ti 16GB",
+    "author": "MrdT",
+    "id": "7b21ff19fde14287a76bfdd714c7b9e1",
+    "license": "by"
+  },
+  "gpu-gtx-1650": {
+    "title": "GTX 1650",
+    "author": "ALEKSI",
+    "id": "9feed77d8238467f951bd50aa1a13829",
+    "license": "by"
+  },
+  "kb-keychron-k8": {
+    "title": "Keychron K8",
+    "author": "MozzarellaARC",
+    "id": "b00c531f3d8f4fd39c636eae56f23c0f",
+    "license": "by"
+  },
+  "ssd-990pro-1tb": {
+    "title": "M.2 NVME SSD Samsung 990 Pro 1TB 3D model",
+    "author": "lime.ball.animations",
+    "id": "41b7bfda7eab40f8b13330913fd66fc2",
+    "license": "by"
+  },
+  "psu-rm1000e": {
+    "title": "Corsair RM1000e 1000W PSU (CP-9020250)",
+    "author": "Maayan080",
+    "id": "754329143d244276a5761c4773365bc4",
+    "license": "by"
+  },
+  "ram-16-ddr5": {
+    "title": "Kingston Fury Beast DDR5 RAM Stick",
+    "author": "Darky Vip 3D",
+    "id": "2a7a6efdcb294829b26fb9503a90e572",
+    "license": "by"
+  },
+  "gpu-rtx-4090": {
+    "title": "ASUS ROG Strix GeForce RTX 4090 OC Edition",
+    "author": "Muha",
+    "id": "689ed7f461a44066a7e08c151000740a",
+    "license": "by"
+  },
+  "gpu-rtx-5070": {
+    "title": "MSI GeForce RTX 5070 VENTUS 3X OC",
+    "author": "Darky Vip 3D",
+    "id": "732fd2bb31404894a220904526d13c03",
+    "license": "by"
+  },
+  "gpu-rx-9070-xt": {
+    "title": "Sapphire NITRO+ RX 9070 XT (Full Internals)",
+    "author": "realw1zzey",
+    "id": "6bc391649f5849e5b297bd341ac93b33",
+    "license": "by"
+  },
+  "cpu-r7-5700x3d": {
+    "id": "f65c7a88018c4e9ab9de319558f75e32",
+    "author": "shig0",
+    "title": "AMD Ryzen 7 5700X3D",
+    "license": "by"
+  },
+  "cpu-i7-14700k": {
+    "id": "bdb2c7ecb9c747248a6d961795bf0d2e",
+    "author": "lime.ball.animations",
+    "title": "Intel Core i7 14700K 3D model",
+    "license": "by"
+  }
+}

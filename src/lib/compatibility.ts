@@ -4,7 +4,7 @@ import { CORE_CATEGORIES } from "@/lib/catalog";
 export type Parts = Partial<Record<CategoryId, Product>>;
 
 export function calculatePower(parts: Parts): number {
-  let watts = 28;
+  let watts = 0;
   if (parts.cpu) watts += parts.cpu.power.loadEstimate;
   if (parts.gpu) watts += parts.gpu.power.loadEstimate;
   if (parts.motherboard) watts += 22;
@@ -12,11 +12,10 @@ export function calculatePower(parts: Parts): number {
   if (parts.storage) watts += Math.max(3, parts.storage.power.tdp);
   if (parts.cooler) watts += Math.max(3, parts.cooler.power.tdp);
   if (parts.fans) watts += parts.fans.power.loadEstimate;
-  if (parts.monitor) watts += Math.round(parts.monitor.power.loadEstimate * 0.15);
   if (parts.keyboard) watts += 2;
   if (parts.mouse) watts += 1;
   if (parts.networking) watts += parts.networking.power.loadEstimate;
-  return Math.round(watts);
+  return watts ? Math.round(watts+28) : 0;
 }
 
 export function recommendedPsu(parts: Parts): number {
@@ -57,7 +56,7 @@ export function analyzeCompatibility(parts: Parts): CompatibilityResult {
     if (!cpu.memorySupport.includes(board.memoryType)) {
       issues.push(issue("cpu_memory_mismatch", "error", "motherboard", { boardType: board.memoryType, supported: cpu.memorySupport.join(" / ") }));
     }
-    if (board.biosNote && board.biosNote.toLowerCase().includes("bios")) {
+    if (board.biosNote && board.biosNote.toLowerCase().includes("bios") && (!board.biosNote.includes("14th-gen")||/i[3579]-14/.test(parts.cpu?.name??""))) {
       issues.push(issue("bios_check", "warning", "motherboard", { note: board.biosNote }));
     }
   }
@@ -133,6 +132,7 @@ export function analyzeCompatibility(parts: Parts): CompatibilityResult {
         issues.push(issue("psu_adapter_required", "warning", "psu", { connector: "12VHPWR / 12V-2x6" }));
       }
     }
+    if(gpu?.powerConnectors.includes("3× 8-pin")&&psu.pcie8Pin<3)issues.push(issue("psu_connector_missing","error","psu",{connector:"3× PCIe 8-pin"}));
     if (gpu?.powerConnectors.includes("2× 8-pin") && psu.pcie8Pin < 2) {
       issues.push(issue("psu_connector_missing", "error", "psu", { connector: "2× PCIe 8-pin" }));
     }

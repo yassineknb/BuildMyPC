@@ -23,9 +23,9 @@ export const RAM: Product[] = [
   ram({
     id: "ram-16-ddr5", slug: "kingston-fury-beast-16gb-ddr5-5600", name: "Kingston Fury Beast 16GB DDR5-5600", brand: "Kingston", generation: "DDR5", releaseYear: 2023,
     tagline: "An affordable entry to DDR5.", description: "A single 16 GB DDR5 module at 5600 MT/s. Single-channel operation limits gaming performance; add a matching module later for best results.",
-    highlights: ["1× 16 GB", "DDR5-5600 CL36", "Low-profile design"],
-    specs: { ram: { type: "DDR5", capacityGb: 16, modules: 1, speedMts: 5600, casLatency: 36, heightMm: 35 } },
-    detailSpecs: [{ label: "Capacity", value: "16 GB (1× 16 GB)" }, { label: "Type", value: "DDR5 UDIMM" }, { label: "Speed", value: "5600 MT/s" }, { label: "Latency", value: "CL36" }, { label: "Profile", value: "EXPO / XMP 3.0" }, { label: "Height", value: "35 mm" }],
+    highlights: ["1× 16 GB", "DDR5-5600 CL40", "Low-profile design"],
+    specs: { ram: { type: "DDR5", capacityGb: 16, modules: 1, speedMts: 5600, casLatency: 40, heightMm: 35 } },
+    detailSpecs: [{ label: "Capacity", value: "16 GB (1× 16 GB)" }, { label: "Type", value: "DDR5 UDIMM" }, { label: "Speed", value: "5600 MT/s" }, { label: "Latency", value: "CL40" }, { label: "Profile", value: "EXPO / XMP 3.0" }, { label: "Height", value: "35 mm" }],
     price: [620, 450], performance: { gaming: 38, productivity: 43, multitasking: 36, ai: 24, video: 42, render: 34, upgrade: 50 },
     power: { tdp: 9, loadEstimate: 11 }, warrantyMonths: 60, useCases: ["office", "gaming-1080p", "programming", "budget-gaming"],
   }),

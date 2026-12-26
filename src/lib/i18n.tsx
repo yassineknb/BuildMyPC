@@ -1,5 +1,6 @@
 "use client";
 
+import {watchPrices,useLive} from "./live-prices";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import type { ReactNode } from "react";
 import { translate } from "./messages";
@@ -24,7 +25,7 @@ interface LocaleContextValue {
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export function LocaleProvider({ children }: { children: ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("fr");
+  const [locale, setLocaleState] = useState<Locale>("en");
 
   useEffect(() => {
     try {
@@ -53,13 +54,14 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     }
   }, []);
 
+  const refresh=useLive();useEffect(watchPrices,[]);
   const value = useMemo<LocaleContextValue>(() => {
     const dir = RTL_LOCALES.includes(locale) ? "rtl" : "ltr";
     const numberLocale = locale === "ar" ? "ar-MA-u-nu-latn" : locale === "en" ? "en-MA" : "fr-MA";
     const nf = (input: number) =>
       new Intl.NumberFormat(numberLocale, { maximumFractionDigits: 0 }).format(Math.round(input));
     return { locale, setLocale, t: (key, params) => translate(locale, key, params), dir, nf };
-  }, [locale, setLocale]);
+  }, [locale, setLocale,refresh]);
 
   return <LocaleContext.Provider value={value}>{children}</LocaleContext.Provider>;
 }
@@ -75,6 +77,6 @@ export function formatMad(value: number, locale: Locale, compact = false): strin
   const formatted = new Intl.NumberFormat(numberLocale, {
     maximumFractionDigits: 0,
     notation: compact ? "compact" : "standard",
-  }).format(Math.round(value));
+  }).format(value);
   return formatted + " " + translate(locale, "common.mad");
 }

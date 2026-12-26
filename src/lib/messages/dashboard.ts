@@ -1,8 +1,8 @@
 import type { Entry } from "./types";
 export const dashboardMessages: Record<string, Entry> = {
   "dashboard.eyebrow": { fr: "Mon espace", ar: "مساحتي", en: "My space" },
-  "dashboard.title": { fr: "Votre atelier PC, en local.", ar: "ورشة الحاسوب الخاصة بك، محليًا.", en: "Your PC workbench, locally." },
-  "dashboard.subtitle": { fr: "Builds, estimations et décisions d'achat réunis dans cet appareil. Aucun compte, aucun envoi de données et aucune promesse de prix en direct.", ar: "البناءات والتقديرات وقرارات الشراء مجتمعة على هذا الجهاز. لا حساب ولا إرسال بيانات ولا وعود بأسعار مباشرة.", en: "Builds, estimates and buying decisions on this device. No account, no data upload and no live-price promises." },
+  "dashboard.title": {"en":"Your activity","fr":"Votre activité","ar":"نشاطك"},
+  "dashboard.subtitle": { fr: "Builds, estimations et décisions d'achat réunis dans cet appareil. Aucun compte, aucun envoi de données et aucune promesse de prix en direct.", ar: "البناءات والتقديرات وقرارات الشراء مجتمعة على هذا الجهاز. لا حساب ولا إرسال بيانات ولا وعود بأسعار مباشرة.", en: "Find your saved PCs and estimates on this device." },
   "dashboard.saved": { fr: "Builds enregistrés", ar: "البناءات المحفوظة", en: "Saved builds" },
   "dashboard.portfolio": { fr: "Valeur estimée du portefeuille", ar: "القيمة التقديرية للمحفظة", en: "Estimated portfolio value" },
   "dashboard.current": { fr: "Build en cours", ar: "البناء الحالي", en: "Current build" },
@@ -20,12 +20,12 @@ export const dashboardMessages: Record<string, Entry> = {
   "dashboard.tool.estimatorBody": { fr: "Valeur de revente indicative selon l'âge et l'état.", ar: "قيمة إعادة بيع إرشادية حسب العمر والحالة.", en: "Indicative resale value by age and condition." },
   "dashboard.tool.upgrade": { fr: "Planifier un upgrade", ar: "تخطيط ترقية", en: "Plan an upgrade" },
   "dashboard.tool.upgradeBody": { fr: "Identifier le goulot d'étranglement et les pièces à remplacer.", ar: "تحديد عنق الزجاجة والقطع الواجب استبدالها.", en: "Find the bottleneck and the parts to replace." },
-  "dashboard.tool.prices": { fr: "Historique des prix", ar: "سجل الأسعار", en: "Price history" },
-  "dashboard.tool.pricesBody": { fr: "Séries de démonstration à explorer, sans fausse connexion marchande.", ar: "سلاسل تجريبية للاستكشاف، دون اتصال تجاري مزيف.", en: "Demo series to explore, with no fake merchant connection." },
+  "dashboard.tool.prices": {"en":"Compare prices","fr":"Comparer les prix","ar":"مقارنة الأسعار"},
+  "dashboard.tool.pricesBody": {"en":"See prices, dates and stock at Moroccan shops.","fr":"Consultez les prix, dates et stocks au Maroc.","ar":"راجع الأسعار والتواريخ والمخزون في المغرب."},
   "dashboard.tool.compare": { fr: "Comparer", ar: "مقارنة", en: "Compare" },
   "dashboard.tool.compareBody": { fr: "Composants ou builds complets, côte à côte.", ar: "مكونات أو بناءات كاملة، جنبًا إلى جنب.", en: "Components or complete builds, side by side." },
   "dashboard.trust": { fr: "Statut des données", ar: "حالة البيانات", en: "Data status" },
-  "dashboard.trustBody": { fr: "Les prix affichés sont des estimations de démonstration. Aucun vendeur, stock ou historique vérifié n'est inventé. Consultez la méthodologie avant toute décision.", ar: "الأسعار المعروضة تقديرات تجريبية. لا يُختلق أي بائع أو مخزون أو سجل موثق. راجع المنهجية قبل أي قرار.", en: "Displayed prices are demo estimates. No seller, stock or verified history is invented. Read the methodology before deciding." },
+  "dashboard.trustBody": {"en":"Prices may include sold-out parts. Open the shop link to confirm availability.","fr":"Les prix incluent parfois des pièces épuisées. Vérifiez le stock chez le vendeur.","ar":"قد تشمل الأسعار قطعاً نافدة. افتح رابط المتجر للتحقق من التوفر."},
   "dashboard.guides": { fr: "Guides à lire", ar: "أدلة للقراءة", en: "Guides to read" },
   "dashboard.local": { fr: "Stockage local uniquement", ar: "تخزين محلي فقط", en: "Local storage only" },
 };

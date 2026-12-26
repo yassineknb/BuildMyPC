@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 220" fill="none">
+<defs>
+<linearGradient id="sub" x1="20" y1="30" x2="200" y2="200" gradientUnits="userSpaceOnUse"><stop stop-color="#1d2b24"/><stop offset="1" stop-color="#070d0b"/></linearGradient>
+<linearGradient id="ihs" x1="50" y1="45" x2="175" y2="180" gradientUnits="userSpaceOnUse"><stop stop-color="#d9dee6"/><stop offset=".28" stop-color="#8d959f"/><stop offset=".52" stop-color="#eef1f5"/><stop offset=".76" stop-color="#737c86"/><stop offset="1" stop-color="#b9c0c9"/></linearGradient>
+<linearGradient id="bevel" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<filter id="s"><feDropShadow dx="0" dy="16" stdDeviation="14" flood-color="#000" flood-opacity=".75"/></filter>
+</defs>
+<ellipse cx="110" cy="208" rx="86" ry="9" fill="#000" opacity=".4"/>
+<g filter="url(#s)">
+<rect x="18" y="18" width="184" height="184" rx="14" fill="url(#sub)" stroke="#42564a" stroke-opacity=".8"/>
+<path d="M30 30h60M30 30v60M190 30h-60M190 30v60M30 190h60M30 190v-60M190 190h-60M190 190v-60" stroke="#7d8b80" stroke-opacity=".35" stroke-width="1.5"/>
+<rect x="44" y="44" width="132" height="132" rx="4" fill="url(#ihs)"/>
+<rect x="44" y="44" width="132" height="132" rx="4" stroke="#f7f9fc" stroke-opacity=".6"/>
+<path d="M44 44h132L44 176V44Z" fill="url(#bevel)" opacity=".35"/>
+<rect x="56" y="56" width="108" height="108" rx="2" stroke="#59616b" stroke-opacity=".5"/>
+<path d="M74 84h72M74 96h56M74 108h72M74 120h42" stroke="#525a64" stroke-width="2" stroke-opacity=".55"/>
+<text x="74" y="146" fill="#4c545e" font-family="monospace" font-size="9" letter-spacing="3">CPU</text>
+<path d="M56 56l12 12h-12V56Z" fill="#e9b48c"/>
+<circle cx="158" cy="62" r="2.5" fill="#8c949e"/>
+</g>
+</svg>

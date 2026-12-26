@@ -21,7 +21,7 @@ export interface PriceInfo {
   newPrice: number | null; usedPrice: number | null;
   newRange: [number, number] | null; usedRange: [number, number] | null;
   currency: "MAD"; confidence: Confidence; lastChecked: string; sampleSize: number;
-  sourceId: string; priceType: "demo-estimate"; history: PricePoint[];
+  sourceId: string; priceType: "listing" | "demo-estimate"; history: PricePoint[];
 }
 export interface CpuSpecs { socket: string; cores: number; threads: number; baseClockGhz: number; boostClockGhz: number; tdp: number; integratedGraphics: boolean; unlocked: boolean; memorySupport: Array<"DDR4" | "DDR5">; }
 export interface GpuSpecs { vramGb: number; memoryType: string; lengthMm: number; tdp: number; recommendedPsu: number; powerConnectors: string; pcie: string; rayTracing: boolean; aiAcceleration: "CUDA" | "ROCm" | "none"; }
@@ -42,7 +42,7 @@ export interface Product {
   releaseYear: number; tagline: string; description: string; highlights: string[]; specs: ProductSpecs;
   detailSpecs: Array<{ label: string; value: string }>; price: PriceInfo; performance: PerformanceScores;
   power: { tdp: number; loadEstimate: number }; warrantyMonths: number | null;
-  availability: "demo-range" | "unavailable"; useCases: UseCaseId[]; color: string;
+  availability: "listed" | "demo-range" | "unavailable"; useCases: UseCaseId[]; color: string;
 }
 export interface DataSource { id: string; name: string; type: "retail" | "marketplace" | "community" | "reference"; status: "demo" | "not-connected" | "manual-only" | "needs-review"; method: string; cadence: string; note: string; }
 export interface BuildSelection { [category: string]: string | null; }
