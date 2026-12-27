@@ -16,9 +16,9 @@ export function PricesWorkspace() {
   const { t, locale, nf } = useI18n();
   const live=useLive();const [cond,setCond]=useState<"all"|"new"|"used">("all");const used=live.rows.filter(r=>Object.values(live.offers).some(items=>items.some(o=>o.url===r.url&&o.condition==="used"))).length;
  const copy = {
-  en:["Checking shops","Check complete","Couldn’t connect. Retrying shortly.","Listings checked","Prices verified","Saved prices are estimates. Confirm the price and stock with the seller."],
-  fr:["Vérification des boutiques","Vérification terminée","Connexion impossible. Nouvel essai dans un instant.","Offres examinées","Prix vérifiés","Les prix enregistrés sont indicatifs. Confirmez le prix et le stock auprès du vendeur."],
-  ar:["جارٍ فحص المتاجر","اكتمل الفحص","تعذّر الاتصال. سنحاول مجدداً بعد قليل.","العروض المفحوصة","الأسعار المؤكدة","الأسعار المحفوظة تقديرية. تحقق من السعر والتوفر لدى البائع."]
+  en:["Checking shops","Check complete","Couldn’t connect. Retrying shortly.","Listings processed","Prices checked in the last 20 minutes","Saved prices are estimates. Confirm the price and stock with the seller."],
+  fr:["Vérification des boutiques","Vérification terminée","Connexion impossible. Nouvel essai dans un instant.","Offres traitées","Prix vérifiés ces 20 dernières minutes","Les prix enregistrés sont indicatifs. Confirmez le prix et le stock auprès du vendeur."],
+  ar:["جارٍ فحص المتاجر","اكتمل الفحص","تعذّر الاتصال. سنحاول مجدداً بعد قليل.","العروض المعالجة","الأسعار المتحقق منها خلال آخر 20 دقيقة","الأسعار المحفوظة تقديرية. تحقق من السعر والتوفر لدى البائع."]
  }[locale];
  const [category, setCategory] = useState<CategoryId | "all">("all");
   const [available,stock]=useState(false);const [query, setQuery] = useState("");

@@ -1,3 +1,4 @@
+import versions from "./model-versions.json";
 import downloads from "./downloads.json";
 export const models:Record<string,{title:string,author:string,id:string,license:string}>={
  ...downloads,
@@ -69,3 +70,7 @@ export const onlineViews:Record<string,string>={
   "psu-rm1000e": "754329143d244276a5761c4773365bc4",
   "ram-16-ddr5": "2a7a6efdcb294829b26fb9503a90e572"
 };
+
+export function modelUrl(id:string) {
+  return "/models/fast/"+id+".glb?v="+versions[id as keyof typeof versions];
+}

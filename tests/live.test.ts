@@ -2,7 +2,8 @@ import {test} from "node:test";
 import assert from "node:assert/strict";
 import {guidesFor} from "../src/lib/guides/translations";
 import {readOffer} from "../src/lib/offer-parser";
-import {market} from "../src/lib/market";
+import {mergeQuotes} from "../src/lib/quote-state";
+import {market,lastChecks} from "../src/lib/market";
 test("All six guides have complete English, Arabic and French article text",()=>{
 const fr=guidesFor("fr");assert.equal(fr.length,6);
 for(const l of ["ar","en"])guidesFor(l).forEach((g,i)=>{
@@ -25,4 +26,14 @@ test("seller notice requires both the exact URL and title and never promises sto
  assert.deepEqual(readOffer(html,item),{price:1700,stock:"Unknown"});
  assert.equal(readOffer(html.replace(item.url,item.url+"other"),item),null);
  assert.equal(readOffer(html.replace(item.title,"different version"),item),null);
+});
+
+test("imported seller checks expire based on collection time, including after a cold start",()=>{
+ const offers=Object.values(market).flat();
+ for(const row of lastChecks){
+  assert.equal(offers.find(o=>o.url===row.url)?.stock,"Unknown");
+  const when=Date.parse(row.liveAt);
+  assert.deepEqual(mergeQuotes([], [row],when+19*60000),[row]);
+  assert.deepEqual(mergeQuotes([], [row],when+21*60000),[]);
+ }
 });

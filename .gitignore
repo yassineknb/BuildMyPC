@@ -11,3 +11,5 @@ coverage
 .vercel
 test-results
 playwright-report
+/public/models/fast/
+/src/lib/model-versions.json

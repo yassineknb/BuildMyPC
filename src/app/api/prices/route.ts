@@ -1,5 +1,6 @@
 import { after } from "next/server";
-import { market, type Offer } from "@/lib/market";
+import { mergeQuotes } from "@/lib/quote-state";
+import { market, lastChecks, type Offer } from "@/lib/market";
 import { readOffer } from "@/lib/offer-parser";
 
 export const dynamic = "force-dynamic";
@@ -26,6 +27,7 @@ async function update(o: Offer) {
   if (!res.ok || !res.body || !res.headers.get("content-type")?.includes("text/html")) {
     recordIssue(o,res.ok ? "format" : String(res.status));
     await res.body?.cancel();
+    if ([401,403,429].includes(res.status)) return "pause";
     return;
   }
   const reader = res.body.getReader(), decoder = new TextDecoder();
@@ -39,7 +41,7 @@ async function update(o: Offer) {
   } finally { await reader.cancel(); }
   const parsed = readOffer(html, o);
   if (!parsed) recordIssue(o, "unmatched");
-  else rows.push({ url: o.url, ...parsed, liveAt: new Date().toISOString() });
+  else rows = mergeQuotes(rows, [{ url: o.url, ...parsed, liveAt: new Date().toISOString() }], Date.now());
 }
 
 function startScan() {
@@ -52,7 +54,7 @@ function startScan() {
     groups.set(host, group);
   }
   queue = [...groups.values()].sort((a,b) => Number(b[0].condition === "used") - Number(a[0].condition === "used") || b.length - a.length);
-  rows = [];
+  rows = mergeQuotes(rows, lastChecks, Date.now());
   issues = {};
   done = 0;
   version = Date.now();
@@ -66,7 +68,14 @@ async function scanWindow() {
     while (queue.length && Date.now() < deadline) {
       const group = queue.shift()!;
       const offer = group.shift()!;
-      try { await update(offer); } catch (error) {
+      try {
+        if (await update(offer) === "pause" && group.length) {
+          // Respect access denials and rate limits for the rest of this shop's scan.
+          issues[new URL(offer.url).hostname].skipped = group.length;
+          done += group.length + 1;
+          continue;
+        }
+      } catch (error) {
         const cause = (error as {cause?: {code?:string}})?.cause?.code;
         recordIssue(offer, error instanceof Error && error.name === "TimeoutError" ? "timeout" :
           cause && /CERT|SIGNATURE|TLS|SSL/.test(cause) ? "certificate" : "network");
@@ -92,7 +101,7 @@ export function GET() {
     // Detached promises are suspended between requests on serverless hosts.
     after(scanWindow);
   }
-  return Response.json({running:busy, version, done, total:offers.length, rows, issues}, {
+  return Response.json({running:busy, version, done, total:offers.length, rows:mergeQuotes(rows,[],Date.now()), issues}, {
     headers: { "Cache-Control":"private, no-store" }
   });
 }

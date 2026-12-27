@@ -1,6 +1,6 @@
 BuildMyPC • 3D credits
 
-Community recreations from Sketchfab, obtained directly or through AllenAI Objaverse. Adjustments are listed below. The viewer scales and positions the parts, adjusts materials on the case and mouse, and repeats the memory module for a two-stick kit. These models are visual references and may differ from a specific hardware revision.
+Community recreations from Sketchfab, obtained directly or through AllenAI Objaverse. For faster previews, these assets also use simplified geometry, Meshopt compression and resized WebP textures where applicable. The Ryzen 5 5600 uses regenerated normals on dense geometry. The viewer scales and positions the parts, adjusts materials on the case and mouse, and repeats the memory module for a two-stick kit. These models are visual references and may differ from a specific hardware revision.
 
 Corsair 4000D Airflow (Free) by Kirigami
 https://sketchfab.com/models/34df3ba96cf94e71accdb5779c4b8694

@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ZoomIn, ZoomOut, Layers, Rotate3D, RotateCcw } from "lucide-react";
 import { needsModel } from "@/lib/preview";
-import {models,onlineViews} from "@/lib/models";
+import { preload } from "react-dom";
+import {models,onlineViews,modelUrl} from "@/lib/models";
 import {gpuDesign} from "@/lib/surfaces";
 import type {Lighting} from "./builder/scene";
 import { getProduct } from "@/lib/catalog";
@@ -87,6 +88,11 @@ function Live({build,mini,demo}:{build:Build;mini:boolean;demo:boolean}){
    ar:["عرض ثلاثي الأبعاد","باقي القطع معروضة بشكل تقريبي.","عرض النموذج على Sketchfab ↗","تصميم","نموذج تقريبي. راجع الصورة للتفاصيل."]
  }[locale];
  const waiting=Object.entries(build.components).filter(([k,v])=>v&&needsModel(k,build,focus,open,samples)&&models[samples[k]||v.productId]&&!loaded.includes(samples[k]||v.productId));
+ // Fetch the visible parts while Three.js downloads and the GPU initializes.
+ for (const [key,part] of waiting) {
+  const id=samples[key]||part!.productId;
+  if(!missing.includes(id))preload(modelUrl(id),{as:"fetch",crossOrigin:"anonymous"});
+ }
  const previous=useRef(build.components);
  const [changed,setChanged]=useState<string>();
  useEffect(()=>{

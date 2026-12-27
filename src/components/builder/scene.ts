@@ -1,7 +1,8 @@
 import { needsModel } from "@/lib/preview";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {getProduct} from "@/lib/catalog";
-import {models,onlineViews} from "@/lib/models";
+import {MeshoptDecoder} from "three/examples/jsm/libs/meshopt_decoder.module.js";
+import {models,onlineViews,modelUrl} from "@/lib/models";
 import {RoomEnvironment} from "three/examples/jsm/environments/RoomEnvironment.js";
 import {surfaces,gpuDesign} from "@/lib/surfaces";
 import * as T from "three";
@@ -366,11 +367,11 @@ function assembly(root:T.Group,build:Build,open:boolean,lighting:Lighting,textur
 }
 export function mountPC(canvas:HTMLCanvasElement,onModels:(ids:string[])=>void,onFail:(id:string)=>void){
  const assets=new Map<string,T.Group>(),requested=new Set<string>();
- const loader=new GLTFLoader();
+ const loader=new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
  function request(id:string){
   if(!models[id]||requested.has(id))return;
   requested.add(id);
-  loader.load("/models/"+id+".glb",({scene:model})=>{
+  loader.load(modelUrl(id),({scene:model})=>{
    if(!alive){destroy(model,true);return}
    if(id==="drives"||id==="kb-keychron-k8"){
     const skip:T.Object3D[]=[];
@@ -404,7 +405,7 @@ export function mountPC(canvas:HTMLCanvasElement,onModels:(ids:string[])=>void,o
  const renderer=new T.WebGLRenderer({canvas,antialias:devicePixelRatio<1.5,alpha:true});
  const scene=new T.Scene();
  const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(renderer);
- const reflection=pmrem.fromScene(room,.035);room.dispose();pmrem.dispose();
+ const reflection=pmrem.fromScene(room,.035,.1,100,{size:canvas.clientWidth<600?64:128});room.dispose();pmrem.dispose();
  scene.environment=reflection.texture;scene.environmentIntensity=.46;
  const camera=new T.PerspectiveCamera(31,1,1,5000);
  const rig=new T.Group();scene.add(rig,new T.HemisphereLight(0xe9efff,0xa7a0c9,1.7));

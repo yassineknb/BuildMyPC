@@ -15,7 +15,7 @@ const securityHeaders = [
     "img-src 'self' data: blob:",
     "font-src 'self' data:",
     "style-src 'self' 'unsafe-inline'",
-    "script-src 'self' 'unsafe-inline'",
+    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
     "connect-src 'self' blob:" + (process.env.NODE_ENV === "development" ? " ws: wss:" : ""),
     "worker-src 'self' blob:",
     "manifest-src 'self'",
@@ -39,7 +39,14 @@ const nextConfig: NextConfig = {
     useTypeScriptCli: false,
   },
   async headers() {
-    return [{ source: "/(.*)", headers: securityHeaders }];
+    return [
+      { source: "/(.*)", headers: securityHeaders },
+      {
+        source: "/models/fast/:asset.glb",
+        has: [{ type: "query", key: "v", value: "[0-9a-f]{12}" }],
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+    ];
   },
 };
 
