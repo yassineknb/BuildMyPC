@@ -75,6 +75,13 @@ export function BuildSummary({ build, overrides, onEdit, onSave, onShare, onExpo
             </div>
             <div className="mt-1.5 flex justify-between text-[13px] text-subtle"><span>{formatMad(pricing.total, locale)}</span><span>{t("builder.budget")} {formatMad(build.budget ?? 0, locale)}</span></div>
             {remaining !== null && (missingPrices === 0 || remaining < 0) && <p className={cn("mt-2 text-[13px]", remaining < 0 ? "text-[var(--error)]" : "text-muted")}>{remaining < 0 ? t("builder.summary.over") : t("builder.summary.remaining")} : <strong className="font-semibold">{formatMad(Math.abs(remaining), locale)}</strong></p>}
+            {remaining !== null && remaining < 0 && <Link className="btn btn-secondary mt-2 w-full" href={{
+              pathname:"/smart-build",
+              query:{budget:build.budget,mode:build.mode,useCase:build.useCase??"gaming-1080p",
+                peripherals:build.components.monitor && build.components.keyboard && build.components.mouse ? "1":"0"}
+            }}>
+              {{en:"Find options within my budget",fr:"Rechercher dans mon budget",ar:"ابحث ضمن ميزانيتي"}[locale]}
+            </Link>}
           </div>
         )}
 

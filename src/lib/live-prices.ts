@@ -1,7 +1,7 @@
 "use client";
 import { create } from "zustand";
-import { market, listingPrices, type Offer } from "./market";
-import { applyQuote, mergeQuotes, type Quote } from "./quote-state";
+import { market, listingPrices } from "./market";
+import { applyQuote, compareOffers, mergeQuotes, type Quote } from "./quote-state";
 import { PRODUCTS } from "./catalog";
 import { useBuildStore } from "./store";
 const original = structuredClone(market);
@@ -27,7 +27,6 @@ type Refresh = {version:number;done:number;total:number;running:boolean;rows:Quo
 // Hydrating cards must read the same offers as the server, even if another
 // part of the page has already restored recent quotes from this tab.
 export const useLive = create<Refresh & { offers: typeof market }>(()=>({offers:original,version:0,done:0,total:0,running:true,rows:[]}));
-const rank = (o:Offer) => ["InStock","Order","Unknown","OutOfStock"].indexOf(o.stock)+(o.liveAt?0:4);
 
 function publish(state:Refresh) {
   const before = useLive.getState();
@@ -38,7 +37,7 @@ function publish(state:Refresh) {
     const values = new Map(rows.map(r=>[r.url,r]));
     for (const p of PRODUCTS) {
       market[p.id] = original[p.id].map(base=>applyQuote(base,values.get(base.url)))
-        .sort((a,b)=>rank(a)-rank(b)||a.price-b.price);
+        .sort(compareOffers);
       p.price = listingPrices(p.id);
     }
     offers = {...market};

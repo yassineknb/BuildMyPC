@@ -32,3 +32,13 @@ test("An expired or undated refresh falls back to the saved price and unknown st
   assert.equal(offer.liveAt,undefined);
   assert.equal(offer.price,sample.price);
 });
+
+test("sold-out shop refreshes cannot inflate a build above budget",async()=>{
+  const {compareOffers}=await import("../src/lib/quote-state");
+  const saved={...sample,stock:"Unknown" as const,price:599};
+  const sold={...sample,stock:"OutOfStock" as const,price:1449,liveAt:new Date(now).toISOString()};
+  const available={...sold,stock:"InStock" as const};
+  assert.deepEqual([sold,saved].sort(compareOffers),[saved,sold]);
+  assert.deepEqual([sold,saved,available].sort(compareOffers),[available,saved,sold]);
+  assert.ok(compareOffers(saved,{...sold,price:550})<0);
+});

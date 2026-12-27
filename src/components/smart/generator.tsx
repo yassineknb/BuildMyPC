@@ -59,6 +59,7 @@ export function SmartGenerator() {
     const rawMode = params.get("mode");
     const next: SmartBuildInput = {
       ...DEFAULT_INPUT,
+      includePeripherals: params.get("peripherals") === "1",
       budget: Number.isFinite(parsedBudget) && parsedBudget >= 2000 ? Math.min(parsedBudget, 100000) : DEFAULT_INPUT.budget,
       useCase: rawUseCase && USE_CASE_IDS.includes(rawUseCase as UseCaseId) ? (rawUseCase as UseCaseId) : DEFAULT_INPUT.useCase,
       mode: rawMode === "used" || rawMode === "hybrid" ? "hybrid" : "new",

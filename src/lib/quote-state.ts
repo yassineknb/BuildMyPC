@@ -17,3 +17,10 @@ export function applyQuote(base:Offer, quote?: Quote):Offer {
   if (!quote?.liveAt || quote.url !== base.url) return {...base, stock:"Unknown", liveAt:undefined};
   return {...base, price:quote.price, stock:quote.stock, liveAt:quote.liveAt, checkedOn:quote.liveAt.slice(0,10)};
 }
+
+// A fresh "sold out" result is useful information but cannot be the preferred
+// offer while another seller may still have the part.
+const order = {InStock:0,Order:1,Unknown:2,OutOfStock:3};
+export function compareOffers(a:Offer,b:Offer){
+  return order[a.stock]-order[b.stock] || a.price-b.price || Number(!!b.liveAt)-Number(!!a.liveAt);
+}
