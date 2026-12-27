@@ -10,14 +10,21 @@ type Quote = Pick<Offer, "url" | "price" | "stock" | "liveAt">;
 let queue: Offer[][] = [];
 let rows: Quote[] = [];
 let busy = false;
+let issues: Record<string,Record<string,number>> = {};
+function recordIssue(offer: Offer, reason: string) {
+  const host = new URL(offer.url).hostname;
+  const counts = issues[host] ??= {};
+  counts[reason] = (counts[reason] ?? 0) + 1;
+}
 let version = 0, done = 0, next = 0;
 
 async function update(o: Offer) {
   const res = await fetch(o.url, {
-    redirect: "error", cache: "no-store", signal: AbortSignal.timeout(8000),
-    headers: { Accept: "text/html" }
+    redirect: "error", cache: "no-store", signal: AbortSignal.timeout(12500),
+    headers: { Accept: "text/html", "Accept-Language":"fr-MA,fr;q=0.9", "User-Agent":"BuildMyPC/1.0 (+https://build-my-pc-orcin.vercel.app/prices)" }
   });
   if (!res.ok || !res.body || !res.headers.get("content-type")?.includes("text/html")) {
+    recordIssue(o,res.ok ? "format" : String(res.status));
     await res.body?.cancel();
     return;
   }
@@ -31,7 +38,8 @@ async function update(o: Offer) {
     }
   } finally { await reader.cancel(); }
   const parsed = readOffer(html, o);
-  if (parsed) rows.push({ url: o.url, ...parsed, liveAt: new Date().toISOString() });
+  if (!parsed) recordIssue(o, "unmatched");
+  else rows.push({ url: o.url, ...parsed, liveAt: new Date().toISOString() });
 }
 
 function startScan() {
@@ -45,6 +53,7 @@ function startScan() {
   }
   queue = [...groups.values()].sort((a,b) => Number(b[0].condition === "used") - Number(a[0].condition === "used") || b.length - a.length);
   rows = [];
+  issues = {};
   done = 0;
   version = Date.now();
 }
@@ -57,7 +66,11 @@ async function scanWindow() {
     while (queue.length && Date.now() < deadline) {
       const group = queue.shift()!;
       const offer = group.shift()!;
-      try { await update(offer); } catch { /* Keep the dated listing on failure. */ }
+      try { await update(offer); } catch (error) {
+        const cause = (error as {cause?: {code?:string}})?.cause?.code;
+        recordIssue(offer, error instanceof Error && error.name === "TimeoutError" ? "timeout" :
+          cause && /CERT|SIGNATURE|TLS|SSL/.test(cause) ? "certificate" : "network");
+      }
       done++;
       if (group.length) {
         await new Promise(resolve => setTimeout(resolve, 600));
@@ -79,7 +92,7 @@ export function GET() {
     // Detached promises are suspended between requests on serverless hosts.
     after(scanWindow);
   }
-  return Response.json({running:busy, version, done, total:offers.length, rows}, {
+  return Response.json({running:busy, version, done, total:offers.length, rows, issues}, {
     headers: { "Cache-Control":"private, no-store" }
   });
 }

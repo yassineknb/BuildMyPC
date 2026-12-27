@@ -2,7 +2,14 @@ import type {Offer} from "./market";
 export function readOffer(html:string,base:Offer){
  const clean=(v:string)=>v.toLowerCase().replace(/&(?:#0*39|#821[167]|quot|apos|rsquo|lsquo|amp|nbsp|ndash);/g,"").replace(/[^a-z0-9]/g,"");
  const heading=html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/i)?.[1].replace(/<[^>]*>/g,"").trim();
- if(!heading||!clean(heading)||clean(heading)!==clean(base.title))return null;
+ // A shop notice can replace the page heading. Only use product metadata
+ // if the canonical URL and the full product name both match this listing.
+ if(!clean(base.title))return null;
+ if(!heading||clean(heading)!==clean(base.title)){
+   const metaTitle=html.match(/property=["']og:title["']\s+content=["']([^"]+)"/i)?.[1]?.replace(/\s+(?:- Maroc|\| UltraPC)$/i,"");
+   const url=html.match(/property=["']og:url["']\s+content=["']([^"']+)["']/i)?.[1];
+   if(url!==base.url||!metaTitle||clean(metaTitle)!==clean(base.title))return null;
+ }
  const meta=html.match(/product:price:amount["']\s+content=["']([\d.]+)["']/i)?.[1];
  const currency=html.match(/product:price:currency["']\s+content=["']([A-Z]+)["']/i)?.[1]??html.match(/"priceCurrency"\s*:\s*"([A-Z]+)"/i)?.[1];
  if(currency&&!/^(MAD|DH|DHS)$/i.test(currency))return null;
@@ -10,5 +17,5 @@ export function readOffer(html:string,base:Offer){
  if(!Number.isFinite(price)||price<base.price*.55||price>base.price*1.65)return null;
  const status=html.match(/schema.org\/(InStock|OutOfStock|PreOrder|BackOrder)/i)?.[1]?.toLowerCase();
  const stock:Offer["stock"]=status==="instock"?"InStock":status==="outofstock"?"OutOfStock":status?"Order":"Unknown";
- return {price,stock};
+ return {price,stock:heading&&clean(heading)===clean(base.title)?stock:"Unknown" as const};
 }

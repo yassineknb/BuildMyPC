@@ -18,3 +18,11 @@ for(const state of ["new","used"])test("validate merchant prices for "+state,()=
  assert.equal(readOffer(html.replace(item.title,"store home"),item),null);
  assert.equal(readOffer(html.replace('content="'+item.price+'"','content="1"'),item),null);
 });
+
+test("seller notice requires both the exact URL and title and never promises stock",()=>{
+ const item=market["cpu-i3-14100f"][0];
+ const html='<h1>Shop notice</h1><meta property="og:title" content="'+item.title+' - Maroc"><meta property="og:url" content="'+item.url+'"><meta property="product:price:amount" content="1700"><meta property="product:price:currency" content="MAD">https://schema.org/InStock';
+ assert.deepEqual(readOffer(html,item),{price:1700,stock:"Unknown"});
+ assert.equal(readOffer(html.replace(item.url,item.url+"other"),item),null);
+ assert.equal(readOffer(html.replace(item.title,"different version"),item),null);
+});
