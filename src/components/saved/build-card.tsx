@@ -29,12 +29,12 @@ export function SavedBuildCard({ build, selected, disabled, overrides, onLoad, o
         <div><p className="text-[8.5px] uppercase tracking-wider text-subtle">{t("builds.total")}</p><p className="mt-1 text-[20px] font-[650] tracking-[-.04em] tabular-nums">{pricing.knownPrices === 0 ? "—" : formatMad(pricing.total, locale)}</p><p className="mt-0.5 text-[8.5px] text-subtle">{t("saved.parts", { known: nf(pricing.knownPrices), total: nf(pricing.totalSlots) })}</p></div>
       </div>
       <div className="grid grid-cols-2 gap-1.5 border-t border-line p-3">
-        <button type="button" onClick={() => onLoad(build)} className="btn btn-primary btn-sm !h-8 !min-h-0 !text-[13px]"><Upload className="h-3 w-3" />{t("saved.load")}</button>
-        <button type="button" onClick={() => onToggleCompare(build.id)} disabled={disabled} aria-pressed={selected} className="btn btn-secondary btn-sm !h-8 !min-h-0 !text-[13px]"><GitCompareArrows className="h-3 w-3" />{selected ? <Check className="h-3 w-3" /> : null}{t("saved.compare")}</button>
-        <button type="button" onClick={() => onDuplicate(build)} className="btn btn-ghost btn-sm !h-8 !min-h-0 !text-[9.5px]"><Copy className="h-3 w-3" />{t("saved.duplicate")}</button>
-        <button type="button" onClick={() => onShare(build)} className="btn btn-ghost btn-sm !h-8 !min-h-0 !text-[9.5px]"><Share2 className="h-3 w-3" />{t("saved.share")}</button>
-        <button type="button" onClick={() => onExport(build)} className="btn btn-ghost btn-sm !h-8 !min-h-0 !text-[9.5px]"><Download className="h-3 w-3" />{t("saved.export")}</button>
-        <button type="button" onClick={() => onDelete(build)} className="btn btn-ghost btn-sm !h-8 !min-h-0 !text-[9.5px] text-subtle hover:text-[var(--danger)]"><Trash2 className="h-3 w-3" />{t("saved.delete")}</button>
+        <button type="button" onClick={() => onLoad(build)} className="btn btn-primary btn-sm !min-h-11 !text-[13px]"><Upload className="h-3 w-3" />{t("saved.load")}</button>
+        <button type="button" onClick={() => onToggleCompare(build.id)} disabled={disabled} aria-pressed={selected} className="btn btn-secondary btn-sm !min-h-11 !text-[13px]"><GitCompareArrows className="h-3 w-3" />{selected ? <Check className="h-3 w-3" /> : null}{t("saved.compare")}</button>
+        <button type="button" onClick={() => onDuplicate(build)} className="btn btn-ghost btn-sm !min-h-11 !text-[13px]"><Copy className="h-3 w-3" />{t("saved.duplicate")}</button>
+        <button type="button" onClick={() => onShare(build)} className="btn btn-ghost btn-sm !min-h-11 !text-[13px]"><Share2 className="h-3 w-3" />{t("saved.share")}</button>
+        <button type="button" onClick={() => onExport(build)} className="btn btn-ghost btn-sm !min-h-11 !text-[13px]"><Download className="h-3 w-3" />{t("saved.export")}</button>
+        <button type="button" onClick={() => onDelete(build)} className="btn btn-ghost btn-sm !min-h-11 !text-[13px] text-subtle hover:text-[var(--danger)]"><Trash2 className="h-3 w-3" />{t("saved.delete")}</button>
       </div>
     </article>
   );

@@ -98,13 +98,16 @@ function Live({build,mini,demo}:{build:Build;mini:boolean;demo:boolean}){
  },[build.components]);
  useEffect(()=>{
   let cancelled=false;
+  const node=canvas.current;
+  const onLost=()=>{cancelled=true;viewer.current?.dispose();viewer.current=null;fail(true)};
+  node?.addEventListener("webglcontextlost",onLost);
   import("./builder/scene").then(({mountPC})=>{
    if(!cancelled&&canvas.current){viewer.current=mountPC(canvas.current,setLoaded,id=>setMissing(old=>[...old,id]));start(true)}
   }).catch(()=>{if(!cancelled)fail(true)});
-  return ()=>{cancelled=true;viewer.current?.dispose();viewer.current=null}
+  return ()=>{cancelled=true;node?.removeEventListener("webglcontextlost",onLost);viewer.current?.dispose();viewer.current=null}
  },[]);
  useEffect(()=>{viewer.current?.update(build,open,lighting,focus,samples)},[build.components,open,ready,lighting,focus,loaded,samples]);
- if(failed)return <Diagram build={build} mini={mini}/>;
+ if(failed)return <><p role="status" className="p-3 text-sm">{{en:"3D isn’t available on this device. Here’s a diagram of your parts.",fr:"3D indisponible sur cet appareil. Voici un schéma de vos pièces.",ar:"العرض ثلاثي الأبعاد غير متاح على هذا الجهاز. إليك مخطط القطع."}[locale]}</p><Diagram build={build} mini={mini}/></>;
  const help={en:"Drag to rotate 360° · Scroll or pinch to zoom",fr:"Rotation 360° par glissement · Zoom à deux doigts ou à la molette",ar:"اسحب للتدوير 360° · قرّب بإصبعين أو بعجلة الفأرة"}[locale];
  return <div className="live-model" dir="ltr">
  <div className="view-options" dir={locale==="ar"?"rtl":"ltr"}>

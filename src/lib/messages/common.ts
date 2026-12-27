@@ -62,7 +62,7 @@ export const commonMessages: Record<string, Entry> = {
   "common.error": { fr: "Une erreur est survenue", ar: "حدث خطأ", en: "Something went wrong" },
   "common.empty": { fr: "Aucun résultat", ar: "لا توجد نتائج", en: "No results" },
   "common.offline": { fr: "Mode hors connexion", ar: "وضع عدم الاتصال", en: "Offline mode" },
-  "common.estimatedNote": {"en":"Shop prices refresh every 15 minutes while the site is open. Totals can include saved and sold-out offers. Check the seller before buying.","fr":"Les prix sont actualisés toutes les 15 minutes sur le site ouvert. Les totaux peuvent inclure des prix enregistrés ou des articles épuisés. Vérifiez auprès du vendeur.","ar":"تُحدّث الأسعار كل 15 دقيقة أثناء فتح الموقع. قد يشمل المجموع أسعاراً محفوظة أو عروضاً نافدة. تأكد من البائع قبل الشراء."},
+  "common.estimatedNote": {"en":"We check shops about every 15 minutes while the site is open. Estimates may include saved or sold-out offers. Confirm availability before buying.","fr":"Nous vérifions les boutiques environ toutes les 15 minutes tant que le site est ouvert. Les estimations peuvent inclure des offres enregistrées ou épuisées. Vérifiez le stock avant achat.","ar":"نفحص المتاجر كل 15 دقيقة تقريباً أثناء فتح الموقع. قد تشمل التقديرات عروضاً محفوظة أو نافدة. تأكد من التوفر قبل الشراء."},
   "common.filters": { fr: "Filtres", ar: "الفلاتر", en: "Filters" },
   "common.category": { fr: "Catégorie", ar: "الفئة", en: "Category" },
   "common.brand": { fr: "Marque", ar: "العلامة", en: "Brand" },

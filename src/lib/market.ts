@@ -1241,6 +1241,11 @@ export const market:Record<string,Offer[]> = {
   ]
 };
 
+// Historical prices remain useful estimates. Stock requires a fresh shop response.
+for (const offers of Object.values(market)) {
+ for (const offer of offers) if (!offer.liveAt) offer.stock = "Unknown";
+}
+
 export function listingPrices(id:string):PriceInfo {
  const offers=market[id];
  const prices=(condition:Offer["condition"])=>offers.filter(o=>o.condition===condition).map(o=>o.price);

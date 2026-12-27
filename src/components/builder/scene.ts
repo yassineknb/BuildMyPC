@@ -13,16 +13,16 @@ const graphite=0x262831, ink=0x10121a, steel=0x9298a5, pink=0xff54ca, ice=0x68de
 function destroy(root:T.Object3D,shared=false){
  root.traverse(o=>{if(o instanceof T.Mesh || o instanceof T.LineSegments){
   if(o.userData.shared&&!shared){if(o.userData.localMaterial)o.material.dispose();return;}
-  o.geometry.dispose();for(const t of Object.values(o.material))if(t instanceof T.Texture)t.dispose();o.material.dispose();
+  o.geometry.dispose();for(const t of Object.values(o.material))if(t instanceof T.Texture && !t.userData.surface)t.dispose();o.material.dispose();
  }});
  root.clear();
 }
 export type Lighting="stock"|"aurora"|"ice"|"off";
-function assembly(root:T.Group,build:Build,open:boolean,lighting:Lighting,refresh:()=>void,focus:string,assets:Map<string,T.Group>,preview:Record<string,string>){
+function assembly(root:T.Group,build:Build,open:boolean,lighting:Lighting,textureFor:(id:string)=>T.Texture,focus:string,assets:Map<string,T.Group>,preview:Record<string,string>){
  const custom=lighting==="aurora"||lighting==="ice";
  function surface(id:string,x:number,y:number,z:number,w:number,h:number,plane="front"){
   if(!surfaces.has(id))return;
-  const map=new T.TextureLoader().load("/surfaces/"+id+".webp",refresh);
+  const map=textureFor(id);
   map.colorSpace=T.SRGBColorSpace;map.anisotropy=4;
   if(id.startsWith("gpu-")){map.repeat.set(.95,id==="gpu-rtx-4060" ? .77 : .84);map.offset.set(.045,.015);}
   const mesh=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshStandardMaterial({map,roughness:.51,metalness:.09}));
@@ -400,7 +400,7 @@ export function mountPC(canvas:HTMLCanvasElement,onModels:(ids:string[])=>void,o
    assets.set(id,model);if(!notifyFrame)notifyFrame=requestAnimationFrame(()=>{notifyFrame=0;if(alive)onModels([...assets.keys()])});
   },undefined,()=>{if(alive)onFail(id)});
  }
- const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true});
+ const renderer=new T.WebGLRenderer({canvas,antialias:devicePixelRatio<1.5,alpha:true});
  const scene=new T.Scene();
  const room=new RoomEnvironment(),pmrem=new T.PMREMGenerator(renderer);
  const reflection=pmrem.fromScene(room,.035);room.dispose();pmrem.dispose();
@@ -413,20 +413,38 @@ export function mountPC(canvas:HTMLCanvasElement,onModels:(ids:string[])=>void,o
  const controls=new OrbitControls(camera,canvas);
  controls.enablePan=false;controls.minDistance=430;controls.maxDistance=2450;
  let alive=true,notifyFrame=0;
- const render=()=>{if(alive)renderer.render(scene,camera)};
+ // Share surfaces between rebuilds and combine pending redraws into one frame.
+ const textures=new Map<string,T.Texture>();
+ const textureLoader=new T.TextureLoader();
+ let frame=0;
+ function render(){
+  if(!alive || frame) return;
+  frame=requestAnimationFrame(()=>{
+   frame=0;
+   if(alive)renderer.render(scene,camera);
+  });
+ }
+ function textureFor(id:string){
+  const existing=textures.get(id);
+  if(existing)return existing;
+  const texture=textureLoader.load("/surfaces/"+id+".webp",render);
+  texture.userData.surface=true;
+  textures.set(id,texture);
+  return texture;
+ }
  controls.addEventListener("change",render);
  function reset(){camera.position.set(560,380,925);controls.target.set(0,0,0);controls.update()}
  reset();
  const resize=new ResizeObserver(()=>{
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,w<600?1.5:2));renderer.setSize(w,h,false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,w<600?1.25:1.75));renderer.setSize(w,h,false);
   camera.aspect=w/h;camera.fov=31/Math.min(1,camera.aspect);camera.updateProjectionMatrix();render()
  });resize.observe(canvas);
  return {
   update(build:Build,open:boolean,lighting:Lighting,focus:string,preview:Record<string,string>){
    for(const [k,v] of Object.entries(build.components))if(v&&(!focus||focus===k))request(preview[k]||v.productId);
    destroy(rig);rig.scale.setScalar(1);rig.position.set(0,0,0);
-   assembly(rig,build,open&&!focus,lighting,render,focus,assets,preview);rig.updateMatrixWorld(true);
+   assembly(rig,build,open&&!focus,lighting,textureFor,focus,assets,preview);rig.updateMatrixWorld(true);
    if(focus&&build.components[focus]){
     const bounds=new T.Box3();
     for(const child of rig.children){
@@ -446,6 +464,6 @@ export function mountPC(canvas:HTMLCanvasElement,onModels:(ids:string[])=>void,o
   },
   reset,rotate(a:number){camera.position.applyAxisAngle(new T.Vector3(0,1,0),a);controls.update()},
   zoom(k:number){camera.position.multiplyScalar(k);controls.update()},
-  dispose(){alive=false;cancelAnimationFrame(notifyFrame);reflection.dispose();resize.disconnect();controls.dispose();destroy(scene);for(const model of assets.values())destroy(model,true);assets.clear();renderer.dispose()}
+  dispose(){alive=false;cancelAnimationFrame(frame);cancelAnimationFrame(notifyFrame);for(const t of textures.values())t.dispose();textures.clear();reflection.dispose();resize.disconnect();controls.dispose();destroy(scene);for(const model of assets.values())destroy(model,true);assets.clear();renderer.dispose()}
  };
 }
