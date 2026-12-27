@@ -1,3 +1,4 @@
+import {soldOut} from "./market";
 import { getProductsByCategory } from "@/lib/catalog";
 import { preferredCondition } from "@/lib/conditions";
 import { analyzeCompatibility } from "@/lib/compatibility";
@@ -49,13 +50,14 @@ export function createUpgradePlan(input: UpgradeInput, overrides: Record<string,
     const candidates = getProductsByCategory(category)
       .filter((product) => !current || product.id !== current.id)
       .map((product) => {
-        const condition=input.mode==="hybrid"&&effectivePrice(product,pref,overrides)===null?"new":pref;const price = effectivePrice(product, condition, overrides);
+        const condition=input.mode==="hybrid"&&(effectivePrice(product,pref,overrides)===null||soldOut(product.id,pref))?"new":pref;const price = effectivePrice(product, condition, overrides);
         const candidateParts = { ...working, [category]: product } as Parts;
         const compatibility = analyzeCompatibility(candidateParts);
         const score = performanceForUseCase(candidateParts, input.useCase);
         const delta = score - performanceForUseCase(working, input.useCase);
         return { product, condition,price, delta, compatible: compatibility.status !== "incompatible", score };
       })
+      .filter(item=>!soldOut(item.product.id,item.condition))
       .filter((item) => (item.product.specs.ram?.capacityGb??0)>=(current?.specs.ram?.capacityGb??0)&&(item.product.specs.storage?.capacityGb??0)>=(current?.specs.storage?.capacityGb??0)&&item.compatible && item.price !== null && item.price > 0 && item.delta >= 3)
       .sort((a, b) => (b.delta / (b.price as number)) - (a.delta / (a.price as number)));
     const pick = candidates.find((item) => (item.price as number) <= input.budget - spent);

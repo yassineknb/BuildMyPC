@@ -250,7 +250,24 @@ function assembly(root:T.Group,build:Build,open:boolean,lighting:Lighting,textur
   for(let i=0;i<13;i++)box(x-93,65+i*7,-42,38,2,3,steel);
   for(let i=0;i<10;i++)box(x-53+i*9,148,-75,6,11,11,steel);
   box(x-13,110,-75,57,57,11,steel);
-  for(let i=0;i<4;i++)box(x+42+i*11,107,-73,7,131,14,ink);
+  const slots=p.motherboard.specs.motherboard?.memorySlots??4;
+  for(let i=0;i<slots;i++){
+   const sx=x+42+i*11;
+   box(sx,107,-73,7,131,14,ink);
+   for(const end of [42,172])box(sx,end,-65,8,5,9,steel);
+  }
+  for(const offset of [-1,1])for(const side of [-1,1]){
+   const sx=x+offset*112,sy=186-height/2+side*(height/2-9);
+   disc(sx,sy,-80,4,2,steel);box(sx,sy,-78,5,1,1,ink);
+  }
+  // Capacitors, power header and the coin cell sit above the printed board.
+  for(let i=0;i<6;i++){
+   const sx=x-54+i*10;
+   disc(sx,158,-75,4,11,graphite);disc(sx,158,-69,3.8,1,steel);
+  }
+  disc(x+83,14,-76,12,7,ink);disc(x+83,14,-72,10,2,steel);
+  box(x+105,108,-70,13,51,21,ink);
+  for(let i=0;i<12;i++)box(x+105,86+i*4,-59,11,1,1,steel);
   for(let i=0;i<3;i++)box(x-12,5-i*27,-74,165,8,12,i?ink:steel);
   label(p.motherboard.brand,x-94,137,-39,38,10);
   }
@@ -268,7 +285,7 @@ function assembly(root:T.Group,build:Build,open:boolean,lighting:Lighting,textur
   part("ram",71,50,83);
   const ram=p.ram.specs.ram!;
   for(let i=0;i<(preview.ram?1:ram.modules);i++){
-   const rx=x+42+(ram.modules===2?1+i*2:i)*11;
+   const rx=x+42+(ram.modules===2&&(p.motherboard?.specs.motherboard?.memorySlots??4)>=4?1+i*2:i)*11;
    if(place(preview.ram||p.ram.id,rx,106,-52,132,"z",true,i))continue;
     box(rx,106,-52,9,127,ram.heightMm,graphite,2);
    surface(p.ram.id,rx+4.6,106,-52,126,ram.heightMm,"ram");
@@ -281,8 +298,18 @@ function assembly(root:T.Group,build:Build,open:boolean,lighting:Lighting,textur
   const nvme=p.storage.specs.storage!.kind==="nvme";
   const dx=nvme?x-3:R-79,dy=nvme?43:-158,dz=nvme?-69:98;
   if(!place(preview.storage,dx,dy,dz,82,"x")){
+  if(p.storage.id.startsWith("ssd-nv3-")){
+    box(dx,dy,dz,80,22,2,0x174b91);
+    for(let i=0;i<12;i++)box(dx-40,dy-9+i*1.6,dz,5,1.1,2.1,0xd3ab59);
+    box(dx,dy,dz+2,66,19,2,0xf4f6f8,1);
+    label("Kingston   NV3",dx-6,dy+4,dz+3.2,44,7,"#151823");
+    label(p.storage.specs.storage!.capacityGb+" GB",dx+19,dy-4,dz+3.2,21,5,"#143c71");
+    for(let i=0;i<22;i++)box(dx-26+i*1.25,dy-4,dz+3.1,i%3?.45:.95,5,.1,ink);
+    disc(dx+37,dy,dz+2,2.8,3,steel);
+  }else{
   box(dx,dy,dz,nvme?92:99,nvme?20:63,6,ink,2);
   surface(p.storage.id,dx,dy,dz+4,nvme?92:99,nvme?20:63);
+  }
   }
  }
  if(p.cooler){
@@ -326,6 +353,12 @@ function assembly(root:T.Group,build:Build,open:boolean,lighting:Lighting,textur
   if(!surfaces.has(model))for(let i=0;i<15;i++)box(m+length/2-12-i*4,5,0,2,2,86,graphite).rotation.y=-.32;
   for(const dx of [-1,1])for(const dz of [-1,1])box(m+dx*(length/2-11),4,dz*62,5,2,5,steel);
   for(let i=0;i<30;i++)box(m+length/2-9-i*3,-27,76,2,27,3,steel);
+  for(const side of [-1,1]){
+   const sx=m+side*(length/2-9);
+   disc(sx,-24,78,3,2,steel);box(sx,-24,79.1,4,.8,.4,ink);
+  }
+  box(m+length*.24,-7,77,20,12,6,ink,1);
+  for(let i=0;i<4;i++)for(let j=0;j<2;j++)box(m+length*.24-7+i*4.5,-10+j*5,80,3,3,1,0x040506);
   const edge=p.gpu.brand==="AMD"?0xcf2c35:0xa3cb34;
   box(m,-24,76,length-5,48,3,silver?steel:ink,1);
   for(let i=0;i<22;i++)box(m+length/2-9-i*3,-23,78,1,28,2,steel);

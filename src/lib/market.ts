@@ -158,6 +158,15 @@ export const market:Record<string,Offer[]> = {
       "checkedAt": "2026-12-27T00:41:06.380Z"
     },
     {
+      "url": "https://sltechspace.ma/product/amd-ryzen-5-5600-3-5-ghz-4-4-ghz-tray/",
+      "price": 1349,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "AMD Ryzen 5 5600 (3.5 GHz / 4.4 GHz) Tray",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:35:40.380Z"
+    },
+    {
       "url": "https://www.ultrapc.ma/socket-am4/5067-amd-ryzen-5-5600-35-ghz-44-ghz-tray.html",
       "price": 1449,
       "condition": "new",
@@ -174,6 +183,33 @@ export const market:Record<string,Offer[]> = {
       "title": "AMD Ryzen 5 5600 (3.5 GHz / 4.4 GHz) Tray",
       "checkedOn": "2026-12-27",
       "checkedAt": "2026-12-27T00:40:40.127Z"
+    },
+    {
+      "url": "https://mastergaming.ma/produit/amd-ryzen-5-5600-3-5-ghz-4-4-ghz-tray",
+      "price": 1449,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "AMD Ryzen 5 5600 (3.5 GHz / 4.4 GHz) Tray",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:35:40.420Z"
+    },
+    {
+      "url": "https://nextlevelpc.ma/processeur/70270-amd-ryzen-5-5600-3-5-ghz-4-4-ghz-tray.html",
+      "price": 1449,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "AMD Ryzen 5 5600 (3.5 GHz / 4.4 GHz) Tray Processeur 6-Core 12-Threads socket AM4 GameCache 35 Mo 7 nm TDP 65W (version Tray sans ventilateur)",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:35:45.921Z"
+    },
+    {
+      "url": "https://buyit.ma/produit/amd-ryzen-5-5600-3-5-ghz-4-4-ghz-tray",
+      "price": 1449,
+      "condition": "new",
+      "stock": "Unknown",
+      "title": "AMD Ryzen 5 5600 (3.5 GHz / 4.4 GHz) Tray",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:35:40.281Z"
     },
     {
       "url": "https://www.ultrapc.ma/socket-am4/4959-amd-ryzen-5-5600-wraith-stealth-35-ghz-44-ghz-box.html",
@@ -478,6 +514,15 @@ export const market:Record<string,Offer[]> = {
       "title": "Colorful RTX 4060 8GB · Used without box"
     },
     {
+      "url": "https://myordi.ma/product/zotac-gaming-geforce-rtx-4060-8gb-twin-edge-oc/",
+      "price": 3890,
+      "condition": "new",
+      "stock": "OutOfStock",
+      "title": "ZOTAC GAMING GeForce RTX 4060 8GB Twin Edge OC | D40600H-10M",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:50.802Z"
+    },
+    {
       "url": "https://maxgaming.ma/shop/composants/cartes-graphiques/nvidia/geforce-rtx-4060-aero/",
       "price": 4200,
       "condition": "new",
@@ -514,6 +559,24 @@ export const market:Record<string,Offer[]> = {
       "title": "Gigabyte AMD Radeon RX 7600 Gaming OC 8GB GDDR6",
       "checkedOn": "2026-12-27",
       "checkedAt": "2026-12-27T00:42:11.562Z"
+    },
+    {
+      "url": "https://www.workstation.ma/produit/amd-radeon-rx-7600/",
+      "price": 4490,
+      "condition": "new",
+      "stock": "Unknown",
+      "title": "ACER PREDATOR BIFROST RADEON RX 7600 OC 8 Go Carte Graphique AMD",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:49.728Z"
+    },
+    {
+      "url": "https://pcstore.ma/produit/xfx-rx-7600-speedster-swft-210-8gb-pcstorema/",
+      "price": 5399,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "XFX RX 7600 Speedster SWFT 210 8GB",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:52.531Z"
     }
   ],
   "gpu-rtx-4060-ti-16": [
@@ -766,6 +829,24 @@ export const market:Record<string,Offer[]> = {
       "title": "MSI PRO H610M-E DDR4",
       "checkedOn": "2026-12-27",
       "checkedAt": "2026-12-27T00:42:48.388Z"
+    },
+    {
+      "url": "https://rightech.ma/carte-mere-msi-pro-h610m-e-ddr4-solution-intel-fiable-et-economique-911-7d48-062.html",
+      "price": 795,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Carte Mère MSI PRO H610M-E DDR4 - Solution Intel Fiable et Économique (911-7D48-062)",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:35:52.027Z"
+    },
+    {
+      "url": "https://coindesprix.ma/msi-pro-h610m-e-ddr4-micro-atx-pcie-4-0/",
+      "price": 859,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "MSI PRO H610M-E DDR4 Micro-ATX PCIe 4.0",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:36:00.863Z"
     }
   ],
   "mb-b760m-d4": [
@@ -848,6 +929,15 @@ export const market:Record<string,Offer[]> = {
       "checkedAt": "2026-12-27T00:42:54.878Z"
     },
     {
+      "url": "https://www.workstation.ma/produit/corsair-vengeance-lpx-16gb-8gb-x2-ddr4-3200mhz/",
+      "price": 1220,
+      "condition": "new",
+      "stock": "Unknown",
+      "title": "CORSAIR VENGEANCE LPX 16GB Kits DDR4 3200Mhz (8GB x2)",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:52.507Z"
+    },
+    {
       "url": "https://www.ultrapc.ma/memoire-vive-pc/8388-corsair-vengeance-lpx-series-low-profile-16go-2x-8go-ddr4-3200-mhz-cl16.html",
       "price": 1349,
       "condition": "new",
@@ -855,6 +945,15 @@ export const market:Record<string,Offer[]> = {
       "title": "Corsair Vengeance LPX Series Low Profile 16Go (2x 8Go) DDR4 3200 MHz CL16",
       "checkedOn": "2026-12-27",
       "checkedAt": "2026-12-27T00:42:56.948Z"
+    },
+    {
+      "url": "https://africagaming.ma/corsair-vengeance-lpx/",
+      "price": 1349,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Corsair Vengeance LPX 16 Go DDR4 3200 MHz – Mémoire RAM",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:52.150Z"
     },
     {
       "url": "https://maxgaming.ma/shop/composants/memoires-ram/ram-ddr4/corsair-vengeance-lpx-series-low-profile-16go-2x-8go-ddr4-3200-mhz-cl16/",
@@ -1033,6 +1132,15 @@ export const market:Record<string,Offer[]> = {
       "checkedAt": "2026-12-27T00:43:14.301Z"
     },
     {
+      "url": "https://sltechspace.ma/product/msi-mag-a650bn-80plus-bronze-650w/",
+      "price": 599,
+      "condition": "new",
+      "stock": "OutOfStock",
+      "title": "MSI MAG A650BN 80PLUS Bronze 650W",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:55.072Z"
+    },
+    {
       "url": "https://maxgaming.ma/shop/composants/alimentations/msi-mag-a650bn-80-plus-bronze-650w/",
       "price": 629,
       "condition": "new",
@@ -1049,6 +1157,33 @@ export const market:Record<string,Offer[]> = {
       "title": "MSI MAG A650BN - 80PLUS Bronze",
       "checkedOn": "2026-12-27",
       "checkedAt": "2026-12-27T00:41:11.212Z"
+    },
+    {
+      "url": "https://www.inksolutions.ma/alimentation-pc/6128-bloc-alimentation-msi-mag-a650bn-650w-306-7zp2b11-ce0.html",
+      "price": 670,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Bloc alimentation MSI MAG A650BN 650W (306-7ZP2B11-CE0)",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:55.226Z"
+    },
+    {
+      "url": "https://networkservice.ma/catalogue/bloc-alimentation-msi-mag-a650bn-650w-306-7zp2b11-ce0",
+      "price": 699,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "BLOC ALIMENTATION MSI MAG A650BN 650W (306-7ZP2B11-CE0)",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:53.532Z"
+    },
+    {
+      "url": "https://rk-work.ma/product/bloc-alimentation-msi-mag-a650bn-650w-306-7zp2b11-ce0/",
+      "price": 699,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Bloc alimentation MSI MAG A650BN 650W (306-7ZP2B11-CE0)",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:57.602Z"
     }
   ],
   "psu-rme750": [
@@ -1138,6 +1273,15 @@ export const market:Record<string,Offer[]> = {
       "checkedAt": "2026-12-27T00:41:13.404Z"
     },
     {
+      "url": "https://www.workstation.ma/produit/corsair-4000d-airflow-noir-maroc/",
+      "price": 949,
+      "condition": "new",
+      "stock": "Unknown",
+      "title": "Corsair 4000D AIRFLOW (Noir)",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:35:59.273Z"
+    },
+    {
       "url": "https://www.ultrapc.ma/boitier-pc/4150-corsair-4000d-airflow-tempered-glass-noir.html",
       "price": 999,
       "condition": "new",
@@ -1154,6 +1298,15 @@ export const market:Record<string,Offer[]> = {
       "title": "Corsair 4000D AIRFLOW Tempered Glass (NOIR)",
       "checkedOn": "2026-12-27",
       "checkedAt": "2026-12-27T00:42:18.177Z"
+    },
+    {
+      "url": "https://myordi.ma/product/corsair-4000d-airflow-tempered-glass-boitier-pc/",
+      "price": 1199,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Corsair 4000D AIRFLOW Tempered Glass Boîtier PC | CC-9011200-WW",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:36:07.207Z"
     }
   ],
   "case-lancool216": [
@@ -1207,6 +1360,15 @@ export const market:Record<string,Offer[]> = {
       "title": "DeepCool AK400 Black",
       "checkedOn": "2026-12-27",
       "checkedAt": "2026-12-27T00:43:32.665Z"
+    },
+    {
+      "url": "https://pcstore.ma/produit/deepcool-ak400-black-pcstorema/",
+      "price": 349,
+      "condition": "new",
+      "stock": "OutOfStock",
+      "title": "DeepCool AK400 Black",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:36:00.434Z"
     }
   ],
   "cool-pa120": [
@@ -1373,6 +1535,84 @@ export const market:Record<string,Offer[]> = {
       "title": "Archer TX20U Plus – Adaptateur USB Wi-Fi 6 AX1800 bi-bande antenne gain élevé",
       "checkedOn": "2026-12-25"
     }
+  ],
+  "ssd-nv3-500": [
+    {
+      "url": "https://www.fournipro.ma/disque-dur-interne-ssd-kingston-nv3-m-2-2280-pcie-4-0-x4-nvme-500-go-snv3s-500gb.html",
+      "price": 1280,
+      "condition": "new",
+      "stock": "Unknown",
+      "title": "Disque Dur interne SSD Kingston NV3 M.2 2280 PCIe 4.0 x4 NVMe 500 Go  (SNV3S/500GB)",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:45.062Z"
+    }
+  ],
+  "ssd-nv3-1tb": [
+    {
+      "url": "https://nextlevelpc.ma/ssd/93636-kingston-nv3-1tb-ssd-nvme-m2-2280.html",
+      "price": 1949,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Kingston NV3 1TB SSD NVMe M.2 2280 SSD M.2 2280 NVMe PCIe 4.0 4x - 1 To",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:27.228Z"
+    },
+    {
+      "url": "https://buyit.ma/produit/kingston-ssd-nv3-1tb-m-2-nvme",
+      "price": 1949,
+      "condition": "new",
+      "stock": "Unknown",
+      "title": "Kingston SSD NV3 1TB M.2 NVMe",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:38.251Z"
+    },
+    {
+      "url": "https://pcstore.ma/produit/kingston-nv3-pcie-4-0-nvme-1-to-pcstorema/",
+      "price": 1999,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Kingston NV3 1To M.2 Gen4 NVMe",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:32.440Z"
+    },
+    {
+      "url": "https://irontech.ma/product/kingston-nv3-1to-ssd-nvme-pcie-4-0-m-2/",
+      "price": 1999,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Kingston NV3 1To SSD NVMe PCIe 4.0 M.2",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:39.354Z"
+    },
+    {
+      "url": "https://ulpressbureau.ma/kingston-nv3-snv3s-1000g/",
+      "price": 2390,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Kingston NV3 SNV3S/1000G – SSD interne 1 To M.2 2280 NVMe PCIe 4.0 x4, 6000 Mo/s",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:29.403Z"
+    }
+  ],
+  "ssd-nv3-2tb": [
+    {
+      "url": "https://elitegear.ma/product/kingston-nv3-2tb-ssd-nvme",
+      "price": 3499,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Kingston NV3 2TB SSD NVMe",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:49.521Z"
+    },
+    {
+      "url": "https://mastergaming.ma/produit/kingston-ssd-nv3-2tb-m-2-nvme",
+      "price": 3799,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "Kingston SSD NV3 2TB M.2 NVMe",
+      "checkedOn": "2026-12-27",
+      "checkedAt": "2026-12-27T01:34:49.064Z"
+    }
   ]
 };
 
@@ -1385,8 +1625,7 @@ for (const offers of Object.values(market)) {
  for (const offer of offers) if (!offer.liveAt) offer.stock = "Unknown";
 }
 
-export function listingPrices(id:string):PriceInfo {
- const offers=market[id];
+export function listingPrices(id:string, offers=market[id]):PriceInfo {
  const prices=(condition:Offer["condition"])=>offers.filter(o=>o.condition===condition).map(o=>o.price);
  const range=(a:number[]):[number,number]|null=>a.length?[Math.min(...a),Math.max(...a)]:null;
  const fresh=prices("new"), used=prices("used");
@@ -1396,4 +1635,10 @@ export function listingPrices(id:string):PriceInfo {
 export function stockRank(id:string,condition:"new"|"used"){
  const offer=market[id]?.find(o=>o.condition===condition);
  return offer?.stock==="InStock"?0:offer?.stock==="Order"?1:offer?.stock==="Unknown"?2:3;
+}
+
+// Unknown stock is a lead to check with a seller, never a confirmed sellout.
+export function soldOut(id:string, condition:Offer["condition"]) {
+ const matching=market[id]?.filter(o=>o.condition===condition);
+ return !!matching?.length && matching.every(o=>o.stock==="OutOfStock");
 }

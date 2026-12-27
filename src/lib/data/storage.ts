@@ -1,7 +1,24 @@
 import type { Product } from "@/lib/types";
 import { storage } from "./products";
 
+// Kingston NV3 M.2 2280 specifications https://www.kingston.com/datasheets/SNV3S_en.pdf
+function nv3(suffix:string, capacityGb:number, readMbps:number, writeMbps:number) {
+  const capacity=capacityGb<1000 ? "500 GB" : (capacityGb/1000)+" TB";
+  return storage({
+    id:"ssd-nv3-"+suffix, slug:"kingston-nv3-"+suffix+"-nvme", name:"Kingston NV3 "+capacity+" NVMe",
+    brand:"Kingston", generation:"PCIe 4.0", releaseYear:2024,
+    tagline:"A compact SSD for your system and games.",
+    description:"Fits an M.2 2280 slot with NVMe support. Check that your motherboard has a free slot before buying.",
+    highlights:[capacity,"PCIe 4.0 x4","M.2 2280"],
+    specs:{storage:{kind:"nvme",capacityGb,interface:"PCIe 4.0 x4",formFactor:"M.2 2280",pcieGen:4,readMbps,writeMbps,dram:false}},
+    detailSpecs:[{label:"Capacity",value:capacity},{label:"Form factor",value:"M.2 2280"},{label:"Interface",value:"PCIe 4.0 x4 NVMe"},{label:"Sequential read",value:readMbps+" MB/s"},{label:"Sequential write",value:writeMbps+" MB/s"}],
+    price:[null,null], performance:{gaming:48,productivity:51,multitasking:32,ai:25,video:46,render:40,upgrade:38},
+    power:{tdp:5,loadEstimate:6},warrantyMonths:60,useCases:["office","budget-gaming","programming","gaming-1080p"],
+  });
+}
+
 export const STORAGE: Product[] = [
+  nv3("500",500,5000,3000), nv3("1tb",1000,6000,4000), nv3("2tb",2000,6000,5000),
   storage({
     id: "ssd-nv2-500", slug: "kingston-nv2-500gb", name: "Kingston NV2 500GB NVMe", brand: "Kingston", generation: "PCIe 4.0", releaseYear: 2022,
     tagline: "A low-cost boot drive for essential builds.", description: "A DRAM-less Gen4 SSD with adequate everyday performance. Fine for Windows, apps and a few games, but it fills quickly and slows during long writes.",

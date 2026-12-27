@@ -3,13 +3,11 @@ import {useLive} from "@/lib/live-prices";import {MarketCard} from "../market-ca
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, BarChart3, Database, LineChart, Search, ShieldAlert } from "lucide-react";
+import { Search } from "lucide-react";
 import { getProductsByCategory } from "@/lib/catalog";
 import { CATEGORY_IDS } from "@/lib/types";
-import { useI18n, formatMad } from "@/lib/i18n";
-import { CategoryIcon } from "@/components/category-icon";
-import { ProductPriceHistory } from "@/components/catalog/price-history";
-import { DemoBadge, InfoNote } from "@/components/ui";
+import { useI18n } from "@/lib/i18n";
+import { WatchNotices } from "@/components/catalog/price-history";
 import type { CategoryId } from "@/lib/types";
 
 export function PricesWorkspace() {
@@ -26,6 +24,7 @@ export function PricesWorkspace() {
   const products = useMemo(() => all.filter((product) => live.offers[product.id].some(o=>(cond==="all"||o.condition===cond)&&(!available||o.stock==="InStock"))&& (category === "all" || product.category === category) && (!query.trim() || (product.name + " " + product.brand).toLowerCase().includes(query.trim().toLowerCase()))), [all, category, query,available,cond,live]);
  return <div className="container-page py-8">
  <h1 className="text-4xl">{t("nav.prices")}</h1>
+ <WatchNotices list />
  <section className="card mt-4 !p-4"><div className="mb-4 text-sm leading-relaxed">
    <strong role="status">{copy[live.offline?2:live.running?0:1]}</strong>
    {live.total>0 && <><div>{copy[3]} · <bdi>{nf(live.done)}/{nf(live.total)}</bdi></div>
@@ -36,7 +35,7 @@ export function PricesWorkspace() {
 
 
  <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 mt-6">
- {products.map(p=><article key={p.id} className="card"><Link href={"/catalog/"+p.slug}><b>{p.name}</b></Link><MarketCard product={p} condition={cond==="all"?undefined:cond} onlyStock={available} full/></article>)}
+ {products.map(p=><article key={p.id} className="card"><Link href={"/catalog/"+p.slug}><b>{p.name}</b></Link><MarketCard product={p} condition={cond==="all"?undefined:cond} onlyStock={available} full/><Link className="watch-link" href={"/catalog/"+p.slug+"#history"}>{{en:"Price history & alerts",fr:"Historique et alertes",ar:"سجل الأسعار والتنبيهات"}[locale]} →</Link></article>)}
  {!products.length&&<p>{t("prices.none")}</p>}
  </div></div>
 }

@@ -32,5 +32,5 @@ export const productMessages: Record<string, Entry> = {
   "product.availability": { fr: "Disponibilité : non vérifiée", ar: "التوفر: غير مؤكد", en: "Availability: not verified" },
   "product.usedCaveat": { fr: "Une occasion réelle doit être testée et négociée localement. Aucun vendeur n'est affiché.", ar: "المستعمل الحقيقي يجب اختباره والتفاوض عليه محليًا. لا يُعرض أي بائع.", en: "A real used part must be tested and negotiated locally. No seller is shown." },
   "product.release": { fr: "Sortie {year}", ar: "صدر {year}", en: "Released {year}" },
-  "product.noSeller": {"fr":"Prix relevés le 24/12/2026, y compris les articles en rupture. Vérifiez le stock avant achat.","ar":"أسعار 24 ديسمبر 2026 تشمل المنتجات النافدة. تحقق من التوفر قبل الشراء.","en":"Prices checked on 24 Dec 2026 include sold-out listings. Check stock before buying."},
+  "product.noSeller": {"fr":"Les fourchettes peuvent inclure des articles épuisés. Vérifiez le prix et le stock auprès du vendeur.","ar":"قد تشمل نطاقات الأسعار عروضاً نفدت من المخزون. تأكد من السعر والتوفر لدى البائع.","en":"Price ranges may include sold-out items. Confirm the current price and stock with the seller."},
 };

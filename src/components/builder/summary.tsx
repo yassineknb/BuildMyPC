@@ -110,7 +110,7 @@ export function BuildSummary({ build, overrides, onEdit, onSave, onShare, onExpo
         </section>
       </div>
 
-      <CompatibilityPanel parts={parts} compact />
+      <CompatibilityPanel parts={parts} onEdit={onEdit} compact />
 
       {selectedCount>0 && <><div className="review-actions no-print">
         {saved?<div role="status"><span><CheckCircle2 size={16}/> {copy[5]}</span><Link href="/saved">{copy[6]} →</Link></div>:<button type="button" onClick={onSave} className="btn btn-primary w-full"><Save size={16}/>{copy[7]}</button>}

@@ -132,3 +132,9 @@ Product images belong to the respective manufacturers and publishers. Check reus
 - [psu-rme750](https://www.ultrapc.ma/49937-large_default/corsair-rm750e-gold-noir-2025.jpg)
 - [psu-rm1000e](https://www.ultrapc.ma/49955-large_default/corsair-rm1000e-gold-noir-2025.jpg)
 - [cool-pa120](https://www.dekada.com/en/images/thermalright_peerless_assassin_120_se_06_FaysfH.jpg)
+
+## Kingston NV3
+
+- Kingston NV3 500 GB · [Product page](https://www.fournipro.ma/disque-dur-interne-ssd-kingston-nv3-m-2-2280-pcie-4-0-x4-nvme-500-go-snv3s-500gb.html) · [Product photograph](https://www.fournipro.ma/media/catalog/product/cache/6517c62f5899ad6aa0ba23ceb3eeff97/d/i/disque_dur_interne_ssd_kingston_nv3_m.2_2280_pcie_4.0_x4_nvme_500_go_snv3s500gb_-fournipro_1_.png)
+- Kingston NV3 1000 GB · [Product page](https://nextlevelpc.ma/ssd/93636-kingston-nv3-1tb-ssd-nvme-m2-2280.html) · [Product photograph](https://nextlevelpc.ma/94000/93636.jpg)
+- Kingston NV3 2000 GB · [Product page](https://elitegear.ma/product/kingston-nv3-2tb-ssd-nvme) · [Product photograph](https://osaka.ma/wp-content/uploads/2025/12/Kingston-NV3-2TB-SSD-NVMe-%E2%80%93-Stockage-Rapide-Prix-Maroc.webp)

@@ -1,34 +1,74 @@
 "use client";
-
-import { useId } from "react";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { create } from "zustand";
 import { useI18n, formatMad } from "@/lib/i18n";
-import { DemoBadge } from "@/components/ui";
+import { useLive } from "@/lib/live-prices";
+import { getProduct } from "@/lib/catalog";
+import { lastChecks, type Offer } from "@/lib/market";
+import { recordChecks, targetOffer, type Watch, type History } from "@/lib/price-watch";
 import type { Product } from "@/lib/types";
 
-export function ProductPriceHistory({ product }: { product: Product }) {
-  const { t, locale } = useI18n();
-  const gradientId = "price-history-" + useId().replaceAll(":", "");
-  const series = product.price.history.map((point, index) => ({ ...point, index })).filter((point) => point.newPrice !== null);
-  if (series.length < 2) return null;
-  const values = series.map((point) => point.newPrice as number);
-  const min = Math.min(...values);
-  const max = Math.max(...values);
-  const x = (index: number) => 8 + (index / Math.max(1, series.length - 1)) * 324;
-  const y = (value: number) => 100 - ((value - min) / Math.max(1, max - min)) * 76;
-  const path = series.map((point, index) => (index === 0 ? "M" : "L") + x(index).toFixed(1) + " " + y(point.newPrice as number).toFixed(1)).join(" ");
-  return (
-    <div className="card !p-4">
-      <div className="flex items-start justify-between gap-2"><div><p className="eyebrow !text-[8.5px]">{t("product.priceHistory")}</p><p className="mt-1 text-[12px] font-medium">{formatMad(min, locale)} – {formatMad(max, locale)}</p></div><DemoBadge compact /></div>
-      <svg viewBox="0 0 340 118" className="mt-3 w-full" role="img" aria-label={t("product.priceHistory")}>
-        <title>{t("product.priceHistory")}</title>
-        <defs><linearGradient id={gradientId} x1="0" y1="0" x2="0" y2="1"><stop stopColor="var(--primary)" stopOpacity=".3" /><stop offset="1" stopColor="var(--primary)" stopOpacity="0" /></linearGradient></defs>
-        <g stroke="var(--border)" strokeDasharray="3 5"><path d="M8 30h324M8 62h324M8 94h324" /></g>
-        <path d={path + " L" + x(series.length - 1) + " 108 L8 108 Z"} fill={"url(#" + gradientId + ")"} />
-        <path d={path} fill="none" stroke="var(--primary)" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-        <circle cx={x(series.length - 1)} cy={y(series[series.length - 1].newPrice as number)} r="3.5" fill="var(--secondary)" stroke="var(--surface)" strokeWidth="2" />
-      </svg>
-      <div className="mt-1 flex justify-between text-[8.5px] text-subtle"><span>{series[0].date.slice(0, 7)}</span><span>{series[series.length - 1].date.slice(0, 7)}</span></div>
-      <p className="mt-2 text-[8.5px] leading-relaxed text-subtle">{t("product.historyNote")}</p>
-    </div>
-  );
+const key="buildmypc.price-watch.v1";
+const useWatch=create<{history:History; watches:Watch[]; unavailable:boolean}>(()=>({history:recordChecks({},lastChecks),watches:[],unavailable:false}));
+function save(change:{history?:History;watches?:Watch[]}){
+  useWatch.setState(change);
+  const {history,watches}=useWatch.getState();
+  try{localStorage.setItem(key,JSON.stringify({history,watches}))}
+  catch{useWatch.setState({unavailable:true})}
+}
+const labels={
+ en:["Price history & alerts","Seller","Last daily prices in MAD","Alert me at or below (MAD)","Set alert","Remove alert","Checked while this site is open in this browser. Only confirmed in-stock offers trigger alerts.","Target reached","Price alerts","Storage unavailable. Changes last until reload.","Waiting for a verified price.","Target","View history & set a price alert","One check so far. Return another day to compare prices."],
+ fr:["Historique et alertes","Vendeur","Derniers prix par jour en MAD","Alerte à ce prix ou moins (MAD)","Créer une alerte","Supprimer l’alerte","Vérification dans ce navigateur quand le site est ouvert. Seules les offres confirmées en stock déclenchent une alerte.","Prix atteint","Alertes de prix","Stockage indisponible. Modifications perdues au rechargement.","En attente d’un prix vérifié.","Objectif","Historique et alerte de prix","Un seul relevé pour le moment. Revenez un autre jour pour comparer."],
+ ar:["سجل الأسعار والتنبيهات","البائع","آخر سعر يومي بالدرهم","نبهني عند بلوغ هذا السعر أو أقل بالدرهم","تفعيل التنبيه","حذف التنبيه","يتم التحقق عند فتح الموقع على هذا المتصفح. تصلك التنبيهات للعروض المؤكدة المتوفرة فقط.","تحقق السعر المطلوب","تنبيهات الأسعار","التخزين غير متاح. ستفقد التغييرات عند إعادة التحميل.","بانتظار سعر مؤكد.","السعر المطلوب","عرض السجل وتحديد تنبيه","يوجد سعر واحد فقط حالياً. عد في يوم آخر للمقارنة."]
+};
+export function WatchNotices({list=false}:{list?:boolean}){
+ const {locale,t}=useI18n(), l=labels[locale];
+ const watches=useWatch(s=>s.watches),live=useLive();
+ useEffect(()=>{
+  if(list)return;
+  try{
+   const data=JSON.parse(localStorage.getItem(key)??"{}");
+   const watches:Watch[]=Array.isArray(data.watches)?data.watches.filter((w:Watch)=>w&&getProduct(w.id)&&["new","used"].includes(w.condition)&&Number.isFinite(w.target)&&w.target>0):[];
+   const history:History={};
+   for(const {url} of Object.values(live.offers).flat()){
+    const a=data.history?.[url];
+    if(Array.isArray(a))history[url]=a.filter(p=>p&&typeof p.at==="string"&&Number.isFinite(Date.parse(p.at))&&Number.isFinite(p.price)).slice(-30);
+   }
+   useWatch.setState({watches,history:recordChecks(history,lastChecks)});
+  }catch{useWatch.setState({unavailable:true})}
+ },[list]);
+ useEffect(()=>{if(!list&&live.rows.length)save({history:recordChecks(useWatch.getState().history,live.rows)})},[live.rows,list]);
+ const alerts=watches.map(w=>({w,hit:targetOffer(w,live.offers[w.id]??[],Date.now())})).filter(x=>list||x.hit);
+ if(!alerts.length)return null;
+ return <section className="container-page watch-notices" aria-live="polite"><strong>{l[list?8:7]}</strong>
+ {alerts.map(({w,hit})=><div key={w.id+w.condition}>
+   <Link href={"/catalog/"+getProduct(w.id)!.slug+"#history"}>{getProduct(w.id)!.name} · {t("builder.condition."+w.condition)} · {l[11]} {formatMad(w.target,locale)}</Link>
+   {hit&&<a href={hit.url} target="_blank" rel="noopener noreferrer">{formatMad(hit.price,locale)} ↗</a>}
+   {list&&<button className="btn btn-secondary" onClick={()=>save({watches:watches.filter(v=>v!==w)})}>{l[5]}</button>}
+ </div>)}</section>
+}
+export function ProductPriceHistory({product}:{product:Product}){
+ const {locale,t}=useI18n(),l=labels[locale];
+ const offers=useLive(s=>s.offers[product.id]);
+ const {history,watches,unavailable}=useWatch();
+ const [url,select]=useState(offers[0].url);
+ const offer=offers.find(o=>o.url===url)??offers[0];
+ const condition:Offer["condition"]=offer.condition;
+ const points=history[offer.url]??[];
+ const watch=watches.find(w=>w.id===product.id&&w.condition===condition);
+ const others=watches.filter(w=>w!==watch);
+ return <section id="history" className="card watch-panel">
+ <h2>{l[0]}</h2>
+ <label>{l[1]}<select className="input" value={offer.url} onChange={e=>select(e.target.value)}>
+ {offers.map(o=><option key={o.url} value={o.url}>{t("builder.condition."+o.condition)} · {new URL(o.url).hostname} · {o.title}</option>)}</select></label>
+ <details open={points.length<=4}><summary>{l[2]} ({points.length})</summary>
+ {points.slice().reverse().map(p=><div className="watch-point" key={p.at}><time dateTime={p.at}>{p.at.slice(0,10)}</time><strong>{formatMad(p.price,locale)}</strong></div>)}</details>
+ {points.length<2&&<p>{l[points.length?13:10]}</p>}
+ <form key={offer.url+"-"+(watch?.target??"new")} onSubmit={e=>{e.preventDefault();const target=Number(new FormData(e.currentTarget).get("target"));if(target>0&&Number.isFinite(target))save({watches:[...others,{id:product.id,condition,target}]})}}>
+ <label>{t("builder.condition."+condition)} · {l[3]}<input name="target" className="input" required type="number" inputMode="decimal" min="1" step="0.01" defaultValue={watch?.target??Math.floor(offer.price*.95)}/></label>
+ <button className="btn btn-primary">{l[4]}</button></form>
+ <div role="status">{watch&&<><strong>{l[11]} · {formatMad(watch.target,locale)}</strong> <button className="btn btn-secondary" onClick={()=>save({watches:others})}>{l[5]}</button></>}</div>
+ <p>{l[6]}</p>{unavailable&&<p role="alert">{l[9]}</p>}
+ </section>
 }

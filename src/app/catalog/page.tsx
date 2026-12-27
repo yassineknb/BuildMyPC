@@ -3,8 +3,9 @@ import type { Metadata } from "next";
 import { CatalogExplorer } from "@/components/catalog/explorer";
 
 export const metadata: Metadata = {
-  title: "Catalogue matériel",
-  description: "Catalogue de composants PC pour le Maroc : processeurs, cartes graphiques, cartes mères, mémoire, stockage, alimentations, boîtiers et périphériques. Prix estimatifs de démonstration en MAD.",
+  title: "Composants PC au Maroc · Prix en MAD",
+  alternates:{canonical:"/catalog"},
+  description: "Comparez les prix au Maroc pour les processeurs, cartes graphiques, cartes mères, mémoire, stockage, alimentations, boîtiers et périphériques.",
 };
 
 function CatalogFallback() {

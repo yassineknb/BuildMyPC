@@ -16,7 +16,7 @@ interface Props {
 }
 
 export function BuilderOverlays(props: Props) {
-  const { t } = useI18n();
+  const {t,locale}=useI18n();
   const summaryRef = useDialogFocus(props.summaryOpen, props.onCloseSummary);
   const shareRef = useDialogFocus(props.shareOpen, props.onCloseShare);
   if (typeof document === "undefined" || (!props.summaryOpen && !props.shareOpen && !props.toast)) return null;
@@ -39,6 +39,7 @@ export function BuilderOverlays(props: Props) {
             <p className="mt-2 text-[14px] leading-relaxed text-muted">{t("builder.shareNote")}</p>
             <label className="mt-4 block"><span className="label">{t("builder.shareLink")}</span><input readOnly value={props.shareLink} onFocus={(event) => event.currentTarget.select()} className="input !text-[15px]" /></label>
             <div className="mt-3 flex gap-2"><button type="button" onClick={props.onCopy} className="btn btn-primary flex-1">{t("common.copy")}</button><button type="button" onClick={props.onCloseShare} className="btn btn-secondary">{t("common.close")}</button></div>
+            <a className="btn btn-secondary w-full mt-3" href={"https://wa.me/?text="+encodeURIComponent(props.shareLink)} target="_blank" rel="noopener noreferrer">{{en:"Share on WhatsApp",fr:"Partager sur WhatsApp",ar:"شارك عبر واتساب"}[locale]} ↗</a>
             <p className="mt-3 text-[13px] leading-relaxed text-subtle">{t("common.estimatedNote")}</p>
           </div>
         </div>

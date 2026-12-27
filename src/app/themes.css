@@ -281,3 +281,31 @@ main .smart-results article,.smart-results .card {min-width:0;overflow-wrap:anyw
 .builder-dialog .review-actions { bottom:0 }
 .builder-dialog .review-actions a { display:inline-flex; align-items:center; min-height:38px }
 .builder-dialog .checklist li button { min-height:40px }
+
+.watch-panel, .watch-notices { display:grid; gap:12px; overflow-wrap:anywhere; min-width:0; font-size:15px; line-height:1.55; color:var(--text) }
+.watch-panel {padding:20px;scroll-margin-top:90px;grid-template-columns:minmax(0,1fr)}
+.watch-panel h2 {font-size:20px;font-weight:700}
+.watch-panel p {color:var(--muted);font-size:14px}
+.watch-notices {padding-block:14px;border-block:1px solid var(--border)}
+.watch-notices>div,.watch-panel form,.watch-point {display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between}
+.watch-panel form {align-items:end}
+.watch-panel label {display:grid;gap:6px;min-width:0;flex:1 1 230px}
+.watch-panel .input {width:100%;min-width:0;font-size:16px;height:44px;overflow:hidden;text-overflow:ellipsis}
+.watch-panel .btn,.watch-notices .btn {min-height:44px}
+.watch-panel summary {cursor:pointer;padding:8px 0}
+.watch-point {padding:6px 10px;background:var(--elevated);border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+.watch-link,.watch-notices a,.fps-note a {color:var(--primary-text);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.watch-link {display:inline-flex;align-items:center;min-height:44px;margin-top:6px}
+html[data-theme=light] :is(.watch-panel,.watch-notices,.shop-data .seller,.fps-note,.builder-dialog .dialog-panel) {background-color:var(--surface);color:var(--text);border-color:var(--border)}
+html[data-theme=light] .shop-data .seller:is(:hover,:focus-visible) {background:var(--primary-soft);border-color:var(--primary)}
+html[data-theme=light] .shop-data .seller :is(small,span:not([data-stock])) {color:var(--muted)}
+html[data-theme=light] .shop-data [data-stock=InStock] {color:var(--success)}
+html[data-theme=light] .shop-data [data-stock=OutOfStock] {color:var(--error)}
+html[data-theme=light] .live-model .rig-controls button {background:var(--surface);border:1px solid var(--border-strong);color:var(--text)}
+html[data-theme=light] .live-model .rig-controls button:is(:hover,[aria-pressed=true]) {color:var(--primary);background:var(--primary-soft)}
+html[data-theme=light] .live-model select {background-color:var(--elevated);color:var(--text)}
+main .fps-note :is(summary,p,a) {font-size:14px;line-height:1.55}
+.fps-results {display:grid;gap:5px;margin:10px 0}
+.fps-results div {display:flex;gap:12px;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding:5px 0;font-size:14px}
+.fps-results bdi {white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--primary-text)}
+@media(pointer:coarse){main .live-model .rig-controls button {min-height:44px;min-width:44px}}

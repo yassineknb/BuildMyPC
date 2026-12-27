@@ -1,3 +1,4 @@
+import {WatchNotices} from "@/components/catalog/price-history";
 import type { Metadata, Viewport } from "next";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
@@ -43,6 +44,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a href="#main-content" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-[var(--primary)] focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
         <Providers>
           <SiteHeader />
+          <WatchNotices />
           <main id="main-content" className="min-h-[70vh] pb-20 md:pb-0"><Help/>{children}</main>
           <SiteFooter />
           <MobileNav />

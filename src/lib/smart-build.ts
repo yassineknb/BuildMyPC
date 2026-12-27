@@ -1,4 +1,4 @@
-import { stockRank } from "./market";
+import { soldOut, stockRank } from "./market";
 import { getProductsByCategory, getProduct } from "@/lib/catalog";
 import { analyzeCompatibility, recommendedPsu } from "@/lib/compatibility";
 import { buildPerformance, performanceForUseCase } from "@/lib/performance";
@@ -51,13 +51,15 @@ const ALL = "any";
 function conditionFor(mode: MarketMode, category: CategoryId, product: Product): "new" | "used" {
   if (mode === "new") return "new";
   if (mode === "used") return "used";
-  return product.price.usedPrice !== null && (product.price.newPrice===null||product.price.usedPrice<product.price.newPrice) && ["cpu", "gpu", "ram"].includes(category) ? "used" : "new";
+  if (["cpu","gpu","ram"].includes(category) && product.price.usedPrice !== null && !soldOut(product.id,"used") && soldOut(product.id,"new")) return "used";
+  return !soldOut(product.id,"used") && product.price.usedPrice !== null && (product.price.newPrice===null||product.price.usedPrice<product.price.newPrice) && ["cpu", "gpu", "ram"].includes(category) ? "used" : "new";
 }
 
 function candidates(category: CategoryId, mode: MarketMode, brand?: string, overrides: Record<string, PriceOverride> = {}): Product[] {
   return getProductsByCategory(category).filter((product) => {
     if (brand && brand !== ALL && product.brand !== brand) return false;
-    return effectivePrice(product, conditionFor(mode, category, product), overrides) !== null;
+    const condition = conditionFor(mode,category,product);
+    return !soldOut(product.id,condition) && effectivePrice(product,condition,overrides)!==null;
   });
 }
 
