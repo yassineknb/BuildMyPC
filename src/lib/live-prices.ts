@@ -24,11 +24,14 @@ function restoreChecks() {
   } catch { /* Private browsing can disable storage. */ }
 }
 type Refresh = {version:number;done:number;total:number;running:boolean;rows:Quote[];offline?:boolean};
-export const useLive = create<Refresh>(()=>({version:0,done:0,total:0,running:true,rows:[]}));
+// Hydrating cards must read the same offers as the server, even if another
+// part of the page has already restored recent quotes from this tab.
+export const useLive = create<Refresh & { offers: typeof market }>(()=>({offers:original,version:0,done:0,total:0,running:true,rows:[]}));
 const rank = (o:Offer) => ["InStock","Order","Unknown","OutOfStock"].indexOf(o.stock)+(o.liveAt?0:4);
 
 function publish(state:Refresh) {
   const before = useLive.getState();
+  let offers = before.offers;
   const rows = mergeQuotes(before.rows, state.rows, Date.now());
   if (rows.length !== before.rows.length || rows.some((row,i)=>row!==before.rows[i])) {
     try { sessionStorage.setItem(cacheKey, JSON.stringify(rows)); } catch { /* Memory only. */ }
@@ -38,10 +41,11 @@ function publish(state:Refresh) {
         .sort((a,b)=>rank(a)-rank(b)||a.price-b.price);
       p.price = listingPrices(p.id);
     }
+    offers = {...market};
     if (useBuildStore.getState().hasHydrated)
       useBuildStore.setState(s=>({priceOverrides:{...s.priceOverrides}}));
   }
-  useLive.setState({...state, rows, offline:!!state.offline});
+  useLive.setState({...state, rows, offers, offline:!!state.offline});
 }
 
 export function watchPrices() {

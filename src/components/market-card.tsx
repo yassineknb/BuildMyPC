@@ -1,6 +1,7 @@
 "use client";
 import { useI18n,formatMad } from "@/lib/i18n";
-import { market,checked } from "@/lib/market";
+import { useLive } from "@/lib/live-prices";
+import { checked } from "@/lib/market";
 import type {Product} from "@/lib/types";
 import Link from "next/link";
 
@@ -12,7 +13,8 @@ const strings={
 export function MarketCard({product,condition,full=false,override=false,onlyStock=false}:{product:Product;condition?:"new"|"used";full?:boolean;onlyStock?:boolean;override?:boolean}){
  const {locale,t}=useI18n();
  const s=strings[locale];
- const offers=market[product.id].filter(o=>(!onlyStock||o.stock==="InStock")&&(!condition||o.condition===condition));
+ const listings=useLive(state=>state.offers[product.id]);
+ const offers=listings.filter(o=>(!onlyStock||o.stock==="InStock")&&(!condition||o.condition===condition));
  return <div className={"shop-data"+(full?" expanded":"")}>
  <Link href={"/catalog/"+product.slug} className="shop-photo"><img loading="lazy" src={"/parts/"+product.id+".webp"} alt={product.name}/></Link>
  {override&&<strong>{s[6]}</strong>}

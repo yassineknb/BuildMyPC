@@ -1,5 +1,5 @@
 "use client";
-import {useLive} from "@/lib/live-prices";import {market} from "@/lib/market";import {MarketCard} from "../market-card";
+import {useLive} from "@/lib/live-prices";import {MarketCard} from "../market-card";
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
@@ -14,7 +14,7 @@ import type { CategoryId } from "@/lib/types";
 
 export function PricesWorkspace() {
   const { t, locale, nf } = useI18n();
-  const live=useLive();const [cond,setCond]=useState<"all"|"new"|"used">("all");const used=live.rows.filter(r=>Object.values(market).some(items=>items.some(o=>o.url===r.url&&o.condition==="used"))).length;
+  const live=useLive();const [cond,setCond]=useState<"all"|"new"|"used">("all");const used=live.rows.filter(r=>Object.values(live.offers).some(items=>items.some(o=>o.url===r.url&&o.condition==="used"))).length;
  const copy = {
   en:["Checking shops","Check complete","Couldn’t connect. Retrying shortly.","Listings checked","Prices verified","Saved prices are estimates. Confirm the price and stock with the seller."],
   fr:["Vérification des boutiques","Vérification terminée","Connexion impossible. Nouvel essai dans un instant.","Offres examinées","Prix vérifiés","Les prix enregistrés sont indicatifs. Confirmez le prix et le stock auprès du vendeur."],
@@ -23,7 +23,7 @@ export function PricesWorkspace() {
  const [category, setCategory] = useState<CategoryId | "all">("all");
   const [available,stock]=useState(false);const [query, setQuery] = useState("");
   const all = useMemo(() => CATEGORY_IDS.flatMap((id) => getProductsByCategory(id)), []);
-  const products = useMemo(() => all.filter((product) => market[product.id].some(o=>(cond==="all"||o.condition===cond)&&(!available||o.stock==="InStock"))&& (category === "all" || product.category === category) && (!query.trim() || (product.name + " " + product.brand).toLowerCase().includes(query.trim().toLowerCase()))), [all, category, query,available,cond,live]);
+  const products = useMemo(() => all.filter((product) => live.offers[product.id].some(o=>(cond==="all"||o.condition===cond)&&(!available||o.stock==="InStock"))&& (category === "all" || product.category === category) && (!query.trim() || (product.name + " " + product.brand).toLowerCase().includes(query.trim().toLowerCase()))), [all, category, query,available,cond,live]);
  return <div className="container-page py-8">
  <h1 className="text-4xl">{t("nav.prices")}</h1>
  <section className="card mt-4 !p-4"><div className="mb-4 text-sm leading-relaxed">
