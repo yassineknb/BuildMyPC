@@ -24,6 +24,7 @@ export function PricesWorkspace() {
   const products = useMemo(() => all.filter((product) => live.offers[product.id].some(o=>(cond==="all"||o.condition===cond)&&(!available||o.stock==="InStock"))&& (category === "all" || product.category === category) && (!query.trim() || (product.name + " " + product.brand).toLowerCase().includes(query.trim().toLowerCase()))), [all, category, query,available,cond,live]);
  return <div className="container-page py-8">
  <h1 className="text-4xl">{t("nav.prices")}</h1>
+ <Link className="watch-link" href="/partners">{{en:"Own a shop? List your products",fr:"Vendeur ? Proposez vos produits",ar:"صاحب متجر؟ اعرض منتجاتك"}[locale]} →</Link>
  <WatchNotices list />
  <section className="card mt-4 !p-4"><div className="mb-4 text-sm leading-relaxed">
    <strong role="status">{copy[live.offline?2:live.running?0:1]}</strong>

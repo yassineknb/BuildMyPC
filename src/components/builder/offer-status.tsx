@@ -1,4 +1,5 @@
 "use client";
+import {OfferLink} from "../commerce/offer-link";
 import { ExternalLink } from "lucide-react";
 import type { PartRow } from "@/lib/build-view";
 import { market } from "@/lib/market";
@@ -21,7 +22,7 @@ export function OfferStatus({row, link=false}:{row:PartRow;link?:boolean}) {
   const host=new URL(offer.url).hostname.replace(/^www\./,"");
   return <div className="offer-state" data-status={offer.stock}>
     <span>{personal && copy.local+" · "}{copy[offer.stock]}</span>
-    {link && <a href={offer.url} target="_blank" rel="noopener noreferrer"
-      aria-label={host+" · "+row.product.name}><bdi>{host}</bdi><ExternalLink size={13}/></a>}
+    {link && <OfferLink url={offer.url} target="_blank" rel="noopener noreferrer"
+      aria-label={host+" · "+row.product.name}><bdi>{host}</bdi><ExternalLink size={13}/></OfferLink>}
   </div>;
 }

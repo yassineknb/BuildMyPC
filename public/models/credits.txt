@@ -6,10 +6,7 @@ Corsair 4000D Airflow (Free) by Kirigami
 https://sketchfab.com/models/34df3ba96cf94e71accdb5779c4b8694
 CC BY 4.0 https://creativecommons.org/licenses/by/4.0/
 
-Corsair Vengeance LPX 16GB by Nauber Milicio
-https://sketchfab.com/models/4174c0d5b63548cbbc8956c0fe3ef263
-CC BY-NC 4.0 https://creativecommons.org/licenses/by-nc/4.0/
-Noncommercial use only. Remove or replace ram-16-ddr4.glb and its entry in src/lib/models.ts before commercial deployment unless separately authorized.
+The LPX memory preview is generated in code.
 
 Logitech G502 by ElWarrior398
 https://sketchfab.com/models/7c42e07b31dc42ceb0b35aaff47a86fd

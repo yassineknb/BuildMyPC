@@ -140,6 +140,7 @@ export function BuilderWorkbench() {
  <div className="bench-grid">
       <section className="bench-view">
        <div className="meters"><button onClick={()=>setSummaryOpen(true)}>{formatMad(quickPricing.total,locale)}</button><button onClick={()=>setSummaryOpen(true)}><CircleCheck size={15}/>{t("compat.status."+status)}</button><span><Zap size={15}/>{quickPricing.powerEstimate}W</span></div>
+       {selectedCount>0&&<Link href="/shop" className="btn btn-primary quote-launch">{{en:"Get a quote",fr:"Demander un devis",ar:"اطلب عرض سعر"}[locale]} →</Link>}
        <div className="bench-buttons">{!selectedCount&&<Link href="/showroom">{{en:"See a finished PC",fr:"Voir un PC complet",ar:"شاهد حاسوبًا جاهزًا"}[locale]} ↗</Link>}<button onClick={openShare}><Share2 size={15}/>{t("builder.share")}</button><button onClick={()=>setSummaryOpen(true)}>{t("builder.viewSummary")}</button><button onClick={()=>configure(!settings)}><Settings2 size={16}/>{t("nav.settings")}</button></div>
 
        <div className="bench-photo"><Tower build={current}/></div><StockNotice components={current.components}/><Benchmarks id={current.components.gpu?.productId}/>

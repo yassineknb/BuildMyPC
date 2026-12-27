@@ -11,6 +11,8 @@ const manifest = "src/lib/model-versions.json";
 const hash = bytes => createHash("sha256").update(bytes).digest("hex").slice(0,12);
 const rev = hash(Buffer.concat([fs.readFileSync(new URL(import.meta.url)),fs.readFileSync("package-lock.json")]));
 fs.mkdirSync(out,{recursive:true});
+// Remove the retired derivative left by older local builds.
+fs.rmSync(out+"/ram-16-ddr4.glb",{force:true});
 const stamp = out + "/inputs.json";
 const previous = fs.existsSync(stamp) ? JSON.parse(fs.readFileSync(stamp)) : {};
 const inputs = {}, versions = {};

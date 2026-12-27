@@ -10,6 +10,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: BASE, changeFrequency: "weekly", priority: 1 },
     { url: BASE + "/builder", changeFrequency: "weekly", priority: 0.9 },
     { url: BASE + "/smart-build", changeFrequency: "weekly", priority: 0.9 },
+    { url: BASE + "/partners", changeFrequency: "monthly", priority: 0.6 },
     { url: BASE + "/catalog", changeFrequency: "weekly", priority: 0.9 },
     { url: BASE + "/compare", changeFrequency: "monthly", priority: 0.7 },
     { url: BASE + "/builds/compare", changeFrequency: "monthly", priority: 0.6 },

@@ -59,3 +59,4 @@ import "./studio.css";
 import "./cores.css";
 import "./access.css";
 import "./themes.css";
+import "./trade.css";

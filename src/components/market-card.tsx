@@ -1,4 +1,5 @@
 "use client";
+import {OfferLink} from "./commerce/offer-link";
 import { useI18n,formatMad } from "@/lib/i18n";
 import { useLive } from "@/lib/live-prices";
 import { checked } from "@/lib/market";
@@ -20,12 +21,12 @@ export function MarketCard({product,condition,full=false,override=false,onlyStoc
  {override&&<strong>{s[6]}</strong>}
  {(full?offers:offers.filter((o,i)=>offers.findIndex(x=>x.condition===o.condition)===i)).map(o=>{
  const host=new URL(o.url).hostname.replace(/^www\./,"");
- return <a href={o.url} key={o.url} target="_blank" rel="noopener noreferrer" title={o.title} className="seller">
+ return <OfferLink url={o.url} key={o.url} target="_blank" rel="noopener noreferrer" title={o.title} className="seller">
  {full&&<span className="basis-full">{o.title}</span>}
  <span>{t("builder.condition."+o.condition)} · {host} ↗</span>
  <span data-stock={o.stock}>{host.includes("desertcart")?s[4]+" · ":""}{s[["InStock","Order","Unknown","OutOfStock"].indexOf(o.stock)]}</span>
  <small title={o.liveAt??o.checkedOn??checked}>{o.liveAt?<><span className="text-emerald-500">● </span>{{en:"Checked",fr:"Vérifié",ar:"تم التحقق"}[locale]} {new Date(o.liveAt).toLocaleTimeString(locale,{hour:"2-digit",minute:"2-digit"})}</>:<>{{en:"Saved",fr:"Enregistré",ar:"محفوظ"}[locale]} · {o.checkedOn??checked}</>}</small>{full&&<b>{formatMad(o.price,locale)}</b>}
- </a>})}
+ </OfferLink>})}
  {full&&<p>{s[5]}</p>}
  </div>
 }

@@ -1,18 +1,18 @@
 # BuildMyPC · Live price and model update
 
-Run npm ci and npm run build. Start the local app with node --use-system-ca node_modules/next/dist/bin/next start -H 127.0.0.1 -p 3000 using Node 26. Open http://127.0.0.1:3000. Run npm test to check the automated tests.
+Use Node 24. Run `npm ci` and `npm run dev` for local development. For production run `npm run build` then `npm start`.
 
 ## Prices
 
-Visit /prices to compare new and used offers and filter by stock. The app checks 140 configured seller pages covering 66 products. Ten pages list used parts across five products. These listings cannot provide an entire second-hand PC. No seller account or API key is required. Check the exact variant, warranty, delivery cost and availability on the seller page before purchase.
+Visit /prices to compare new and used offers and filter by stock. The catalog includes 166 listings covering 69 products. Listings are references until a recent price check succeeds. Availability varies and some stores decline automated checks.
 
-The Node server polls only fixed URLs from src/lib/market.ts. The first visitor starts the scan. Each server process shares an in-memory cache and starts a new check when requested at least 15 minutes after the last scan finishes. Keep the Node process running. A short-lived serverless deployment would need a scheduled worker and shared storage.
+The first visit starts a scan of fixed URLs. Vercel processes work in bounded batches after the response. Later requests can resume an unfinished scan and start another 15 minutes after completion. Instances have independent caches. The browser merges recent quotes and expires them after 20 minutes. Alerts run while the site is open. No inventory is reserved.
 
-The included export records 127 refreshed offers, including 8 used. The remaining 13 keep their previous price with unknown stock. A refresh checks product headings, price metadata, currency where provided and structured availability. Redirects and unusual changes require manual review. Prices are snapshots and the site does not reserve inventory.
+For permissioned captures, run `npm run prices:import -- <folder>`. Read the manifest format in scripts/import-prices.mjs first. Each listing retains its actual collection time.
 
 ## 3D
 
-Open /showroom and choose a model under Try other parts in 3D. Change View for a close-up. There are 27 local GLB files including alternate samples. Card models represent specific vendor editions. A shop may sell a different edition. Preview dimensions and fit checks must be confirmed against the actual part. No exact matching motherboard files were verified. See public/models/credits.txt for creator licenses including the noncommercial Corsair LPX asset. Obtain commercial permission or replace that asset before monetizing.
+Open /showroom and choose a model under Try other parts in 3D. Change View for a close-up. There are 26 local GLB files including alternate samples. Card models represent specific vendor editions. A shop may sell a different edition. Preview dimensions and fit checks must be confirmed against the actual part. No exact matching motherboard files were verified. See public/models/credits.txt for attribution. The LPX memory preview is now generated in code.
 
 ### Five additions
 - [ASUS ROG Strix GeForce RTX 4090 OC Edition](https://sketchfab.com/models/689ed7f461a44066a7e08c151000740a) by Muha (CC BY 4.0)

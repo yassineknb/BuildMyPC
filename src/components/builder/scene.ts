@@ -288,7 +288,11 @@ function assembly(root:T.Group,build:Build,open:boolean,lighting:Lighting,textur
    const rx=x+42+(ram.modules===2&&(p.motherboard?.specs.motherboard?.memorySlots??4)>=4?1+i*2:i)*11;
    if(place(preview.ram||p.ram.id,rx,106,-52,132,"z",true,i))continue;
     box(rx,106,-52,9,127,ram.heightMm,graphite,2);
-   surface(p.ram.id,rx+4.6,106,-52,126,ram.heightMm,"ram");
+   if(p.ram.id==="ram-16-ddr4"){
+    box(rx,106,-64,4,132,3,0xd8a52c);
+    for(let side of [-1,1])box(rx+side*4,106,-52,1,126,24,0x191c22);
+    box(rx,106,-35,8,90,1,0x393c44);
+   }else surface(p.ram.id,rx+4.6,106,-52,126,ram.heightMm,"ram");
    box(rx,106,-51+ram.heightMm/2,6,120,3,custom?(lighting==="ice"?ice:pink):graphite,1,custom);
    for(let j=0;j<12;j++)box(rx,54+j*9,-52+ram.heightMm/2,8,3,4,graphite);
   }

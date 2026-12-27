@@ -90,6 +90,7 @@ export function BuildSummary({ build, overrides, onEdit, onSave, onShare, onExpo
           <div className="p-3"><p className="flex items-center gap-1 text-[13px] uppercase tracking-wide text-subtle"><Gauge className="h-2.5 w-2.5" />{t("builder.summary.psu")}</p><p className="mt-1 text-[14px] font-semibold">{pricing.recommendedPsu} W</p></div>
         </div>
 
+        {selectedCount>0 && <div className="px-4 pt-3"><Link className="btn btn-primary w-full" href="/shop">{{en:"Compare shops & get a quote",fr:"Comparer et demander un devis",ar:"قارن المتاجر واطلب عرض سعر"}[locale]} →</Link></div>}
         <section className="checklist">
           <h3>{copy[0]} · {progress.chosen}/{progress.required}{progress.extras>0 && "  +  "+progress.extras+" "+copy[1]}</h3>
           {next && <button className="btn btn-secondary w-full mt-2" onClick={()=>onEdit(next)}>{copy[3]} · {t("category."+next)} →</button>}

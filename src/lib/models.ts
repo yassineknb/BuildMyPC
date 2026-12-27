@@ -47,7 +47,6 @@ export const models:Record<string,{title:string,author:string,id:string,license:
  }
 ,
  "case-4000d":{title:"Corsair 4000D Airflow",author:"Kirigami",id:"34df3ba96cf94e71accdb5779c4b8694",license:"by"},
- "ram-16-ddr4":{title:"Corsair Vengeance LPX 16GB",author:"Nauber Milicio",id:"4174c0d5b63548cbbc8956c0fe3ef263",license:"by-nc"},
  "mouse-g502":{title:"Logitech G502",author:"ElWarrior398",id:"7c42e07b31dc42ceb0b35aaff47a86fd",license:"by"}
 };
 

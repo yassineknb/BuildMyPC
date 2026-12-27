@@ -1,4 +1,5 @@
 "use client";
+import {OfferLink} from "../commerce/offer-link";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { create } from "zustand";
@@ -44,7 +45,7 @@ export function WatchNotices({list=false}:{list?:boolean}){
  return <section className="container-page watch-notices" aria-live="polite"><strong>{l[list?8:7]}</strong>
  {alerts.map(({w,hit})=><div key={w.id+w.condition}>
    <Link href={"/catalog/"+getProduct(w.id)!.slug+"#history"}>{getProduct(w.id)!.name} · {t("builder.condition."+w.condition)} · {l[11]} {formatMad(w.target,locale)}</Link>
-   {hit&&<a href={hit.url} target="_blank" rel="noopener noreferrer">{formatMad(hit.price,locale)} ↗</a>}
+   {hit&&<OfferLink url={hit.url} target="_blank" rel="noopener noreferrer">{formatMad(hit.price,locale)} ↗</OfferLink>}
    {list&&<button className="btn btn-secondary" onClick={()=>save({watches:watches.filter(v=>v!==w)})}>{l[5]}</button>}
  </div>)}</section>
 }
