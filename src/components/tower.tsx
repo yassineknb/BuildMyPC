@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { ZoomIn, ZoomOut, Layers, Rotate3D, RotateCcw } from "lucide-react";
+import { needsModel } from "@/lib/preview";
 import {models,onlineViews} from "@/lib/models";
 import {gpuDesign} from "@/lib/surfaces";
 import type {Lighting} from "./builder/scene";
@@ -79,13 +80,13 @@ function Live({build,mini,demo}:{build:Build;mini:boolean;demo:boolean}){
  const options:Record<string,string[]>={gpu:["gpu-rtx-4060","gpu-rtx-4090","gpu-rtx-5070","gpu-rx-9070-xt","gpu-rtx-4060-ti-16","gpu-gtx-1650","trio","fe"],motherboard:["b550","ace"],cpu:["cpu-i5-12400f","cpu-i7-14700k","cpu-r7-5700x3d","cpu-r5-5600","cpu-r5-7600","cpu-r7-7800x3d","cpu-r9-7950x","ryzen"],storage:["ssd-990pro-1tb","drives"],fans:["uni"],ram:["ram-16-ddr5"],psu:["psu-rm1000e"]};
  const selected=getProduct(samples[focus]||build.components[focus]?.productId);
  const credit=models[samples[focus]||selected?.id||""];
- const detailed=Object.entries(build.components).filter(([k,v])=>v&&loaded.includes(samples[k]||v.productId)&&(!focus||focus===k));
+ const detailed=Object.entries(build.components).filter(([k,v])=>v&&models[samples[k]||v.productId]&&!missing.includes(samples[k]||v.productId)&&(!focus||focus===k));
  const copy={
    en:["Inspect in 3D","Other parts use simplified shapes.","See the community 3D model on Sketchfab ↗","Model by","Simplified model. See the photo for exact details."],
    fr:["Explorer en 3D","Les autres pièces sont simplifiées.","Voir le modèle 3D sur Sketchfab ↗","Modèle par","Modèle simplifié. Consultez la photo pour les détails."],
    ar:["عرض ثلاثي الأبعاد","باقي القطع معروضة بشكل تقريبي.","عرض النموذج على Sketchfab ↗","تصميم","نموذج تقريبي. راجع الصورة للتفاصيل."]
  }[locale];
- const waiting=Object.entries(build.components).filter(([k,v])=>v&&(!focus||focus===k)&&models[samples[k]||v.productId]&&!loaded.includes(samples[k]||v.productId));
+ const waiting=Object.entries(build.components).filter(([k,v])=>v&&needsModel(k,build,focus,open,samples)&&models[samples[k]||v.productId]&&!loaded.includes(samples[k]||v.productId));
  const previous=useRef(build.components);
  const [changed,setChanged]=useState<string>();
  useEffect(()=>{
@@ -108,6 +109,8 @@ function Live({build,mini,demo}:{build:Build;mini:boolean;demo:boolean}){
  },[]);
  useEffect(()=>{viewer.current?.update(build,open,lighting,focus,samples)},[build.components,open,ready,lighting,focus,loaded,samples]);
  if(failed)return <><p role="status" className="p-3 text-sm">{{en:"3D isn’t available on this device. Here’s a diagram of your parts.",fr:"3D indisponible sur cet appareil. Voici un schéma de vos pièces.",ar:"العرض ثلاثي الأبعاد غير متاح على هذا الجهاز. إليك مخطط القطع."}[locale]}</p><Diagram build={build} mini={mini}/></>;
+ const loadingLabel={en:"Loading 3D parts",fr:"Chargement des pièces",ar:"جار تحميل القطع"}[locale];
+ const pendingNames=waiting.length===1?t("category."+waiting[0][0]):String(waiting.length||"");
  const help={en:"Drag to rotate 360° · Scroll or pinch to zoom",fr:"Rotation 360° par glissement · Zoom à deux doigts ou à la molette",ar:"اسحب للتدوير 360° · قرّب بإصبعين أو بعجلة الفأرة"}[locale];
  return <div className="live-model" dir="ltr">
  <div className="view-options" dir={locale==="ar"?"rtl":"ltr"}>
@@ -121,7 +124,7 @@ function Live({build,mini,demo}:{build:Build;mini:boolean;demo:boolean}){
  if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();viewer.current?.rotate(e.key==="ArrowRight" ? .25 : -.25)}
  }}/>
  <div className="model-change" aria-live="polite">{changed&&<><img src={"/parts/"+changed+".webp"} alt=""/>{getProduct(changed)?.name}</>}</div>
- {!focus&&!build.components.case&&<p>{{en:"Choose a case to see its shape and fans",fr:"Choisissez un boîtier pour remplacer le cadre",ar:"اختر صندوقًا لاستبدال الإطار"}[locale]}</p>}<p>{waiting.some(([k,v])=>missing.includes(samples[k]||v!.productId))?{en:"A model could not load. Showing a simplified view.",fr:"Modèle indisponible. Vue simplifiée.",ar:"تعذر تحميل النموذج. عرض مبسط."}[locale]:!ready||waiting.length?{en:"Loading 3D parts…",fr:"Chargement des pièces…",ar:"جار تحميل القطع…"}[locale]:help}</p>
+ {!focus&&!build.components.case&&<p>{{en:"Choose a case to see its shape and fans",fr:"Choisissez un boîtier pour remplacer le cadre",ar:"اختر صندوقًا لاستبدال الإطار"}[locale]}</p>}<p>{waiting.some(([k,v])=>missing.includes(samples[k]||v!.productId))?{en:"A model could not load. Showing a simplified view.",fr:"Modèle indisponible. Vue simplifiée.",ar:"تعذر تحميل النموذج. عرض مبسط."}[locale]:!ready||waiting.length?loadingLabel+(pendingNames?" · "+pendingNames:"…"):help}</p>
  <div className="rig-controls">
  <button aria-label={l[0]} title={l[0]} onClick={()=>viewer.current?.rotate(Math.PI/4)}><Rotate3D size={16}/></button>
  <button aria-label={words[9]} title={words[9]} onClick={()=>viewer.current?.zoom(.82)}><ZoomIn size={16}/></button>

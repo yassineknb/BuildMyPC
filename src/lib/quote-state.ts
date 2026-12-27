@@ -15,5 +15,5 @@ export function mergeQuotes(previous:Quote[], incoming:Quote[], now:number) {
 
 export function applyQuote(base:Offer, quote?: Quote):Offer {
   if (!quote?.liveAt || quote.url !== base.url) return {...base, stock:"Unknown", liveAt:undefined};
-  return {...base, ...quote, checkedOn:quote.liveAt.slice(0,10)};
+  return {...base, price:quote.price, stock:quote.stock, liveAt:quote.liveAt, checkedOn:quote.liveAt.slice(0,10)};
 }

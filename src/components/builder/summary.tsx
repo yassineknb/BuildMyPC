@@ -49,38 +49,38 @@ export function BuildSummary({ build, overrides, onEdit, onSave, onShare, onExpo
       <div className="card !p-0 overflow-hidden">
         <div className="border-b border-line p-4">
           <div className="flex items-start justify-between gap-2">
-            <div><p className="eyebrow !text-[9px]">{t("builder.summary.title")}</p><p className="mt-1.5 text-[14px] font-[630] tracking-[-.02em]">{build.name}</p></div>
+            <div><p className="eyebrow text-[13px]">{t("builder.summary.title")}</p><p className="mt-1.5 text-[14px] font-[630] tracking-[-.02em]">{build.name}</p></div>
             <span className="badge badge-muted">{t("mode." + build.mode)}</span>
           </div>
           <div className="mt-4 flex items-end justify-between gap-2">
-            <div><p className="text-[10px] text-subtle">{t("builder.summary.estimated")}</p><p className="mt-1 text-[clamp(25px,3vw,32px)] font-[660] leading-none tracking-[-.05em]">{pricing.knownPrices === 0 ? "—" : formatMad(pricing.total, locale)}</p></div>
+            <div><p className="text-[13px] text-subtle">{t("builder.summary.estimated")}</p><p className="mt-1 text-[clamp(25px,3vw,32px)] font-[660] leading-none tracking-[-.05em]">{pricing.knownPrices === 0 ? "—" : formatMad(pricing.total, locale)}</p></div>
 
           </div>
           {missingPrices > 0 && (
-            <p className="mt-2 flex items-start gap-1.5 text-[9.5px] leading-relaxed text-[var(--warning)]"><AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />{t("builder.summary.partial", { known: nf(pricing.knownPrices), total: nf(selectedCount) })}</p>
+            <p className="mt-2 flex items-start gap-1.5 text-[13px] leading-relaxed text-[var(--warning)]"><AlertTriangle className="mt-0.5 h-3 w-3 shrink-0" />{t("builder.summary.partial", { known: nf(pricing.knownPrices), total: nf(selectedCount) })}</p>
           )}
           {range.complete && range.min != null && range.max != null && range.min !== range.max && (
-            <p className="mt-2 text-[10.5px] text-subtle">{t("builder.summary.range")} · {formatMad(range.min, locale)} – {formatMad(range.max, locale)}</p>
+            <p className="mt-2 text-[13px] text-subtle">{t("builder.summary.range")} · {formatMad(range.min, locale)} – {formatMad(range.max, locale)}</p>
           )}
           {missingPrices === 0 && pricing.savingsVsNew > 0 && (
-            <p className="mt-2 flex items-center gap-1.5 text-[10.5px] text-[var(--success)]"><CheckCircle2 className="h-3 w-3" />{t("builder.summary.savings")} : {formatMad(pricing.savingsVsNew, locale)}</p>
+            <p className="mt-2 flex items-center gap-1.5 text-[13px] text-[var(--success)]"><CheckCircle2 className="h-3 w-3" />{t("builder.summary.savings")} : {formatMad(pricing.savingsVsNew, locale)}</p>
           )}
         </div>
 
         {usage !== null && (
           <div className="border-b border-line px-4 py-3">
-            <div className="flex items-center justify-between text-[10.5px]"><span className="flex items-center gap-1.5 text-muted"><Wallet className="h-3 w-3" />{t("builder.summary.budget")}</span><span className={cn("font-semibold", usage > 100 ? "text-[var(--error)]" : "text-[var(--success)]")}>{missingPrices > 0 ? "≈" : ""}{usage}%</span></div>
+            <div className="flex items-center justify-between text-[13px]"><span className="flex items-center gap-1.5 text-muted"><Wallet className="h-3 w-3" />{t("builder.summary.budget")}</span><span className={cn("font-semibold", usage > 100 ? "text-[var(--error)]" : "text-[var(--success)]")}>{missingPrices > 0 ? "≈" : ""}{usage}%</span></div>
             <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-[var(--elevated)]" role="progressbar" aria-valuenow={Math.min(usage, 100)} aria-valuemin={0} aria-valuemax={100} aria-label={t("builder.summary.budget")}>
               <div className={cn("h-full rounded-full transition-[width] duration-500", usage > 100 ? "bg-[var(--error)]" : usage > 90 ? "bg-[var(--warning)]" : "bg-[var(--success)]")} style={{ width: Math.min(usage, 100) + "%" }} />
             </div>
-            <div className="mt-1.5 flex justify-between text-[9.5px] text-subtle"><span>{formatMad(pricing.total, locale)}</span><span>{t("builder.budget")} {formatMad(build.budget ?? 0, locale)}</span></div>
-            {remaining !== null && (missingPrices === 0 || remaining < 0) && <p className={cn("mt-2 text-[10.5px]", remaining < 0 ? "text-[var(--error)]" : "text-muted")}>{remaining < 0 ? t("builder.summary.over") : t("builder.summary.remaining")} : <strong className="font-semibold">{formatMad(Math.abs(remaining), locale)}</strong></p>}
+            <div className="mt-1.5 flex justify-between text-[13px] text-subtle"><span>{formatMad(pricing.total, locale)}</span><span>{t("builder.budget")} {formatMad(build.budget ?? 0, locale)}</span></div>
+            {remaining !== null && (missingPrices === 0 || remaining < 0) && <p className={cn("mt-2 text-[13px]", remaining < 0 ? "text-[var(--error)]" : "text-muted")}>{remaining < 0 ? t("builder.summary.over") : t("builder.summary.remaining")} : <strong className="font-semibold">{formatMad(Math.abs(remaining), locale)}</strong></p>}
           </div>
         )}
 
         <div className="grid grid-cols-2 divide-x divide-[var(--border)] border-b border-line rtl:divide-x-reverse">
-          <div className="p-3"><p className="flex items-center gap-1 text-[9px] uppercase tracking-wide text-subtle"><Zap className="h-2.5 w-2.5" />{t("builder.summary.power")}</p><p className="mt-1 text-[14px] font-semibold">{missingPrices > 0 ? "≈ " : ""}{pricing.powerEstimate} W</p></div>
-          <div className="p-3"><p className="flex items-center gap-1 text-[9px] uppercase tracking-wide text-subtle"><Gauge className="h-2.5 w-2.5" />{t("builder.summary.psu")}</p><p className="mt-1 text-[14px] font-semibold">{pricing.recommendedPsu} W</p></div>
+          <div className="p-3"><p className="flex items-center gap-1 text-[13px] uppercase tracking-wide text-subtle"><Zap className="h-2.5 w-2.5" />{t("builder.summary.power")}</p><p className="mt-1 text-[14px] font-semibold">{missingPrices > 0 ? "≈ " : ""}{pricing.powerEstimate} W</p></div>
+          <div className="p-3"><p className="flex items-center gap-1 text-[13px] uppercase tracking-wide text-subtle"><Gauge className="h-2.5 w-2.5" />{t("builder.summary.psu")}</p><p className="mt-1 text-[14px] font-semibold">{pricing.recommendedPsu} W</p></div>
         </div>
 
         <section className="checklist">

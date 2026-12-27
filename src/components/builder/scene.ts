@@ -1,3 +1,4 @@
+import { needsModel } from "@/lib/preview";
 import {GLTFLoader} from "three/examples/jsm/loaders/GLTFLoader.js";
 import {getProduct} from "@/lib/catalog";
 import {models,onlineViews} from "@/lib/models";
@@ -442,7 +443,7 @@ export function mountPC(canvas:HTMLCanvasElement,onModels:(ids:string[])=>void,o
  });resize.observe(canvas);
  return {
   update(build:Build,open:boolean,lighting:Lighting,focus:string,preview:Record<string,string>){
-   for(const [k,v] of Object.entries(build.components))if(v&&(!focus||focus===k))request(preview[k]||v.productId);
+   for(const [k,v] of Object.entries(build.components))if(v&&needsModel(k,build,focus,open,preview))request(preview[k]||v.productId);
    destroy(rig);rig.scale.setScalar(1);rig.position.set(0,0,0);
    assembly(rig,build,open&&!focus,lighting,textureFor,focus,assets,preview);rig.updateMatrixWorld(true);
    if(focus&&build.components[focus]){
