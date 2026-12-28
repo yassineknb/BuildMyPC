@@ -1,4 +1,6 @@
 "use client";
+import {campaigns} from "@/lib/campaigns";
+import {Sponsor} from "./commerce/sponsor";
 import {OfferLink} from "./commerce/offer-link";
 import { useI18n,formatMad } from "@/lib/i18n";
 import { useLive } from "@/lib/live-prices";
@@ -28,5 +30,6 @@ export function MarketCard({product,condition,full=false,override=false,onlyStoc
  <small title={o.liveAt??o.checkedOn??checked}>{o.liveAt?<><span className="text-emerald-500">● </span>{{en:"Checked",fr:"Vérifié",ar:"تم التحقق"}[locale]} {new Date(o.liveAt).toLocaleTimeString(locale,{hour:"2-digit",minute:"2-digit"})}</>:<>{{en:"Saved",fr:"Enregistré",ar:"محفوظ"}[locale]} · {o.checkedOn??checked}</>}</small>{full&&<b>{formatMad(o.price,locale)}</b>}
  </OfferLink>})}
  {full&&<p>{s[5]}</p>}
+ {full&&campaigns.length>0&&<Sponsor product={product.id}/>}
  </div>
 }
