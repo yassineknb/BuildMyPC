@@ -3,6 +3,7 @@ import { PRODUCTS } from "@/lib/catalog";
 import { GUIDES } from "@/lib/guides";
 import { SITE_URL } from "@/lib/site";
 
+import {langUrls,moroccoGuides} from "@/lib/morocco-guides";
 const BASE = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -23,6 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   return [
     ...staticRoutes,
+    {url:BASE+"/assistant"},{url:BASE+"/showroom"},
+    ...Object.values(langUrls).map(url=>({url:BASE+url,alternates:{languages:Object.fromEntries(Object.entries(langUrls).map(([l,u])=>[l,BASE+u]))}})),
+    ...moroccoGuides.map(([slug])=>({url:BASE+"/maroc/"+slug})),
     ...PRODUCTS.map((product) => ({ url: BASE + "/catalog/" + product.slug, changeFrequency: "monthly" as const, priority: 0.6 })),
     ...GUIDES.map((guide) => ({ url: BASE + "/guides/" + guide.slug, changeFrequency: "monthly" as const, priority: 0.6 })),
   ];

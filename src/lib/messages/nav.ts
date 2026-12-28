@@ -3,6 +3,7 @@ export const navMessages: Record<string, Entry> = {
   "brand.name": { fr: "BuildMyPC", ar: "BuildMyPC", en: "BuildMyPC" },
   "brand.tagline": { fr: "Construisez mieux. Dépensez juste.", ar: "ابنِ بذكاء. اصرف بذكاء.", en: "Build smarter. Spend better." },
   "nav.showroom": {en:"3D preview",fr:"Aperçu 3D",ar:"معاينة ثلاثية الأبعاد"},
+  "nav.advisor": { fr: "Conseiller PC",en:"PC advisor",ar:"مساعد الحاسوب" },
   "nav.home": { fr: "Accueil", ar: "الرئيسية", en: "Home" },
   "nav.builder": { fr: "Configurateur", ar: "المُكوّن", en: "Build a PC" },
   "nav.smart": { fr: "Par budget", ar: "بناء ذكي", en: "Build by budget" },

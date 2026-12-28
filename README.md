@@ -73,3 +73,8 @@ For catalog submissions or a referral pilot, [contact BuildMyPC](https://build-m
 ## Rights
 
 All rights reserved for the project code. Third-party assets retain their own terms. Check commercial permissions for product photography and other third-party assets before reuse.
+
+
+## Moroccan marketplace pilot
+
+See the [repository audit, pilot setup, pricing rules and release gates](docs/Morocco-platform.md). The core builder stays free. Production merchant access and real payments remain off.

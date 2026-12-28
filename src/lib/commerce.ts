@@ -52,6 +52,7 @@ export function listingUrl(url:string,partners=agreements){
   return out.href;
 }
 export function record(action:Action,shop:string){
+  try{if(localStorage.getItem("buildmypc.tracking")!=="yes")return}catch{return}
   if(navigator.doNotTrack==="1" || (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl)return;
   void fetch("/api/referral",{method:"POST",credentials:"omit",keepalive:true,referrerPolicy:"origin",
     headers:{"Content-Type":"application/json"},body:JSON.stringify({action,shop})}).catch(()=>{});

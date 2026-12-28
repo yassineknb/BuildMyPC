@@ -1,5 +1,5 @@
 "use client";
-import {useState} from "react";
+import {useState,useEffect} from "react";
 import Link from "next/link";
 import {Store,ArrowUpRight} from "lucide-react";
 import {useMounted} from "@/lib/use-mounted";
@@ -42,6 +42,8 @@ export function Partnership(){
 }
 
 export function Privacy(){
+ const [enabled,toggle]=useState(false),[available,can]=useState(true);
+ useEffect(()=>{try{toggle(localStorage.getItem("buildmypc.tracking")==="yes")}catch{can(false)}},[]);
  const {locale}=useI18n();
  const c={
  en:["Privacy & buying terms","BuildMyPC is a comparison and planning tool. Shops handle orders, payments, shipping, returns and warranties. Check the exact part, compatibility and final price with the seller.","This browser stores builds, settings, price history and alerts. Clear this site’s browser data to remove them. Shared build links include the build name, budget, use and selected parts. Anyone with the link can read them.","Opening WhatsApp or email passes the draft to that service. Review it before sending. Only include information you wish to share. Never send passwords or card details.","Seller links use referral tags. Our app logs action type and destination shop to measure interest. It sends no build contents or contact details in these events and skips them when Do Not Track or Global Privacy Control is enabled. The hosting provider may process standard request logs.","Listings are independent. No referral commissions are currently active. For questions or to request removal of correspondence, contact us."],
@@ -53,5 +55,8 @@ export function Privacy(){
    fr:"Nous pouvons toucher une commission sur les liens affiliés signalés. Le classement reste indépendant. Contactez-nous pour toute question.",
    ar:"قد نحصل على عمولة عبر روابط الإحالة المعلنة دون تأثير على الترتيب. تواصل معنا لأي سؤال."
  }[locale];
- return <div className="container-page trade"><h1>{c[0]}</h1><section className="trade-card">{c.slice(1).map(p=><p key={p}>{p}</p>)}<a className="trade-back" href={"mailto:"+owner.email}>{owner.email}</a><Link href="/">BuildMyPC.ma →</Link></section></div>
+ return <div className="container-page trade"><h1>{c[0]}</h1><section className="trade-card">
+ <label className="trade-check"><input type="checkbox" disabled={!available} checked={enabled} onChange={e=>{try{localStorage.setItem("buildmypc.tracking",e.target.checked?"yes":"no");toggle(e.target.checked)}catch{can(false)}}}/>{{en:"Allow anonymous referral action counts on this device",fr:"Autoriser le comptage des actions de parrainage sur cet appareil",ar:"السماح بعدّ إجراءات الإحالة على هذا الجهاز"}[locale]}</label>
+ <p>{{en:"Store replies and selling preferences stay on this device. Optional email is included only with your approval for the selected recipient. WhatsApp may reveal your phone number when you send a message.",fr:"Devis et préférences restent sur cet appareil. L’e-mail exige votre accord pour chaque destinataire. WhatsApp peut révéler votre numéro lors de l’envoi.",ar:"تبقى العروض والتفضيلات على جهازك. لا يضاف بريدك دون موافقتك لكل مستلم. قد يظهر رقم هاتفك عند إرسال رسالة واتساب."}[locale]}</p>
+ {c.slice(1).map(p=><p key={p}>{p}</p>)}<a className="trade-back" href={"mailto:"+owner.email}>{owner.email}</a><Link href="/">BuildMyPC.ma →</Link></section></div>
 }

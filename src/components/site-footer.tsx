@@ -9,7 +9,7 @@ const groups=[
  [["guides","guides"],["upgrade","upgrade"],["estimator","estimator"],["settings","settings"]]
 ];
 export function SiteFooter(){
- const {locale,t}=useI18n();
+ const {locale,language,t}=useI18n();
  const headings={
   en:["Plan your PC","Find parts","Help & tools","Your builds are saved in this browser. No account needed.","How prices work"],
   fr:["Créer mon PC","Trouver des pièces","Aide et outils","Vos configurations sont enregistrées dans ce navigateur, sans compte.","Comprendre les prix"],
@@ -19,6 +19,8 @@ export function SiteFooter(){
  <div><Logo/><p>{headings[3]}</p><Link href="/dashboard">{t("nav.dashboard")} →</Link></div>
  {groups.map((group,i)=><section key={i}><h2>{headings[i]}</h2>{group.map(([href,key])=><Link key={key} href={"/"+href}>{t("nav."+key)}</Link>)}</section>)}
  <section><h2>BuildMyPC.ma</h2>
+ <Link href="/assistant">{{en:"PC advisor",fr:"Conseiller PC",ar:"مساعد الحاسوب",ary:"عاونّي نختار"}[language]}</Link>
+ <Link href={"/maroc/"+language}>{{en:"Morocco buying guide",fr:"Acheter au Maroc",ar:"دليل الشراء بالمغرب",ary:"كيفاش تشري فالمغرب"}[language]}</Link>
  <Link href="/shop">{{en:"Shop your build",fr:"Devis PC",ar:"عرض سعر تجميعتك"}[locale]}</Link>
  <Link href="/partners">{{en:"Partner with us",fr:"Devenir partenaire",ar:"كن شريكنا"}[locale]}</Link>
  <Link href="/privacy">{{en:"Privacy & terms",fr:"Confidentialité et conditions",ar:"الخصوصية والشروط"}[locale]}</Link></section>

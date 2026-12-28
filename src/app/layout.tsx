@@ -32,7 +32,7 @@ const bootScript = [
   "var d=t==='system'?(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'):t;",
   "document.documentElement.dataset.theme=d;document.documentElement.style.colorScheme=d;",
   "var l=localStorage.getItem('buildmypc.locale')||'en';",
-  "document.documentElement.lang=l;document.documentElement.dir=l==='ar'?'rtl':'ltr';",
+  "document.documentElement.lang=l;document.documentElement.dir=(l==='ar'||l==='ary')?'rtl':'ltr';",
   "}catch(e){}})();",
 ].join("");
 

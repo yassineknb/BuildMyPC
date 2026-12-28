@@ -21,6 +21,7 @@ const primaryLinks = [
 ];
 
 const secondaryLinks = [
+  {href:"/assistant",key:"nav.advisor"},
   {href:"/saved",key:"nav.saved"}, {href:"/settings",key:"nav.settings"},
   { href: "/estimator", key: "nav.estimator" },
   { href: "/upgrade", key: "nav.upgrade" },
@@ -31,7 +32,7 @@ const secondaryLinks = [
 ].filter((link) => link.href !== "/admin" || process.env.NODE_ENV !== "production");
 
 export function SiteHeader() {
-  const { t, locale, setLocale } = useI18n();
+  const { t, locale, language, setLocale } = useI18n();
   const { resolved, setTheme } = useTheme();
   const themeAction = resolved === "light" ? {en:"Switch to dark theme",fr:"Activer le thème sombre",ar:"تفعيل المظهر الداكن"}[locale] : {en:"Switch to light theme",fr:"Activer le thème clair",ar:"تفعيل المظهر الفاتح"}[locale];
   const pathname = usePathname();
@@ -83,9 +84,9 @@ export function SiteHeader() {
               {mounted && savedCount > 0 && <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-[var(--primary)] px-1 text-[9px] font-bold text-white">{savedCount}</span>}
             </Link>
             <div className="segmented hidden md:inline-flex" role="group" aria-label={t("nav.language")}>
-              {(["fr", "ar", "en"] as const).map((code) => (
-                <button key={code} type="button" onClick={() => setLocale(code)} data-active={locale === code} className="segmented-item !min-h-7 !px-2.5 !text-[10.5px] uppercase" aria-pressed={locale === code}>
-                  {code}
+              {(["fr", "ar", "ary", "en"] as const).map((code) => (
+                <button key={code==="ary"?"دارجة":code} type="button" onClick={() => setLocale(code)} data-active={language === code} className="segmented-item !min-h-7 !px-2.5 !text-[10.5px] uppercase" aria-pressed={language === code}>
+                  {code==="ary"?"دارجة":code}
                 </button>
               ))}
             </div>
@@ -118,8 +119,8 @@ export function SiteHeader() {
             <div className="mt-6 border-t border-line pt-5">
               <button className="btn btn-secondary mb-4" onClick={()=>setTheme(resolved==="dark"?"light":"dark")}>{resolved==="dark"?<Sun size={16}/>:<Moon size={16}/>}{themeAction}</button><p className="eyebrow mb-3">{t("nav.language")}</p>
               <div className="flex gap-2">
-                {(["fr", "ar", "en"] as const).map((code) => (
-                  <button key={code} type="button" onClick={() => setLocale(code)} className={cn("chip flex-1 justify-center uppercase", locale === code && "chip-active")} aria-pressed={locale === code}>{code}</button>
+                {(["fr", "ar", "ary", "en"] as const).map((code) => (
+                  <button key={code==="ary"?"دارجة":code} type="button" onClick={() => setLocale(code)} className={cn("chip flex-1 justify-center uppercase", language === code && "chip-active")} aria-pressed={language === code}>{code==="ary"?"دارجة":code}</button>
                 ))}
               </div>
             </div>
