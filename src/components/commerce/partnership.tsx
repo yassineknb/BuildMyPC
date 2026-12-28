@@ -4,8 +4,10 @@ import Link from "next/link";
 import {Store,ArrowUpRight} from "lucide-react";
 import {owner,record,wa} from "@/lib/commerce";
 import {useI18n} from "@/lib/i18n";
+import {useMounted} from "@/lib/use-mounted";
 
 export function Partnership({online=false}:{online?:boolean}){
+ const ready=useMounted();
  const {locale}=useI18n();
  const [name,setName]=useState(""),[city,setCity]=useState("");
  const c={
@@ -26,8 +28,8 @@ export function Partnership({online=false}:{online?:boolean}){
  <div className="trade-grid">
   <section className="trade-card">{[8,10,12].map((i,k)=><div key={i} className="trade-step"><b>0{k+1}</b><div><h2>{c[i]}</h2><p>{c[i+1]}</p></div></div>)}</section>
   <section className="trade-card">
-   <label>{c[3]}<input className="input" maxLength={80} value={name} onChange={e=>setName(e.target.value)}/></label>
-   <label>{c[4]}<input className="input" maxLength={50} value={city} onChange={e=>setCity(e.target.value)}/></label>
+   <label>{c[3]}<input disabled={!ready} className="input" maxLength={80} value={name} onChange={e=>setName(e.target.value)}/></label>
+   <label>{c[4]}<input disabled={!ready} className="input" maxLength={50} value={city} onChange={e=>setCity(e.target.value)}/></label>
    {online&&<details><summary className="cursor-pointer">{q[10]}</summary>
    <form className="grid gap-3 mt-3" onSubmit={async e=>{
      e.preventDefault();const v=Object.fromEntries(new FormData(e.currentTarget));status(1);
