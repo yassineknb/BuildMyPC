@@ -23,8 +23,13 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
   const { slug } = await params;
   const product = getProductBySlug(slug);
   if (!product) notFound();
+  const trail={"@context":"https://schema.org","@type":"BreadcrumbList",itemListElement:[
+    {"@type":"ListItem",position:1,name:"BuildMyPC.ma",item:SITE_URL+"/"},
+    {"@type":"ListItem",position:2,name:"Composants",item:SITE_URL+"/catalog"},
+    {"@type":"ListItem",position:3,name:product.name,item:SITE_URL+"/catalog/"+slug}
+  ]};
   const schema={"@context":"https://schema.org","@type":"Product",name:product.name,
     brand:{"@type":"Brand",name:product.brand},description:product.description,
     url:SITE_URL+"/catalog/"+slug,image:SITE_URL+"/parts/"+product.id+".webp"};
-  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(schema).replace(/</g,"\\u003c")}}/><ProductDetail product={product} /></>;
+  return <><script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify([trail,schema]).replace(/</g,"\\u003c")}}/><ProductDetail product={product} /></>;
 }

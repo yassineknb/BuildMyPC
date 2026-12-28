@@ -1353,6 +1353,15 @@ export const market:Record<string,Offer[]> = {
   ],
   "cool-ak400": [
     {
+      "url": "https://www.amkoy.ma/product/deepcool-ak400-black-38614",
+      "price": 349,
+      "condition": "new",
+      "stock": "InStock",
+      "title": "DeepCool AK400 Black",
+      "checkedOn": "2026-12-28",
+      "checkedAt": "2026-12-28T12:43:03Z"
+    },
+    {
       "url": "https://www.ultrapc.ma/ventirads-processeur/5969-deepcool-ak400-black.html",
       "price": 349,
       "condition": "new",

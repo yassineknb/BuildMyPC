@@ -13,11 +13,11 @@ export function wa(phone:string,message:string){
 }
 export function domain(url:string){return new URL(url).hostname.replace(/^www\./,"")}
 
-export function plan(rows:PartRow[],offers:Record<string,Offer[]>,store="",inStock=false){
+export function plan(rows:PartRow[],offers:Record<string,Offer[]>,store="",inStock=false,cheapest=false){
   const lines=rows.map(row=>{
     const choices=(offers[row.product.id]??[]).filter(o=>o.condition===row.condition &&
       o.stock!=="OutOfStock" && (!inStock||o.stock==="InStock") && (!store||domain(o.url)===store));
-    return {row,offer:choices.sort(compareOffers)[0] as Offer|undefined};
+    return {row,offer:choices.sort(cheapest?(a,b)=>a.price-b.price||compareOffers(a,b):compareOffers)[0] as Offer|undefined};
   });
   const available=lines.flatMap(l=>l.offer?[l.offer]:[]);
   return {lines,matched:available.length,total:available.reduce((t,o)=>t+o.price,0),
@@ -28,7 +28,7 @@ export function storeChoices(rows:PartRow[],offers:Record<string,Offer[]>,inStoc
   return [...shops].map(host=>({host,...plan(rows,offers,host,inStock)})).filter(s=>s.matched)
     .sort((a,b)=>b.matched-a.matched||b.stocked-a.stocked||a.total-b.total||a.host.localeCompare(b.host));
 }
-export const actions=["offer","quote","assembly","partner"] as const;
+export const actions=["offer","quote","assembly","partner","guide","results","configure","part","save","share","compare","visit","assistance","sponsor","impression"] as const;
 export type Action=typeof actions[number];
 export function listingUrl(url:string){
   const out=new URL(url);
@@ -37,8 +37,12 @@ export function listingUrl(url:string){
   out.searchParams.set("utm_campaign","ma_parts");
   return out.href;
 }
-export function record(action:Action,shop:string){
-  if(navigator.doNotTrack==="1" || (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl)return;
+const recent=new Map<string,number>();
+export function record(action:Action,shop="buildmypc",ref=""){
+  if(!globalThis.crypto?.randomUUID||navigator.doNotTrack==="1" || (navigator as Navigator & {globalPrivacyControl?:boolean}).globalPrivacyControl)return;
+  const key=action+"|"+shop+"|"+ref;
+  if((recent.get(key)??0)>Date.now()-5000)return;
+  recent.set(key,Date.now());
   void fetch("/api/referral",{method:"POST",credentials:"omit",keepalive:true,referrerPolicy:"origin",
-    headers:{"Content-Type":"application/json"},body:JSON.stringify({action,shop})}).catch(()=>{});
+    headers:{"Content-Type":"application/json"},body:JSON.stringify({action,shop,ref,event:crypto.randomUUID()})}).catch(()=>{});
 }

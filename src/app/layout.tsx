@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   description: "Choose compatible PC parts, explore your build in 3D and compare Moroccan prices in dirhams.",
   applicationName: "BuildMyPC.ma",
   keywords: ["PC Maroc", "configurateur PC", "prix composants Maroc", "build PC", "PC gaming Casablanca", "MAD"],
-  openGraph: { title: "BuildMyPC.ma — Le configurateur PC marocain", description: "Un build cohérent, des prix en MAD, et des choix expliqués. Neuf, occasion ou hybride.", type: "website", locale: "fr_MA" },
+  openGraph: { title: "BuildMyPC.ma — Le configurateur PC marocain", description: "Un build cohérent, des prix en MAD, et des choix expliqués. Neuf, occasion ou hybride.", type: "website", locale: "fr_MA", images:["/images/hero-pc.webp"] },
   robots: { index: true, follow: true },
   icons: { icon: [{ url: "/icon.svg", type: "image/svg+xml" }] },
 };
@@ -60,3 +60,4 @@ import "./cores.css";
 import "./access.css";
 import "./themes.css";
 import "./trade.css";
+import "./simple.css";

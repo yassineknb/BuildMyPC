@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import { BuilderWorkbench } from "@/components/builder/workbench";
 
 export const metadata: Metadata = {
-  title: "Configurateur PC",
+  title: "Configurateur PC · Maroc",alternates:{canonical:"/builder"},
   description: "Assemblez votre PC composant par composant avec vérification de compatibilité, estimation en MAD, contrôle du budget et comparaison neuf/occasion.",
 };
 
