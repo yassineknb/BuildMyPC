@@ -80,7 +80,7 @@ function memoryTarget(useCase: UseCaseId, budget: number, strategy: SmartStrateg
   if (["video-editing", "3d-modeling", "programming", "data-science", "machine-learning", "cad-engineering"].includes(useCase)) target = 32;
   if (["deep-learning", "local-llm", "workstation", "cloud-virtualization"].includes(useCase)) target = 64;
   if (strategy === "reliability") target = Math.max(target, 32);
-  if (budget < 5500 || (useCase==="programming" && strategy==="value" && budget<13000)) target = 16;
+  if (budget < 5500) target = 16;
   if (budget < 8000 && target === 64) target = 32;
   return target;
 }

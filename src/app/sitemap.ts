@@ -7,7 +7,6 @@ const BASE = SITE_URL;
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
-    {url:BASE+"/guide-pc-maroc",changeFrequency:"monthly",priority:0.8},
     { url: BASE, changeFrequency: "weekly", priority: 1 },
     { url: BASE + "/builder", changeFrequency: "weekly", priority: 0.9 },
     { url: BASE + "/smart-build", changeFrequency: "weekly", priority: 0.9 },

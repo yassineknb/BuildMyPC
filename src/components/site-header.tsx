@@ -13,15 +13,17 @@ import { Logo } from "./logo";
 import { CommandPalette } from "./command-palette";
 
 const primaryLinks = [
-  {href:"/",key:"nav.home"}, {href:"/smart-build",key:"nav.smart"},
-  {href:"/catalog",key:"nav.catalog"}, {href:"/upgrade",key:"nav.upgrade"},
+  { href: "/showroom", key: "nav.showroom" },
+  { href: "/smart-build", key: "nav.smart" },
+  { href: "/catalog", key: "nav.catalog" },
+  { href: "/used", key: "nav.used" },
+  { href: "/guides", key: "nav.guides" },
 ];
+
 const secondaryLinks = [
-  {href:"/builder",key:"nav.builder"},{href:"/showroom",key:"nav.showroom"},
-  {href:"/used",key:"nav.used"},{href:"/guides",key:"nav.guides"},
   {href:"/saved",key:"nav.saved"}, {href:"/settings",key:"nav.settings"},
   { href: "/estimator", key: "nav.estimator" },
-
+  { href: "/upgrade", key: "nav.upgrade" },
   { href: "/prices", key: "nav.prices" },
   { href: "/compare", key: "nav.compare" },
   { href: "/dashboard", key: "nav.dashboard" },
@@ -56,7 +58,7 @@ export function SiteHeader() {
 
   return (
     <>
-
+      <Link className="ticker no-print" href="/prices">{{en:"Morocco · Compare PC part prices in MAD",fr:"Maroc · Comparez les prix des composants en MAD",ar:"المغرب · قارن أسعار القطع بالدرهم"}[locale]}</Link>
       <header className="topbar no-print sticky top-0 z-50 border-b border-line bg-[color-mix(in_srgb,var(--background)_82%,transparent)] backdrop-blur-xl">
         <div className="container-page flex h-16 items-center justify-between gap-4">
           <div className="flex items-center gap-7">
@@ -64,7 +66,7 @@ export function SiteHeader() {
             <nav aria-label={t("nav.tools")} className="hidden items-center gap-0.5 lg:flex">
               {primaryLinks.map((link) => (
                 <Link key={link.href} href={link.href} aria-current={active(link.href)?"page":undefined} className={cn("rounded-lg px-3 py-2 text-[12.5px] font-medium transition-colors", active(link.href) ? "bg-[var(--primary-soft)] text-[var(--primary-text)]" : "text-muted hover:text-foreground")}>
-                  {link.href==="/smart-build"?{en:"By budget",fr:"Budget",ar:"حسب الميزانية"}[locale]:link.href==="/catalog"?{en:"Parts & prices",fr:"Pièces et prix",ar:"القطع والأسعار"}[locale]:t(link.key)}
+                  {t(link.key)}
                 </Link>
               ))}
             </nav>
@@ -90,7 +92,7 @@ export function SiteHeader() {
             <button type="button" onClick={() => setTheme(resolved === "dark" ? "light" : "dark")} className="btn btn-ghost btn-icon theme-switch" aria-label={themeAction} title={themeAction}>
               {resolved === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
             </button>
-            <Link href="/builder" className="glass-action nav-build">{{fr:"Créer mon PC",en:"Build a PC",ar:"ابدأ التجميع"}[locale]}<ArrowRight size={18}/></Link><button type="button" onClick={() => setMenuOpen(true)} className="btn btn-ghost btn-icon all-menu" aria-label={t("nav.openMenu")} aria-expanded={menuOpen}>
+            <Link href="/builder" className="glass-action nav-build">{{fr:"Créer mon PC",en:"Start Building",ar:"ابدأ التجميع"}[locale]}<ArrowRight size={18}/></Link><button type="button" onClick={() => setMenuOpen(true)} className="btn btn-ghost btn-icon all-menu" aria-label={t("nav.openMenu")} aria-expanded={menuOpen}>
               <Menu className="h-5 w-5" />
             </button>
           </div>
@@ -108,7 +110,7 @@ export function SiteHeader() {
             <button type="button" className="btn btn-secondary mb-3" onClick={()=>{setMenuOpen(false);setSearchOpen(true)}}><Search size={16}/>{t("common.search")}</button><nav className="space-y-1" aria-label={t("nav.openMenu")}>
               {[...primaryLinks, ...secondaryLinks].map((link) => (
                 <Link key={link.href} href={link.href} onClick={() => setMenuOpen(false)} className={cn("flex items-center justify-between rounded-xl px-3 py-3 text-[14px] font-medium", active(link.href) ? "bg-[var(--primary-soft)] text-[var(--primary-text)]" : "text-muted hover:bg-[var(--elevated)] hover:text-foreground")}>
-                  {link.href==="/smart-build"?{en:"By budget",fr:"Budget",ar:"حسب الميزانية"}[locale]:link.href==="/catalog"?{en:"Parts & prices",fr:"Pièces et prix",ar:"القطع والأسعار"}[locale]:t(link.key)}
+                  {t(link.key)}
                   <span aria-hidden="true" className="text-subtle">→</span>
                 </Link>
               ))}

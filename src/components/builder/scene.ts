@@ -476,7 +476,7 @@ export function mountPC(canvas:HTMLCanvasElement,onModels:(ids:string[])=>void,o
  reset();
  const resize=new ResizeObserver(()=>{
   const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;
-  renderer.setPixelRatio(Math.min(devicePixelRatio,w<600?1.15:1.65));renderer.setSize(w,h,false);
+  renderer.setPixelRatio(Math.min(devicePixelRatio,w<600?1.25:1.75));renderer.setSize(w,h,false);
   camera.aspect=w/h;camera.fov=31/Math.min(1,camera.aspect);camera.updateProjectionMatrix();render()
  });resize.observe(canvas);
  return {

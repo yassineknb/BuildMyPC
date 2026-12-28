@@ -48,12 +48,8 @@ function publish(state:Refresh) {
 }
 
 export function watchPrices() {
-  let polling=false;
   let disposed=false, timer:ReturnType<typeof setTimeout>;
   async function poll() {
-    if(polling)return;
-    if(document.hidden){timer=setTimeout(poll,10000);return}
-    polling=true;
     let wait=60000;
     try {
       const res=await fetch("/api/prices",{cache:"no-store",signal:AbortSignal.timeout(18000)});
@@ -68,12 +64,9 @@ export function watchPrices() {
         wait=15000;
       }
     }
-    polling=false;
     if(!disposed)timer=setTimeout(poll,wait);
   }
   restoreChecks();
-  function resume(){if(!document.hidden&&!disposed){clearTimeout(timer);timer=setTimeout(poll,100)}}
-  window.addEventListener("online",resume);
   timer=setTimeout(poll,300);
-  return ()=>{disposed=true;window.removeEventListener("online",resume);clearTimeout(timer)};
+  return ()=>{disposed=true;clearTimeout(timer)};
 }

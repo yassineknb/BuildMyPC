@@ -7,8 +7,7 @@ import {useLive} from "@/lib/live-prices";
 import {formatMad,useI18n} from "@/lib/i18n";
 import {makePartsList,progressFor} from "@/lib/build-view";
 import {analyzeCompatibility} from "@/lib/compatibility";
-import {shareUrl} from "@/lib/build-io";
-import {computePricing,resolveParts} from "@/lib/pricing";
+import {resolveParts} from "@/lib/pricing";
 import {domain,contacts,owner,plan,record,storeChoices,wa} from "@/lib/commerce";
 import {OfferLink} from "./offer-link";
 
@@ -22,49 +21,23 @@ export function Shopping(){
  const build=useBuildStore(s=>s.current),ready=useBuildStore(s=>s.hasHydrated);
  const offers=useLive(s=>s.offers);
  const [store,choose]=useState(""),[stock,filter]=useState(false),[assembly,setAssembly]=useState(false);
- const [cheap,setCheap]=useState(false),[service,pick]=useState(0),[notes,note]=useState(""),[include,attach]=useState(false);
- const c={
- en:["Lowest listed prices","Budget","Print / save PDF","Quote for selected parts","Help choosing parts","Upgrade advice","Add a note","Include a link with parts only","Estimate","Jump to quote","Checked","Unverified","Remaining","Over budget","Full parts list"],
- fr:["Prix les plus bas","Budget","Imprimer / PDF","Devis des pièces","Aide au choix","Conseil de mise à niveau","Ajouter une note","Joindre le lien des pièces seules","Estimation","Accéder au devis","Vérifié","Non vérifié","Restant","Dépassement","Liste complète"],
- ar:["أقل الأسعار المدرجة","الميزانية","طباعة / حفظ PDF","عرض سعر القطع","مساعدة في الاختيار","نصيحة للترقية","أضف ملاحظة","إرفاق رابط القطع فقط","تقدير","انتقل إلى الطلب","تم التحقق","غير مؤكد","المتبقي","فوق الميزانية","كل القطع"]
- }[locale];
  const [recipient,setRecipient]=useState("buildmypc"),[ref,setRef]=useState("");
- const key=JSON.stringify(build.components)+recipient+build.id;
- useEffect(()=>{record("compare")},[]);
- useEffect(()=>{
-   const make=()=>"BM-"+Array.from(crypto.getRandomValues(new Uint8Array(4)),b=>b.toString(16).padStart(2,"0")).join("").toUpperCase();
-   const id="buildmypc.quote."+key;
-   try{
-    const existing=JSON.parse(sessionStorage.getItem(id)||"null");
-    if(existing?.until>Date.now()&&/^BM-[A-Z0-9]{8}$/.test(existing.ref)){setRef(existing.ref);return}
-    const ref=make();setRef(ref);sessionStorage.setItem(id,JSON.stringify({ref,until:Date.now()+86400000}))
-   }catch{setRef(make())}
- },[key]);
+ useEffect(()=>setRef("BM-"+crypto.randomUUID().slice(0,8).toUpperCase()),[build.id]);
  if(!ready)return <div className="container-page py-8" aria-busy="true">…</div>;
  const rows=makePartsList(build.components);
  if(!rows.length)return <div className="container-page trade"><h1>{w[2]}</h1><Link className="btn btn-primary" href="/smart-build">{w[28]} →</Link></div>;
  const stores=storeChoices(rows,offers,stock);
- const result=plan(rows,offers,store,stock,cheap);
- const stats=computePricing(build.components,build.mode,{},build.budget);
- const complete=stats.knownPrices===rows.length;
- const sum=complete?formatMad(stats.total,locale):"—";
- const diff=build.budget!=null?build.budget-stats.total:null;
- const fit=analyzeCompatibility(resolveParts(build.components)).status;
+ const result=plan(rows,offers,store,stock);
  const warning=analyzeCompatibility(resolveParts(build.components)).status==="incompatible"?w[22]:progressFor(build).next?w[21]:"";
- const message=[service?c[3+service]:w[23],"",...rows.map(({product,condition})=>"• "+product.name+" ("+t("builder.condition."+condition)+")"),"",...(complete?[c[8]+" · "+sum]:[]),w[29],notes.trim(),include?shareUrl({...build,name:"PC",budget:null,useCase:null}):"",...(assembly?[w[24]]:[]),"BuildMyPC.ma · "+ref].join("\n");
+ const message=[w[23],"",...rows.map(({product,condition})=>"• "+product.name+" ("+t("builder.condition."+condition)+")"),"",w[29],...(assembly?[w[24]]:[]),"BuildMyPC.ma · "+ref].join("\n");
  return <div className="container-page trade">
   <Link className="trade-back" href="/builder"><ArrowLeft size={16}/>{w[0]}</Link>
   <h1>{w[1]}</h1>
   {warning&&<Link className="trade-warning" href="/builder">{warning} →</Link>}
-  <div className="trade-card mb-5">
-    <h2>{progressFor(build).next?w[6]:c[14]} · {c[8]} {sum}</h2>
-    <p>{t("compat.status."+fit)} · {stats.powerEstimate} W {diff!==null&&complete&&<> · {c[1]} {formatMad(build.budget!,locale)} · <strong>{c[diff>=0?12:13]} {formatMad(Math.abs(diff),locale)}</strong></>}</p>
-    <div className="flex gap-3 flex-wrap"><a href="#quote" className="btn btn-primary">{c[9]} ↓</a><button className="btn btn-secondary" onClick={()=>window.print()}>{c[2]}</button></div>
-  </div>
   <div className="trade-grid">
    <section className="trade-card">
-    <label>{w[3]}<select className="input" value={cheap?"lowest":store} onChange={e=>{setCheap(e.target.value==="lowest");choose(e.target.value==="lowest"?"":e.target.value)}}>
-     <option value="">{w[4]}</option><option value="lowest">{c[0]}</option>
+    <label>{w[3]}<select className="input" value={store} onChange={e=>choose(e.target.value)}>
+     <option value="">{w[4]}</option>
      {store&&!stores.some(s=>s.host===store)&&<option value={store}>{store} · 0/{rows.length}</option>}
      {stores.map(s=><option key={s.host} value={s.host}>{s.host} · {s.matched}/{rows.length} · {formatMad(s.total,locale)}</option>)}
     </select></label>
@@ -76,11 +49,11 @@ export function Shopping(){
      <img src={"/parts/"+row.product.id+".webp"} alt="" width={50} height={50}/>
      <div><Link href={"/catalog/"+row.product.slug}>{row.product.name}</Link>
       <small>{t("builder.condition."+row.condition)} · {offer?(offer.stock==="InStock"?w[12]:offer.stock==="Order"?w[13]:w[11]):w[10]}</small></div>
-     {offer&&<OfferLink url={offer.url} title={offer.title}><strong>{formatMad(offer.price,locale)}</strong><small>{domain(offer.url)} ↗ · {offer.liveAt?c[10]+" "+new Date(offer.liveAt).toLocaleTimeString(locale):c[11]}</small></OfferLink>}
+     {offer&&<OfferLink url={offer.url} title={offer.title}><strong>{formatMad(offer.price,locale)}</strong><small>{domain(offer.url)} ↗</small></OfferLink>}
     </div>)}
     <p>{w[27]}</p>
    </section>
-   <section id="quote" className="trade-card trade-quote">
+   <section className="trade-card trade-quote">
     <MessageCircle size={23}/><h2>{w[14]}</h2>
     <label>{w[16]}<select className="input" value={recipient} onChange={e=>setRecipient(e.target.value)}>
      <option value="buildmypc">{w[17]}</option>
@@ -88,12 +61,9 @@ export function Shopping(){
     </select></label>
     {recipient!=="buildmypc"&&<p>{w[26]}</p>}
     <label className="trade-check"><input type="checkbox" checked={assembly} onChange={e=>setAssembly(e.target.checked)}/>{w[15]}</label>
-    <select className="input" aria-label={w[14]} value={service} onChange={e=>pick(Number(e.target.value))}>{c.slice(3,6).map((v,i)=><option key={i} value={i}>{v}</option>)}</select>
-    <label>{c[6]}<input className="input" value={notes} maxLength={240} onChange={e=>note(e.target.value)}/></label>
-    <label className="trade-check"><input type="checkbox" checked={include} onChange={e=>attach(e.target.checked)}/>{c[7]}</label>
     <details><summary>{w[18]}</summary><p className="trade-message">{message}</p></details>
     <a className="btn btn-primary" href={wa(contacts[recipient]??owner.phone,message)} target="_blank" rel="noopener noreferrer"
-     onClick={()=>record(assembly?"assembly":"quote",recipient,ref)}>{w[19]} <ArrowUpRight size={18}/></a>
+     onClick={()=>record(assembly?"assembly":"quote",recipient)}>{w[19]} <ArrowUpRight size={18}/></a>
     <p>{w[20]}</p><small>{ref}</small>
    </section>
   </div>

@@ -6,7 +6,7 @@ import { readOffer } from "@/lib/offer-parser";
 export const dynamic = "force-dynamic";
 export const runtime = "nodejs";
 export const maxDuration = 60;
-const offers = [...new Map(Object.values(market).flat().map(o=>[o.url,o])).values()];
+const offers = Object.values(market).flat();
 type Quote = Pick<Offer, "url" | "price" | "stock" | "liveAt">;
 let queue: Offer[][] = [];
 let rows: Quote[] = [];

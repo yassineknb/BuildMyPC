@@ -39,7 +39,6 @@ export function CatalogExplorer() {
   const [toast, setToast] = useState<string | null>(null);
 
   useEffect(() => {
-    setQuery((params.get("q")??"").trim().slice(0,100));
     const initial = params.get("category");
     if (initial && CATEGORY_IDS.includes(initial as CategoryId)) setCategory(initial as CategoryId);
     if (params.get("mode") === "used") setCondition("used");
@@ -57,7 +56,7 @@ export function CatalogExplorer() {
     const ceiling = Number(maxPrice);
 
     const filtered = PRODUCTS.flatMap(product => {
-      if (term && !term.split(/\s+/).every(word=>haystack(product).includes(word))) return [];
+      if (term && !haystack(product).includes(term)) return [];
       if (category !== "all" && product.category !== category) return [];
       if (brand !== "all" && product.brand !== brand) return [];
       const match = matchCatalogOffer(product, mode, condition, overrides, ceiling, inStock, market[product.id]);

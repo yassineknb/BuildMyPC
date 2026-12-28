@@ -15,11 +15,7 @@ import type { CategoryId } from "@/lib/types";
 const ALL: CategoryId[] = [...CORE_CATEGORIES, ...OPTIONAL_CATEGORIES];
 type Sort = "savings" | "price" | "name";
 
-import {useMounted} from "@/lib/use-mounted";
-export function UsedWorkspace(){
- return useMounted()?<UsedOffers/>:<div className="container-page skeleton h-60" aria-busy="true"/>;
-}
-function UsedOffers() {
+export function UsedWorkspace() {
   const { t, locale, nf } = useI18n();
   const [category, setCategory] = useState<CategoryId | "all">("all");
   const [query, setQuery] = useState("");

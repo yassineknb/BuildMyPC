@@ -1,9 +1,8 @@
-import type { Metadata } from "next";
+import type {Metadata} from "next";
+export const metadata:Metadata={alternates:{canonical:"/"}};
 import { HomeHero } from "@/components/home/hero";
-
-export const metadata: Metadata = {
-  title: "PC builder Morocco | Compare parts and plan a PC in MAD",
-  description: "Choose a budget, check compatibility and compare Moroccan shops. Preview a gaming, programming or study PC in 3D.",
-  alternates: {canonical:"/"}
-};
-export default function HomePage(){return <HomeHero/>}
+import { BudgetLauncher } from "@/components/home/budget-launcher";
+import { GuidesTeaser } from "@/components/home/used-guides";
+export default function HomePage(){
+ return <><HomeHero/><BudgetLauncher/><GuidesTeaser/></>;
+}

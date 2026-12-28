@@ -163,17 +163,18 @@ const viewLabels={
 export function Tower({build,mini=false,tint,demo=false}:{build:Build;mini?:boolean;tint?:string;demo?:boolean}){
  const {locale}=useI18n();
  const names=viewLabels[locale];
- const [tab,setTab]=useState(demo?2:0);
+ const [tab,setTab]=useState(2);
+ useEffect(()=>{setTab(2)},[build.components]);
  const [cursor,setCursor]=useState(0);
  const items=Object.values(build.components).map(p=>getProduct(p?.productId)).filter(p=>!!p);
- const view=tab===1&&!items.length?0:tab;
+ const view=tab===1&&!items.length?2:tab;
  const product=items[cursor%items.length];
  const start=useRef(0);
  function move(delta:number){setCursor((cursor+items.length+delta)%items.length)}
  return <div className={"studio"+(mini?" small":"")} data-view={view}>
  {view===2?<Live build={build} mini={mini} demo={demo}/>:
  <div className="photo-frame" dir="ltr" onPointerDown={e=>{start.current=e.clientX}} onPointerUp={e=>{if(view===1&&Math.abs(e.clientX-start.current)>45)move(e.clientX<start.current?1:-1)}}>
- {view===0?<><img draggable={false} className="hero-shot" src="/images/hero-pc.webp" alt={names[3]}/><small>{names[3]}</small></>:
+ {view===0?<><img draggable={false} className="hero-shot" src="/images/gaming2.webp" alt={names[3]}/><small>{names[3]}</small></>:
  <><img draggable={false} className="part-shot" src={"/parts/"+product.id+".webp"} alt={product.name}/>
  <button aria-label={names[4]} onClick={()=>move(-1)}>‹</button><button aria-label={names[5]} onClick={()=>move(1)}>›</button>
  <a href={"/catalog/"+product.slug}>{cursor%items.length+1} / {items.length} · {product.name} ↗</a></>}

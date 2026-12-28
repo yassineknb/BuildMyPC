@@ -2,9 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
-import {record} from "@/lib/commerce";
-import Link from "next/link";
-import {owner,wa} from "@/lib/commerce";
 import { Wallet } from "lucide-react";
 import { useI18n, formatMad } from "@/lib/i18n";
 import { generateSmartBuilds, findBudgetOption, screenFor } from "@/lib/smart-build";
@@ -21,12 +18,11 @@ import { SmartForm } from "./form";
 // the displayed amounts without swapping parts under the user's pointer.
 function suggest(input: SmartBuildInput) {
   const result = generateSmartBuilds(input);
-  if(result.configs.length)record("results","buildmypc",String(input.budget));
   const retry = result.configs.length ? null : findBudgetOption(input);
   return { ...result, retry };
 }
 
-const DEFAULT_INPUT: SmartBuildInput = { budget: 8000, useCase: "gaming-1080p", mode: "new", cpuBrand: "any", gpuBrand: "any", resolution: "1080p", includePeripherals: false };
+const DEFAULT_INPUT: SmartBuildInput = { budget: 12000, useCase: "gaming-1080p", mode: "new", cpuBrand: "any", gpuBrand: "any", resolution: "1080p", includePeripherals: false };
 
 export function SmartGenerator() {
   const { t, locale } = useI18n();
@@ -57,7 +53,7 @@ export function SmartGenerator() {
 
   useEffect(() => {
     if (initial.current || !hasHydrated) return;
-    initial.current = true;record("guide");
+    initial.current = true;
     const parsedBudget = Number(params.get("budget"));
     const rawUseCase = params.get("useCase");
     const rawMode = params.get("mode");
@@ -70,7 +66,7 @@ export function SmartGenerator() {
     };
     next.resolution = screenFor(next.useCase);
     setInput(next);
-    if (!params.has("edit") && (params.get("budget") || params.get("useCase"))) {
+    if (params.get("budget") || params.get("useCase")) {
       reveal.current=true;setPending(true);
       const timer = window.setTimeout(() => { setResult(suggest({ ...next, overrides: overridesRef.current })); setPending(false); }, 30);
       return () => {window.clearTimeout(timer);initial.current=false};
@@ -83,7 +79,6 @@ export function SmartGenerator() {
   };
 
   const retry = result?.retry;
-  const towerOnly=()=>{const revised={...input,includePeripherals:false};setInput(revised);reveal.current=true;setResult(suggest({...revised,overrides}))};
 
   const handleLoad = (config: SmartConfig) => {
     const now = new Date().toISOString();
@@ -91,7 +86,7 @@ export function SmartGenerator() {
     const {current,savedBuilds} = useBuildStore.getState();
     const saved = isSavedBuild(current,savedBuilds);
     if (!saved && Object.values(current.components).some(Boolean) && !window.confirm(t("builder.resetConfirm"))) return;
-    record("configure");loadBuild(build);
+    loadBuild(build);
     router.push("/builder");
   };
 
@@ -113,18 +108,14 @@ export function SmartGenerator() {
                 fr:"Une option existe sans contrainte de marque. Votre budget change uniquement si vous la choisissez.",
                 ar:"وجدنا خياراً كاملاً دون تحديد الماركة. لن تتغير الميزانية إلا إذا اخترته."
               }[locale]}</p>
-              {retry.budget>input.budget&&<p className="mt-3 font-semibold">+{formatMad(retry.budget-input.budget,locale)} {{en:"above your budget",fr:"au-delà du budget",ar:"فوق ميزانيتك"}[locale]}</p>}
               <button className="btn btn-secondary mt-3 flex-wrap" onClick={()=>{
                 const next = {...retry,overrides:undefined};
                 reveal.current=true;setInput(next);setResult(suggest({...next,overrides}));
               }}>{{en:"Try",fr:"Essayer",ar:"جرب"}[locale]} · {formatMad(retry.budget,locale)} · {retry.mode==="hybrid"?{en:"New & used",fr:"Neuf et occasion",ar:"جديد ومستعمل"}[locale]:t("mode.new")}</button>
-            </> : <p className="mt-2">{{en:"We can’t match all required parts at the moment. Check used parts or ask for an alternative within your budget.",fr:"Certaines pièces manquent. Consultez l’occasion ou demandez une alternative dans votre budget.",ar:"لا تتوفر كل القطع المطلوبة حالياً. تصفح المستعمل أو اطلب بديلاً في حدود الميزانية."}[locale]}</p>}
-              {input.includePeripherals&&<button className="btn btn-secondary mt-3" onClick={towerOnly}>{{en:"Try without monitor, keyboard and mouse",fr:"Essayer la tour seule",ar:"جرّب الحاسوب وحده"}[locale]}</button>}
-              <div className="mt-4 flex flex-wrap gap-2"><Link href="/used" className="btn btn-secondary">{t("nav.used")}</Link>
-              <a className="btn btn-primary" target="_blank" rel="noopener noreferrer" onClick={()=>record("assistance")} href={wa(owner.phone,[{en:"Can you suggest a PC within this budget?",fr:"Une configuration dans ce budget ?",ar:"هل تقترحون تجميعة بهذه الميزانية؟"}[locale],formatMad(input.budget,locale),t("useCase."+input.useCase),input.includePeripherals?t("smart.peripherals"):""].filter(Boolean).join(" · "))}>WhatsApp ↗</a></div></div></div></div>
+            </> : <p className="mt-2">{t("smart.tryBody")}</p>}</div></div></div>
           ) : (
             <div className="space-y-3">
-              <div className="flex flex-wrap items-end justify-between gap-2"><div><h2 className="text-[18px] font-[640] tracking-[-.03em]">{t("smart.results")}</h2><p className="mt-0.5 text-sm text-subtle">{t("smart.resultsHint")}</p></div></div>
+              <div className="flex flex-wrap items-end justify-between gap-2"><div><h2 className="text-[18px] font-[640] tracking-[-.03em]">{t("smart.results")}</h2><p className="mt-0.5 text-[10px] text-subtle">{t("smart.resultsHint")}</p></div></div>
               {result.configs.map((config) => <SmartResultCard key={config.key} config={config} budget={input.budget} onLoad={handleLoad} onRefresh={generate} />)}
             </div>
           )}

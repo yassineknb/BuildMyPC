@@ -5,7 +5,6 @@ import { useSearchParams } from "next/navigation";
 import {Guide,StockNotice} from "./guide";import {Benchmarks} from "./benchmarks";import {uid} from "@/lib/utils";import {effectivePrice} from "@/lib/pricing";
 import Link from "next/link";
 import {models} from "@/lib/models";
-import {record} from "@/lib/commerce";
 import {Tower} from "../tower";
 import {CategoryIcon} from "../category-icon";
 import {getProduct} from "@/lib/catalog";
@@ -104,14 +103,14 @@ export function BuilderWorkbench() {
   const quickPricing = computePricing(current.components, current.mode, overrides, current.budget ?? null);
 
   const addProduct = (category: CategoryId, productId: string, condition: "new" | "used") => {
-    setComponent(category, productId, condition);record("part","buildmypc",productId);choose(false);window.scrollTo(0,0);
+    setComponent(category, productId, condition);choose(false);window.scrollTo(0,0);
     const nextCore = CORE_CATEGORIES.find((item) => item !== category && !current.components[item]);
     if (nextCore) setActive(nextCore);
     setToast(t("builder.addedToast", { category: t("category." + category) }));
   };
 
-  const handleSave = () => { record("save"); saveCurrent(current.name==="Mon build"?text[0]:current.name); setToast(t("builder.savedToast")); };
-  const openShare = () => { record("share"); setShareLink(shareUrl(current)); setShareOpen(true); };
+  const handleSave = () => { saveCurrent(current.name==="Mon build"?text[0]:current.name); setToast(t("builder.savedToast")); };
+  const openShare = () => { setShareLink(shareUrl(current)); setShareOpen(true); };
   const copyShare = async () => {
     try { await navigator.clipboard.writeText(shareLink); setToast(t("builder.sharedToast")); }
     catch { setToast(t("builder.copyManually")); }
@@ -129,9 +128,9 @@ export function BuilderWorkbench() {
     ar:["حاسوبـي","اختر","التالي","تغيير","قطعك","إضافات اختيارية","ابدأ بالصندوق أو اختر أي قطعة أدناه.","راجع القطع","الإعدادات","اختر القطع"]
   }[locale];
   const add={en:"Add",fr:"Ajouter",ar:"إضافة"}[locale];
-  return <div className="bench"><h1 className="sr-only">{t("nav.builder")}</h1>
+  return <div className="bench">
     <nav className="bench-links">
-    {([["builder",Boxes],["catalog",Cpu],["saved",Save],["smart-build",Zap],["upgrade",ArrowUpRight]] as const).map(([path,Icon])=><Link key={path} href={"/"+path}><Icon size={17}/>{t("nav."+(path==="smart-build"?"smart":path))}</Link>)}
+    {([["builder",Boxes],["catalog",Cpu],["saved",Save],["smart-build",Zap],["prices",ChartNoAxesCombined],["used",ShoppingBag],["estimator",Gauge],["upgrade",ArrowUpRight],["guides",BookOpen],["settings",Settings2]] as const).map(([path,Icon])=><Link key={path} href={"/"+path}><Icon size={17}/>{t("nav."+(path==="smart-build"?"smart":path))}</Link>)}
     </nav>
     <div className="bench-content">
      <div className="bench-name"><button onClick={()=>configure(!settings)}>{!current.name.trim()||current.name==="Mon build"?text[0]:current.name}<Pencil size={15}/></button>
