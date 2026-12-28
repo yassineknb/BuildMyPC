@@ -16,7 +16,7 @@ export async function POST(req:Request){
   const action=actions.find(a=>a===value?.action);
   const shop=value?.shop;
   if(!action||typeof shop!=="string"||Object.keys(value).length!==2||
-    !(action==="offer"?shops.has(shop):shop==="buildmypc"||(action!=="partner"&&Object.hasOwn(contacts,shop))))
+    !(action==="offer"?shops.has(shop):shop==="buildmypc"||((action==="quote"||action==="assembly")&&Object.hasOwn(contacts,shop))))
     return new Response(null,{status:400});
   // Intent counts only. These events must never be used to settle commissions.
   console.info("bmpc.intent",action,shop);

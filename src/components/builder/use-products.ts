@@ -1,5 +1,6 @@
 "use client";
 
+import {matchesPart} from "@/lib/search-parts";
 import {stockRank} from "@/lib/market";import {resolveAvailableCondition} from "@/lib/conditions";import {computePricing} from "@/lib/pricing";import {useBuildStore} from "@/lib/store";
 import { useMemo } from "react";
 import {CORE_CATEGORIES, getProductsByCategory } from "@/lib/catalog";
@@ -45,7 +46,7 @@ export function useBuilderProducts(input: {
  const reserve=CORE_CATEGORIES.filter(k=>k!==active&&!components[k]).reduce((sum,k)=>{const min=Math.min(...getProductsByCategory(k).map(p=>effectivePrice(p,resolveAvailableCondition(p,preferredCondition(k,mode),overrides)??"new",overrides)??Infinity));return sum+(Number.isFinite(min)?min:0)},0);
  const filtered = allProducts.filter((product) => {
       if(conditionPref!=="auto"&&effectivePrice(product,conditionPref,overrides)===null)return false;
-      if (term && !searchable(product).includes(term)) return false;
+      if (term && !matchesPart(searchable(product),term)) return false;
       if (!showIncompatible && !compatibleIds.has(product.id)) return false;
       return true;
     });

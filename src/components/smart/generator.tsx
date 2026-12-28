@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
+import {owner,wa,record} from "@/lib/commerce";
 import { Wallet } from "lucide-react";
 import { useI18n, formatMad } from "@/lib/i18n";
 import { generateSmartBuilds, findBudgetOption, screenFor } from "@/lib/smart-build";
@@ -94,7 +95,7 @@ export function SmartGenerator() {
     <div className="container-page py-8">
       <div className="mb-6 max-w-[78ch]"><p className="eyebrow mb-2">{t("smart.eyebrow")}</p><h1 className="text-[clamp(28px,4vw,45px)] font-[650] tracking-[-.05em]">{t("smart.title")}</h1><p className="mt-3 text-[12.5px] leading-relaxed text-muted">{t("smart.subtitle")}</p></div>
       <div className="grid items-start gap-5 lg:grid-cols-[360px_minmax(0,1fr)]">
-        <fieldset className="min-w-0" disabled={pending}><SmartForm value={input} onChange={v=>{setInput(v);setResult(null)}} onGenerate={generate} pending={pending} /></fieldset>
+        <fieldset className="min-w-0" disabled={pending||!hasHydrated}><SmartForm value={input} onChange={v=>{setInput(v);setResult(null)}} onGenerate={generate} pending={pending} /></fieldset>
         <section className="smart-results min-w-0" ref={results} tabIndex={-1} aria-label={t("smart.results")} aria-live="polite" aria-busy={pending}>
           {pending ? <div className="space-y-3"><div className="skeleton h-24 rounded-2xl" /><div className="skeleton h-72 rounded-2xl" /><div className="skeleton h-72 rounded-2xl" /></div> : !result ? (
             <div className="first-guide">
@@ -108,11 +109,19 @@ export function SmartGenerator() {
                 fr:"Une option existe sans contrainte de marque. Votre budget change uniquement si vous la choisissez.",
                 ar:"وجدنا خياراً كاملاً دون تحديد الماركة. لن تتغير الميزانية إلا إذا اخترته."
               }[locale]}</p>
+              {retry.budget>input.budget&&<p className="mt-2 font-semibold">+{formatMad(retry.budget-input.budget,locale)} {{en:"above your budget",fr:"au-delà du budget",ar:"فوق ميزانيتك"}[locale]}</p>}
               <button className="btn btn-secondary mt-3 flex-wrap" onClick={()=>{
                 const next = {...retry,overrides:undefined};
                 reveal.current=true;setInput(next);setResult(suggest({...next,overrides}));
               }}>{{en:"Try",fr:"Essayer",ar:"جرب"}[locale]} · {formatMad(retry.budget,locale)} · {retry.mode==="hybrid"?{en:"New & used",fr:"Neuf et occasion",ar:"جديد ومستعمل"}[locale]:t("mode.new")}</button>
-            </> : <p className="mt-2">{t("smart.tryBody")}</p>}</div></div></div>
+            </> : <p className="mt-2">{{en:"Some parts are unavailable. Try new and used parts or ask for help within your budget.",fr:"Il manque des pièces. Essayez le neuf et l’occasion ou demandez de l’aide.",ar:"بعض القطع غير متوفرة. جرّب الجديد والمستعمل أو اطلب المساعدة."}[locale]}</p>}
+              {input.includePeripherals&&<div><button className="btn btn-secondary mt-3" onClick={()=>{
+                const next={...input,includePeripherals:false};
+                setInput(next);setResult(suggest({...next,overrides}));
+              }}>{{en:"Try the tower only",fr:"Essayer la tour seule",ar:"جرّب الحاسوب وحده"}[locale]}</button></div>}
+              <div><a className="trade-back mt-2" target="_blank" rel="noopener noreferrer" onClick={()=>record("help","buildmypc")}
+                href={wa(owner.phone,[{en:"Could you suggest a PC within my budget?",fr:"Pouvez-vous proposer un PC dans mon budget ?",ar:"هل يمكن اقتراح حاسوب في حدود ميزانيتي؟"}[locale],formatMad(input.budget,locale),t("useCase."+input.useCase),input.mode==="new"?t("mode.new"):t("mode.hybrid"),input.includePeripherals?t("smart.peripherals"):""].filter(Boolean).join(" · "))}>
+                {{en:"Ask for help on WhatsApp",fr:"Demander de l’aide sur WhatsApp",ar:"اطلب المساعدة عبر واتساب"}[locale]} ↗</a></div></div></div></div>
           ) : (
             <div className="space-y-3">
               <div className="flex flex-wrap items-end justify-between gap-2"><div><h2 className="text-[18px] font-[640] tracking-[-.03em]">{t("smart.results")}</h2><p className="mt-0.5 text-[10px] text-subtle">{t("smart.resultsHint")}</p></div></div>

@@ -1,5 +1,7 @@
 "use client";
 import Link from "next/link";
+import {useBuildStore} from "@/lib/store";
+import {useMounted} from "@/lib/use-mounted";
 import {useState,useEffect} from "react";
 import {ArrowRight, CircleCheck, Zap, Pause, Play, Plus, WandSparkles} from "lucide-react";
 import {PRESET_BUILDS,presetName} from "@/lib/sample-builds";
@@ -19,6 +21,8 @@ const angles=[2,4,6,4];
 const art=[1,2,8,6];
 export function HomeHero(){
  const {t,locale}=useI18n(),m=messages[locale];
+ const hasParts=useBuildStore(s=>s.hasHydrated&&Object.values(s.current.components).some(Boolean));
+ const resume=useMounted()&&hasParts;
  const [step,next]=useState(0),[paused,pause]=useState(false);
  useEffect(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)pause(true)},[]);
  useEffect(()=>{if(paused)return;const id=setInterval(()=>next(i=>(i+1)%angles.length),4200);return()=>clearInterval(id)},[paused]);
@@ -34,7 +38,7 @@ export function HomeHero(){
  <div className="pitch">
  <h1>{m[0]}<br/>{m[1]}</h1>
  <p className="hero-help">{{en:"Choose your own parts or tell us your budget and we’ll suggest a PC.",fr:"Choisissez vos pièces ou indiquez votre budget pour obtenir des suggestions.",ar:"اختر قطعك أو حدّد ميزانيتك لنقترح عليك تجميعة."}[locale]}</p>
- <div className="main-actions"><Link href="/smart-build" className="glass-action"><WandSparkles size={17} color="#15bdf2"/>{{en:"Help me choose",fr:"Aidez-moi à choisir",ar:"ساعدني في الاختيار"}[locale]}</Link><Link href="/builder" className="btn btn-primary">{m[2]}<ArrowRight size={21}/></Link></div>
+ <div className="main-actions"><Link href="/smart-build" className="glass-action"><WandSparkles size={17} color="#15bdf2"/>{{en:"Help me choose",fr:"Aidez-moi à choisir",ar:"ساعدني في الاختيار"}[locale]}</Link><Link href="/builder" className="btn btn-primary">{resume?{en:"Continue build",fr:"Continuer",ar:"أكمل التجميعة"}[locale]:m[2]}<ArrowRight size={21}/></Link></div>
  <Link className="tour-link" href="/showroom"><Play size={16}/>{{en:"Explore a finished PC in 3D",fr:"Explorer un PC complet en 3D",ar:"استكشف حاسوبًا ثلاثي الأبعاد"}[locale]} →</Link>
  </div>
  <div className="machine">

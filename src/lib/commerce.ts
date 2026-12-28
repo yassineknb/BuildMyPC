@@ -13,11 +13,11 @@ export function wa(phone:string,message:string){
 }
 export function domain(url:string){return new URL(url).hostname.replace(/^www\./,"")}
 
-export function plan(rows:PartRow[],offers:Record<string,Offer[]>,store="",inStock=false){
+export function plan(rows:PartRow[],offers:Record<string,Offer[]>,store="",inStock=false,priceFirst=false){
   const lines=rows.map(row=>{
     const choices=(offers[row.product.id]??[]).filter(o=>o.condition===row.condition &&
       o.stock!=="OutOfStock" && (!inStock||o.stock==="InStock") && (!store||domain(o.url)===store));
-    return {row,offer:choices.sort(compareOffers)[0] as Offer|undefined};
+    return {row,offer:choices.sort(priceFirst?(a,b)=>a.price-b.price||compareOffers(a,b):compareOffers)[0] as Offer|undefined};
   });
   const available=lines.flatMap(l=>l.offer?[l.offer]:[]);
   return {lines,matched:available.length,total:available.reduce((t,o)=>t+o.price,0),
@@ -28,13 +28,27 @@ export function storeChoices(rows:PartRow[],offers:Record<string,Offer[]>,inStoc
   return [...shops].map(host=>({host,...plan(rows,offers,host,inStock)})).filter(s=>s.matched)
     .sort((a,b)=>b.matched-a.matched||b.stocked-a.stocked||a.total-b.total||a.host.localeCompare(b.host));
 }
-export const actions=["offer","quote","assembly","partner"] as const;
+export const actions=["offer","quote","assembly","partner","help"] as const;
 export type Action=typeof actions[number];
-export function listingUrl(url:string){
+// Public merchant-issued tags only. Add a shop after written agreement.
+export type Agreements = Readonly<Record<string,{parameter:string;code:string}>>;
+export const agreements:Agreements = {};
+export function referralTag(url:string,partners=agreements){
+  const target=new URL(url);
+  const key=domain(url);
+  if(target.protocol!=="https:"||!Object.hasOwn(partners,key))return null;
+  const tag=partners[key];
+  if(!/^[a-z][a-z0-9_-]{0,39}$/i.test(tag.parameter)||/^utm_/i.test(tag.parameter)||
+    !/^[a-z0-9_.-]{1,100}$/i.test(tag.code)||target.searchParams.has(tag.parameter))return null;
+  return tag;
+}
+export function listingUrl(url:string,partners=agreements){
   const out=new URL(url);
   out.searchParams.set("utm_source","buildmypc");
   out.searchParams.set("utm_medium","referral");
   out.searchParams.set("utm_campaign","ma_parts");
+  const tag=referralTag(url,partners);
+  if(tag)out.searchParams.set(tag.parameter,tag.code);
   return out.href;
 }
 export function record(action:Action,shop:string){

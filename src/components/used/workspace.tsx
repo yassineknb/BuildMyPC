@@ -1,4 +1,5 @@
 "use client";
+import {matchesPart} from "@/lib/search-parts";
 import {MarketCard} from "../market-card";
 
 import { useLive } from "@/lib/live-prices";
@@ -15,7 +16,11 @@ import type { CategoryId } from "@/lib/types";
 const ALL: CategoryId[] = [...CORE_CATEGORIES, ...OPTIONAL_CATEGORIES];
 type Sort = "savings" | "price" | "name";
 
-export function UsedWorkspace() {
+import {useMounted} from "@/lib/use-mounted";
+export function UsedWorkspace(){
+ return useMounted()?<UsedOffers/>:<div className="container-page skeleton h-60" aria-busy="true"/>;
+}
+function UsedOffers() {
   const { t, locale, nf } = useI18n();
   const [category, setCategory] = useState<CategoryId | "all">("all");
   const [query, setQuery] = useState("");
@@ -24,7 +29,7 @@ export function UsedWorkspace() {
   const liveRows = useLive(state => state.rows);
   const products = useMemo(() => {
     const pool = ALL.flatMap((id) => getProductsByCategory(id)).filter((product) => product.price.usedRange);
-    const filtered = pool.filter((product) => (category === "all" || product.category === category) && (!query.trim() || (product.name + " " + product.brand).toLowerCase().includes(query.trim().toLowerCase())));
+    const filtered = pool.filter((product) => (category === "all" || product.category === category) && (!query.trim() || matchesPart(product.name+" "+product.brand,query)));
     return filtered.sort((a, b) => {
       const saving = (product: typeof a) => { const used = product.price.usedRange; const fresh = product.price.newPrice; return used && fresh ? (fresh - (used[0] + used[1]) / 2) / fresh : 0; };
       if (sort === "savings") return saving(b) - saving(a);
