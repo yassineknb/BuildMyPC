@@ -5,7 +5,7 @@ import {useMounted} from "@/lib/use-mounted";
 import {useState,useEffect} from "react";
 import {ArrowRight, CircleCheck, Zap, Pause, Play, Plus, WandSparkles} from "lucide-react";
 import {PRESET_BUILDS,presetName} from "@/lib/sample-builds";
-import { useLive } from "@/lib/live-prices";
+import { initialPrices, useLive } from "@/lib/live-prices";
 import {getProduct} from "@/lib/catalog";
 import {computePricing,resolveParts,effectivePrice} from "@/lib/pricing";
 import {analyzeCompatibility} from "@/lib/compatibility";
@@ -22,13 +22,15 @@ const art=[1,2,8,6];
 export function HomeHero(){
  const {t,locale}=useI18n(),m=messages[locale];
  const hasParts=useBuildStore(s=>s.hasHydrated&&Object.values(s.current.components).some(Boolean));
- const resume=useMounted()&&hasParts;
+ const mounted=useMounted();
+ const resume=mounted&&hasParts;
+ const prices=mounted?undefined:initialPrices;
  const [step,next]=useState(0),[paused,pause]=useState(false);
  useEffect(()=>{if(matchMedia("(prefers-reduced-motion: reduce)").matches)pause(true)},[]);
  useEffect(()=>{if(paused)return;const id=setInterval(()=>next(i=>(i+1)%angles.length),4200);return()=>clearInterval(id)},[paused]);
  useLive(s=>s.rows);
  const build=PRESET_BUILDS[0];
- const pricing=(b:typeof build)=>computePricing(b.components,b.mode,{},b.budget);
+ const pricing=(b:typeof build)=>computePricing(b.components,b.mode,prices,b.budget);
  const stats=pricing(build);
  const status=analyzeCompatibility(resolveParts(build.components)).status;
  return <>
@@ -47,7 +49,7 @@ export function HomeHero(){
  <div><span><CircleCheck size={14}/>{t("compat.status."+status)}</span><span><Zap size={14}/>{stats.powerEstimate}W</span><strong>Total {formatMad(stats.total,locale)}</strong></div>
  <ul>{["gpu","cpu","motherboard","ram","case","cooler"].map(key=>{
  const item=build.components[key]!,p=getProduct(item.productId)!;
- return <li key={key}><img src={"/parts/"+p.id+".webp"} alt=""/><b>{p.name.replace(/^(NVIDIA GeForce |Intel Core |AMD )/,"")}</b><span>{formatMad(effectivePrice(p,item.condition)!,locale)}</span></li>
+ return <li key={key}><img src={"/parts/"+p.id+".webp"} alt=""/><b>{p.name.replace(/^(NVIDIA GeForce |Intel Core |AMD )/,"")}</b><span>{formatMad(effectivePrice(p,item.condition,prices)!,locale)}</span></li>
  })}</ul>
  </Link>
  <button className="cycle" aria-label={paused?m[14]:m[13]} onClick={()=>pause(!paused)}>{paused?<Play size={15}/>:<Pause size={15}/>}</button>

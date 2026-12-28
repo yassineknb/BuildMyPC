@@ -5,6 +5,12 @@ import { applyQuote, compareOffers, mergeQuotes, type Quote } from "./quote-stat
 import { PRODUCTS } from "./catalog";
 import { useBuildStore } from "./store";
 const original = structuredClone(market);
+// Preserve the exact catalog values that produced the server HTML. Other
+// components can restore session quotes before the homepage is interactive.
+export const initialPrices = Object.fromEntries(PRODUCTS.map(({id,price})=>[id,{
+  productId:id,newPrice:price.newPrice,usedPrice:price.usedPrice,
+  verifiedAt:price.lastChecked,status:"pending" as const
+}]));
 const cacheKey = "buildmypc.recent-shop-quotes";
 const sellers = new Map(Object.values(original).flat().map(o=>[o.url,o]));
 
