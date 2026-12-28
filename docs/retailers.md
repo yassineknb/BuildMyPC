@@ -10,7 +10,7 @@ The quote draft includes component names, condition, requested services and a ra
 
 Seller links include three campaign parameters, utm_source=buildmypc, utm_medium=referral and utm_campaign=ma_parts. Keep source URLs in src/lib/market.ts clean so stock checks still match the original listings.
 
-In Vercel Runtime Logs, search for **bmpc.intent**. Each event contains an action and a shop domain or buildmypc. Actions are offer, quote, assembly and partner. For example, an assembly event means someone opened a draft. The message can still be abandoned. Privacy signals and network failures can suppress events. Logs have limited retention and can contain test or duplicate activity. Do not bill on these events.
+See [operations](operations.md) for optional database storage, event types, roles and settlement rules. A draft can be abandoned. Never bill on clicks.
 
 ## Before accepting a paid referral
 

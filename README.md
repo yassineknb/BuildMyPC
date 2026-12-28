@@ -8,16 +8,16 @@
 
 BuildMyPC is a free PC configurator for Morocco. The interface and buying guides are available in English, French and Arabic, including right-to-left layouts.
 
-![Desktop builder with a rotatable PC and a Moroccan budget](docs/builder.webp)
+![Choose a budget or start a manual build](docs/home.jpg)
 
 ## Try it
 
-1. Choose **Help me choose**, enter your budget and pick what you want to do with the PC.
+1. Enter a budget, choose **Help me choose** and pick what you want to do with the PC.
 2. Compare suggestions, inspect the parts in 3D and review compatibility warnings.
 3. Choose **Get a quote** to compare sellers. Check the number of matched parts before comparing subtotals.
 4. Choose a recipient and optionally ask for assembly and testing. Review the draft in WhatsApp before sending it.
 
-<img src="docs/shop.webp" alt="Shopping list and quote request on mobile" width="300" />
+<img src="docs/mobile.jpg" alt="Mobile budget search and 3D showroom" width="300" />
 
 ## What you can do
 
@@ -31,7 +31,7 @@ BuildMyPC is a free PC configurator for Morocco. The interface and buying guides
 
 ### Coverage and limitations
 
-The catalog includes 69 components and 166 listings across 32 retailer domains. A listing can be a saved reference. Recently checked prices expire after 20 minutes, and stock can change before checkout. Alerts run while the site is open. History and builds stay in the current browser.
+The catalog includes 69 components and 167 listings across 33 retailer domains. A listing can be a saved reference. Recently checked prices expire after 20 minutes, and stock can change before checkout. Alerts run while the site is open. History and builds stay in the current browser.
 
 The viewer uses 26 local GLB files including alternate samples, plus geometry generated in code. Editions and dimensions can differ. Check the exact model with the seller before paying.
 
@@ -57,6 +57,33 @@ Open [localhost:3000](http://localhost:3000). No account, database or API key is
 | `npm run build` | Generate the production build |
 | `npm start` | Serve the production build |
 | `npm run models` | Rebuild changed preview assets |
+
+## Application flow
+
+```mermaid
+flowchart LR
+ Home --> Budget --> Builder
+ Home --> Catalog --> Builder
+ Builder -->|Optional| ThreeJS
+ Builder --> Shopping --> Draft[WhatsApp quote draft]
+ Sellers --> Checks[Price checks] --> Catalog
+ Checks --> Shopping
+ Shopping --> Events[Server validation]
+ Events --> DB[(Optional Supabase)]
+ Operations -->|Private API| DB
+```
+
+The app supports English, French and Arabic. Start with a [budget guide](https://build-my-pc-orcin.vercel.app/guide-pc-maroc), check the fit and open Live 3D when needed. A model download is optional. If a build exceeds the limit, the user must accept any change. Stock and historical estimates are separate.
+
+## Deployment
+
+See [secure configuration, roles and exports](docs/operations.md) and [sample variable names](.env.example). The customer features work independently of business storage. Deploy through the Vercel project connected to main. Keep keys and exported records outside the repository.
+
+## Roadmap
+
+- Broaden verified low-budget, used and peripheral stock via permitted merchant feeds.
+- Continue replacing illustrative previews with licensed, exact variants.
+- Validate click-to-sale attribution with participating shops and back up order history independently.
 
 ## Project guide
 
